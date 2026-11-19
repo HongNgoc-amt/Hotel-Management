@@ -1,0 +1,87 @@
+{% macro brand_logo(size) %}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 15C50 25 40 25 40 25C40 25 50 25 50 35C50 25 60 25 60 25C60 25 50 25 50 15Z" fill="#E6C235"/>
+    <path d="M50 35C50 35 48.5 53 45.5 53C42.5 53 43.5 44 41.5 42C39.5 40 33 46.5 35 52C37 57.5 43.5 54 44 59C44.5 64 36.5 61 35 56C33.5 51 35 45.5 31.5 45.5C28 45.5 25 54.5 31.5 63.5C38 72.5 50 81 50 81C50 81 62 72.5 68.5 63.5C75 54.5 72 45.5 68.5 45.5C65 45.5 66.5 51 65 56C63.5 61 55.5 64 56 59C56.5 54 63 57.5 65 52C67 46.5 60.5 40 58.5 42C56.5 44 57.5 53 54.5 53C51.5 53 50 35 50 35Z" fill="#E6C235"/>
+</svg>
+{% endmacro %}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}THE MAJESTIC Hotel - Hệ thống Quản lý Khách sạn{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'layout/header.html' %}
+
+    <main>{% block content %}{% endblock %}</main>
+
+    {% include 'layout/footer.html' %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="auth-toast-container" id="authToast">
+                {% for category, message in messages %}
+                    <div class="auth-toast {{ category }}">
+                        <span>{{ message }}</span>
+                        <button type="button" onclick="this.parentElement.remove()">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% include 'login_modal.html' %}
+    {% include 'register_modal.html' %}
+
+    <script>
+        function openAuthModal(type) {
+            document.querySelectorAll(".auth-modal-overlay.open").forEach(el => el.classList.remove("open"));
+            document.getElementById(type === "register" ? "registerModal" : "loginModal")?.classList.add("open");
+        }
+
+        function closeAuthModal(modalId) {
+            document.getElementById(modalId)?.classList.remove("open");
+        }
+
+        const switchAuthModal = openAuthModal;
+
+        function toggleLoginPassword(checkbox) {
+            document.getElementById("loginPasswordInput").type = checkbox.checked ? "text" : "password";
+        }
+
+        function toggleSignupPassword() {
+            const input = document.getElementById("signupPasswordInput");
+            const isHidden = input.type === "password";
+            input.type = isHidden ? "text" : "password";
+            document.getElementById("signupEyeIcon").classList.replace(
+                isHidden ? "fa-eye" : "fa-eye-slash",
+                isHidden ? "fa-eye-slash" : "fa-eye"
+            );
+        }
+
+        function toggleBookingUserMenu(e) {
+            e.stopPropagation();
+            document.getElementById("guestDropdown")?.classList.remove("open");
+            document.getElementById("bookingUserDropdown")?.classList.toggle("open");
+        }
+
+        function openAuthFromUserMenu(type) {
+            document.getElementById("bookingUserDropdown")?.classList.remove("open");
+            openAuthModal(type);
+        }
+
+        document.addEventListener("click", () => {
+            document.getElementById("bookingUserDropdown")?.classList.remove("open");
+        });
+
+        setTimeout(() => document.getElementById("authToast")?.remove(), 4000);
+    </script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

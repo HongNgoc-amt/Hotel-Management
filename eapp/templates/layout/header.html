@@ -1,0 +1,43 @@
+<header class="navbar-hotel">
+    <a href="/" class="brand-logo">
+    {{ brand_logo(40) }}
+    <span>THE MAJESTIC</span>
+</a>
+
+    <div class="nav-right">
+        <ul class="nav-links">
+            <li><a href="/" class="{{ 'active' if request.path == '/' }}">Home</a></li>
+            <li><a href="/rooms" class="{{ 'active' if request.path == '/rooms' }}">Rooms</a></li>
+            <li><a href="#dining">Dining</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#experiences">Experiences</a></li>
+            <li><a href="#offers">Offers</a></li>
+        </ul>
+
+        <div class="lang-switch"><span>VI</span> | <span class="active">EN</span></div>
+
+        <div class="nav-actions">
+            <a href="#booking-bar" class="btn-book-nav">BOOK NOW</a>
+
+            <div class="booking-user-menu-wrap" onclick="event.stopPropagation()">
+                <button type="button" class="booking-user-btn" onclick="toggleBookingUserMenu(event)" title="Tài khoản">
+                    <i class="fa-solid fa-user"></i>
+                </button>
+
+                <div class="booking-user-dropdown" id="bookingUserDropdown">
+                    {% if current_user.is_authenticated %}
+                        <div class="user-dropdown-greeting">
+                            Xin chào,<br>
+                            <strong>{{ (current_user.khach_hang.hoTen if current_user.khach_hang and current_user.khach_hang.hoTen else current_user.tenDangNhap) }}</strong>
+                        </div>
+                        <a href="/profile" class="user-dropdown-item is-underlined">My profile</a>
+                        <a href="/logout" class="user-dropdown-item logout-text">Log out</a>
+                    {% else %}
+                        <a href="#" class="user-dropdown-item is-underlined" onclick="openAuthFromUserMenu('login'); return false;">Log in</a>
+                        <a href="#" class="user-dropdown-item" onclick="openAuthFromUserMenu('register'); return false;">Sign up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

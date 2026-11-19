@@ -1,0 +1,57 @@
+<div class="auth-modal-overlay" id="loginModal">
+    <div class="auth-modal-box login-modal-size">
+        <button type="button" class="auth-close-btn" onclick="closeAuthModal('loginModal')">&times;</button>
+
+        <div class="login-brand-header">
+            <div class="brand-logo-text">THE MAJESTIC <span>REWARDS</span></div>
+            <h3>Chào mừng đến với The Majestic Rewards</h3>
+        </div>
+
+        <div class="login-split-grid">
+            <div class="login-left-col">
+                <h4>Đăng nhập vào tài khoản của quý khách</h4>
+                <form action="/login" method="POST">
+                    <input type="hidden" name="next" value="{{ request.full_path }}">
+
+                    <div class="auth-input-group">
+                        <input type="text" name="identifier" placeholder="Email / Tên đăng nhập" required>
+                    </div>
+
+                    <div class="auth-input-group">
+                        <input type="password" id="loginPasswordInput" name="password" placeholder="Mật khẩu" required>
+                    </div>
+
+                    <div class="login-options-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" onchange="toggleLoginPassword(this)">
+                            <span>Hiển thị mật khẩu</span>
+                        </label>
+                        <a href="#" class="forgot-link">QUÊN MẬT KHẨU &rarr;</a>
+                    </div>
+
+                    <button type="submit" class="btn-login-pill">ĐĂNG NHẬP</button>
+                </form>
+
+                <div class="login-sub-links">
+                    <a href="#" class="activate-link">KÍCH HOẠT TÀI KHOẢN CỦA QUÝ KHÁCH &rarr;</a>
+                    <p>
+                        Chưa là hội viên Ladalat Rewards?
+                        <a href="#" onclick="openAuthModal('register'); return false;">Tham gia với chúng tôi</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="login-right-col">
+                <h4>Chưa là hội viên The Majestic Rewards?</h4>
+                <div class="loyalty-cards-showcase">
+                    <div class="tier-card card-club"><span>MAJESTIC</span><strong>CLUB</strong></div>
+                    <div class="tier-card card-premium"><span>MAJESTIC</span><strong>PREMIUM</strong></div>
+                    <div class="tier-card card-vip"><span>MAJESTIC</span><strong>VIP</strong></div>
+                </div>
+                <button type="button" class="btn-join-outline" onclick="openAuthModal('register')">
+                    THAM GIA VỚI CHÚNG TÔI
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="auth-modal-overlay" id="registerModal">
+    <div class="auth-modal-box signup-modal-size">
+        <button type="button" class="auth-close-btn" onclick="closeAuthModal('registerModal')">&times;</button>
+
+        <div class="signup-split-grid">
+            <div class="signup-left-col">
+                <h2>Sign up</h2>
+                <form action="/register" method="POST">
+                    <input type="hidden" name="next" value="{{ request.full_path }}">
+
+                    <div class="signup-name-row">
+                        <input type="text" name="first_name" placeholder="First name" required>
+                        <input type="text" name="last_name" placeholder="Last name" required>
+                    </div>
+
+                    <div class="signup-phone-box">
+                        <div class="country-prefix">
+                            <span class="vn-flag">&#9733;</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <span class="dial-code">+84</span>
+                        <input type="tel" name="phone" placeholder="Số điện thoại" required>
+                    </div>
+
+                    <div class="signup-icon-input">
+                        <i class="fa-regular fa-envelope left-ic"></i>
+                        <input type="email" name="email" placeholder="Email" required>
+                    </div>
+
+                    <div class="signup-icon-input">
+                        <input type="password" id="signupPasswordInput" name="password" placeholder="Password" required>
+                        <i class="fa-regular fa-eye right-ic" id="signupEyeIcon" onclick="toggleSignupPassword()"></i>
+                    </div>
+
+                    <label class="consent-row">
+                        <input type="checkbox" required>
+                        <span>
+                            I give my <a href="#">Consent to personal data processing</a> and confirm that I have read the
+                            <a href="#">Terms and policies</a> and the <a href="#">Privacy policy</a>
+                        </span>
+                    </label>
+
+                    <button type="submit" class="btn-signup-gold">SIGN UP</button>
+                </form>
+
+                <div class="social-divider"><span>or continue with</span></div>
+                <div class="social-btn-wrap">
+                    <button type="button" class="btn-google-box" title="Tiếp tục với Google">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                    </button>
+                </div>
+                <p class="switch-to-login-text">
+                    Đã có tài khoản? <a href="#" onclick="openAuthModal('login'); return false;">Đăng nhập ngay</a>
+                </p>
+            </div>
+
+            <div class="signup-right-col">
+                <div class="loyalty-perk-card">
+                    <div class="perk-icon-badge">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>%</span>
+                    </div>
+                    <h3>Join our loyalty program</h3>
+                    <ul>
+                        <li>Unlock exclusive discounts for your stay.</li>
+                        <li>Book more and get bigger discounts on future stays.</li>
+                        <li>Book accommodation in no time by having your contact details filled in automatically.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

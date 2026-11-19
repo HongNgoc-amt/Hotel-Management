@@ -1,0 +1,153 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+<section class="room-showcase-page">
+    <div class="showcase-header">
+        <h2>The Majestic Hotel – Loại phòng</h2>
+        <div class="showcase-nav-arrows">
+            <button type="button" class="circle-arrow-btn" onclick="stepRoom(-1)" title="Loại phòng trước">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="circle-arrow-btn" onclick="stepRoom(1)" title="Loại phòng tiếp theo">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="room-tabs-track" id="roomTabsTrack">
+        {% for lp in loai_phongs %}
+        <div class="room-tab-card" data-index="{{ loop.index0 }}" onclick="selectRoomTab(+this.dataset.index)">
+            <img src="{{ lp.hinhAnh or 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80' }}"
+                 alt="{{ lp.tenLoai }}">
+            <div class="room-tab-info">
+                <h4>{{ lp.tenLoai }}</h4>
+                <p>{{ lp.dienTich or (40 + loop.index0 * 15) }} m²</p>
+                <p class="tab-bed-text">{{ lp.loaiGiuong or '1 giường cỡ king hoặc 2 giường đơn' }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="room-detail-container">
+        <div class="room-gallery-box">
+            <img id="detailMainImg" src="" alt="Hình ảnh phòng">
+            <div class="gallery-dots" id="galleryDots"></div>
+        </div>
+
+        <div class="room-info-panel">
+            <div>
+                <div class="detail-title-row">
+                    <h3 id="detailTitle"></h3>
+                    <span class="detail-price" id="detailPrice"></span>
+                </div>
+
+                <div class="detail-badges">
+                    <span class="spec-badge" id="badgeArea">45 m²</span>
+                    <span class="spec-badge" id="badgeGuests">3 người lớn</span>
+                    <span class="spec-badge" id="badgeBed">2 giường đơn hoặc 1 giường cỡ king</span>
+                </div>
+
+                <p class="detail-desc" id="detailDesc"></p>
+
+                <h5 class="amenities-heading">Tiện nghi chính</h5>
+                {% set amenities = [
+                    ('fa-building', 'Ban công hướng đồi thông'),
+                    ('fa-bath', 'Bồn tắm độc lập'),
+                    ('fa-mug-hot', 'Tiện nghi trà và cà phê'),
+                    ('fa-tv', 'Tivi màn hình phẳng'),
+                    ('fa-wifi', 'Wi-Fi miễn phí tốc độ cao'),
+                    ('fa-vault', 'Két sắt trong phòng'),
+                    ('fa-snowflake', 'Điều hòa hai chiều'),
+                    ('fa-wheelchair', 'Hỗ trợ lối đi thuận tiện')
+                ] %}
+                <div class="amenities-grid">
+                    {% for icon, label in amenities %}
+                        <div class="amenity-item"><i class="fa-solid {{ icon }}"></i> {{ label }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <a id="btnBookRoomDetail" href="/" class="btn-book-detail">ĐẶT NGAY</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="application/json" id="roomsDataJson">
+[
+    {% for lp in loai_phongs %}
+    {
+        "id": {{ lp.maLoaiPhong | tojson }},
+        "name": {{ lp.tenLoai | tojson }},
+        "price": {{ ("{:,.0f} VNĐ / đêm".format(lp.donGia)) | tojson }},
+        "area": {{ ((lp.dienTich or (40 + loop.index0 * 15)) ~ " m²") | tojson }},
+        "guests": "Tối đa 3 người lớn, 2 trẻ em",
+        "bed": {{ (lp.loaiGiuong or "2 giường đơn hoặc 1 giường cỡ king") | tojson }},
+        "desc": {{ (lp.moTa or "Tận hưởng khung cảnh thơ mộng của thành phố Đà Lạt từ ban công riêng cùng không gian thiết kế bán cổ điển sang trọng. Phòng trang bị đầy đủ IPTV thông minh, Wi-Fi miễn phí, máy pha trà/cà phê và phòng tắm rộng rãi với bồn tắm thư giãn.") | tojson }},
+        "images": [
+            {{ (lp.hinhAnh or "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80") | tojson }},
+            "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80"
+        ]
+    }{{ "," if not loop.last }}
+    {% endfor %}
+]
+</script>
+
+<script>
+    const $ = id => document.getElementById(id);
+    const roomsData = JSON.parse($("roomsDataJson").textContent);
+
+    const idParam = new URLSearchParams(window.location.search).get("id");
+    const foundIdx = idParam ? roomsData.findIndex(r => r.id === Number(idParam)) : -1;
+    let activeRoomIndex = foundIdx > -1 ? foundIdx : 0;
+    let activeImgIndex = 0;
+
+    function selectRoomTab(index) {
+        if (!roomsData.length) return;
+        activeRoomIndex = (index + roomsData.length) % roomsData.length;
+        activeImgIndex = 0;
+
+        document.querySelectorAll(".room-tab-card").forEach((card, i) => {
+            const isActive = i === activeRoomIndex;
+            card.classList.toggle("active", isActive);
+            if (isActive) card.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        });
+
+        const room = roomsData[activeRoomIndex];
+        $("detailTitle").innerText = room.name;
+        $("detailPrice").innerText = room.price;
+        $("badgeArea").innerText = room.area;
+        $("badgeGuests").innerText = room.guests;
+        $("badgeBed").innerText = room.bed;
+        $("detailDesc").innerText = room.desc;
+        $("btnBookRoomDetail").href = `/?room_id=${room.id}#booking-bar`;
+
+        renderGallery();
+    }
+
+    function renderGallery() {
+        const room = roomsData[activeRoomIndex];
+        $("detailMainImg").src = room.images[activeImgIndex];
+
+        const dotsWrap = $("galleryDots");
+        dotsWrap.innerHTML = "";
+        room.images.forEach((_, i) => {
+            const dot = document.createElement("span");
+            dot.className = "gallery-dot" + (i === activeImgIndex ? " active" : "");
+            dot.onclick = () => {
+                activeImgIndex = i;
+                renderGallery();
+            };
+            dotsWrap.appendChild(dot);
+        });
+    }
+
+    function stepRoom(delta) {
+        selectRoomTab(activeRoomIndex + delta);
+    }
+
+    selectRoomTab(activeRoomIndex);
+</script>
+{% endblock %}

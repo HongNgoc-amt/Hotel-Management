@@ -1,0 +1,407 @@
+{% extends "layout/base.html" %}
+
+{% macro calendar_month(side, title_id, days_id) %}
+<div class="calendar-month">
+    <div class="calendar-header">
+        {% if side == 'left' %}
+            <button type="button" class="cal-nav-btn" onclick="changeCalMonth(-1)" title="Tháng trước">&#8592;</button>
+        {% else %}
+            <span style="width: 28px;"></span>
+        {% endif %}
+        <span class="cal-month-title" id="{{ title_id }}"></span>
+        {% if side == 'right' %}
+            <button type="button" class="cal-nav-btn" onclick="changeCalMonth(1)" title="Tháng sau">&#8594;</button>
+        {% else %}
+            <span style="width: 28px;"></span>
+        {% endif %}
+    </div>
+    <div class="calendar-weekdays">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span>
+        <span class="weekend">Sat</span><span class="weekend">Sun</span>
+    </div>
+    <div class="calendar-days" id="{{ days_id }}"></div>
+</div>
+{% endmacro %}
+
+{% block content %}
+<section class="hero-wrapper" id="heroBanner"
+         style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=80');">
+    <div class="hero-overlay-card">
+        <h1 id="heroTitle">WELCOME TO THE MAJESTIC HOTEL</h1>
+        <p id="heroDesc">
+            Nestled in the serene charm of Da Lat, The Majestic Hotel blends semi-classical elegance with heartfelt hospitality, offering you and your loved ones a warm and memorable retreat.
+        </p>
+        <a href="#rooms-section" class="btn-load-more">Load More</a>
+    </div>
+
+    <div class="hero-indicators">
+        {% for i in range(6) %}
+            <div class="indicator-bar {{ 'active' if loop.first }}"
+             data-index="{{ i }}"
+             onclick="changeSlide(+this.dataset.index)"></div>
+        {% endfor %}
+    </div>
+
+    <div class="floating-contact">
+        <a href="https://zalo.me" target="_blank" class="btn-zalo" title="Chat Zalo">Zalo</a>
+        <a href="tel:02633565252" class="btn-hotline" title="Gọi lễ tân">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+    </div>
+</section>
+
+<div class="date-picker-overlay" id="datePickerOverlay" onclick="closeDatePicker()">
+    <div class="date-picker-popup" onclick="event.stopPropagation()">
+        <div class="calendar-months-grid">
+            {{ calendar_month('left', 'calTitleLeft', 'calDaysLeft') }}
+            {{ calendar_month('right', 'calTitleRight', 'calDaysRight') }}
+        </div>
+        <div class="calendar-footer">
+            <div class="cal-prompt" id="calPromptText">Select the check-in date</div>
+            <div class="cal-subtext">Prices in VND for one guest per night under special booking conditions</div>
+        </div>
+    </div>
+</div>
+
+<section class="booking-bar" id="booking-bar">
+    <form class="booking-form" action="/" method="GET">
+        <div class="booking-title">
+            <h3>BOOK ONLINE</h3>
+            <p>Guaranteed accommodation</p>
+        </div>
+
+        <div class="booking-field" style="cursor: pointer;" onclick="openDatePicker('checkin')">
+            <label>Check-in</label>
+            <div class="field-input-wrap">
+                <div class="guest-display" id="checkinDisplay">
+                    {{ (checkin[8:10] ~ '/' ~ checkin[5:7] ~ '/' ~ checkin[0:4]) if checkin else '' }}
+                </div>
+                <i class="fa-regular fa-calendar field-icon"></i>
+            </div>
+            <input type="hidden" id="checkinInput" name="checkin" value="{{ checkin or '' }}">
+        </div>
+
+        <div class="booking-field" style="cursor: pointer;" onclick="openDatePicker('checkout')">
+            <label>Check-out</label>
+            <div class="field-input-wrap">
+                <div class="guest-display" id="checkoutDisplay">
+                    {{ (checkout[8:10] ~ '/' ~ checkout[5:7] ~ '/' ~ checkout[0:4]) if checkout else '' }}
+                </div>
+                <i class="fa-regular fa-calendar field-icon"></i>
+            </div>
+            <input type="hidden" id="checkoutInput" name="checkout" value="{{ checkout or '' }}">
+        </div>
+
+        <div class="booking-field" style="cursor: pointer;" onclick="toggleGuestDropdown(event)">
+            <label>Guests</label>
+            <div class="field-input-wrap">
+                <div class="guest-display" id="guestSummary">2 adults, 0 children</div>
+                <i class="fa-solid fa-user field-icon"></i>
+            </div>
+
+            <input type="hidden" name="adults" id="adultsInput" value="2">
+            <input type="hidden" name="children" id="childrenInput" value="0">
+
+            <div class="guest-dropdown" id="guestDropdown" onclick="event.stopPropagation()">
+                <div class="guest-row">
+                    <span>Người lớn (Adults)</span>
+                    <div class="guest-controls">
+                        <button type="button" id="btnAdultsMinus" onclick="updateGuest('adults', -1)">-</button>
+                        <span id="adultsCount">2</span>
+                        <button type="button" id="btnAdultsPlus" onclick="updateGuest('adults', 1)">+</button>
+                    </div>
+                </div>
+                <div class="guest-row">
+                    <span>Trẻ em (Childrens)</span>
+                    <div class="guest-controls">
+                        <button type="button" id="btnChildrenMinus" onclick="updateGuest('children', -1)" disabled>-</button>
+                        <span id="childrenCount">0</span>
+                        <button type="button" id="btnChildrenPlus" onclick="updateGuest('children', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <input type="text" class="promo-input" name="promo" placeholder="I have a promo code">
+        </div>
+
+        <button type="submit" class="btn-find-room">FIND ROOM</button>
+
+    </form>
+</section>
+
+<section class="rooms-section" id="rooms-section">
+    <div class="section-header">
+        <h2>ACCOMMODATION & ROOM TYPES</h2>
+        <p>Lựa chọn hạng phòng phù hợp cho kỳ nghỉ của bạn</p>
+    </div>
+
+    <div class="rooms-grid">
+        {% set room_images = [
+            'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80'
+        ] %}
+
+        {% for lp in loai_phongs %}
+        <div class="room-card">
+            <img src="{{ room_images[loop.index0 % room_images|length] }}" alt="{{ lp.tenLoai }}">
+            <div class="room-card-body">
+                <h4>{{ lp.tenLoai }}</h4>
+                <p>{{ lp.moTa or 'Không gian sang trọng, đầy đủ tiện nghi cao cấp.' }}</p>
+                <div class="room-card-footer">
+                    <span class="room-price">{{ "{:,.0f}".format(lp.donGia) }} VNĐ / đêm</span>
+                    <a href="/book/{{ lp.maLoaiPhong }}" class="btn-select-room">Đặt phòng</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const $ = id => document.getElementById(id);
+
+    /* ================= 1. HERO SLIDER ================= */
+    const slides = [
+        {
+            img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=80",
+            title: "WELCOME TO THE MAJESTIC HOTEL",
+            desc: "Nestled in the serene charm of Da Lat, Ladalat Hotel blends semi-classical elegance with heartfelt hospitality, offering you and your loved ones a warm and memorable retreat."
+        },
+        {
+            img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80",
+            title: "SEMI-CLASSICAL LUXURY",
+            desc: "Experience panoramic views of the pine-covered valleys and tranquil lakes right from your private balcony."
+        },
+        {
+            img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1920&q=80",
+            title: "EXQUISITE DINING & LOUNGE",
+            desc: "Savor authentic Da Lat highland flavors and international cuisine crafted by our master chefs."
+        },
+        {
+            img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=80",
+            title: "ELEGANT SUITES & ROOMS",
+            desc: "Thoughtfully designed rooms combining classic architecture with modern five-star comforts."
+        },
+        {
+            img: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1920&q=80",
+            title: "MEMORABLE EVENTS & WEDDINGS",
+            desc: "Grand ballrooms and tailored services for unforgettable conferences, galas, and celebrations."
+        },
+        {
+            img: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1920&q=80",
+            title: "SERENE HIGHLAND RETREAT",
+            desc: "Unwind in the cool mountain breeze and discover the timeless romance of Da Lat."
+        }
+    ];
+
+    slides.forEach(s => { new Image().src = s.img; });
+
+    let currentSlide = 0;
+    let slideInterval;
+
+    function changeSlide(index) {
+        currentSlide = index % slides.length;
+        const { img, title, desc } = slides[currentSlide];
+
+        $("heroBanner").style.backgroundImage = `url('${img}')`;
+        $("heroTitle").innerText = title;
+        $("heroDesc").innerText = desc;
+        document.querySelectorAll(".indicator-bar").forEach((bar, i) => bar.classList.toggle("active", i === currentSlide));
+
+        resetAutoSlide();
+    }
+
+    function resetAutoSlide() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(() => changeSlide(currentSlide + 1), 4000);
+    }
+
+    resetAutoSlide();
+
+    /* ================= 2. GUEST SELECTOR ================= */
+    const guests = {
+        adults:   { val: 2, min: 1, max: 3, count: "adultsCount",   input: "adultsInput",   minus: "btnAdultsMinus",   plus: "btnAdultsPlus" },
+        children: { val: 0, min: 0, max: 2, count: "childrenCount", input: "childrenInput", minus: "btnChildrenMinus", plus: "btnChildrenPlus" }
+    };
+
+    function updateGuest(type, delta = 0) {
+        const g = guests[type];
+        g.val = Math.min(g.max, Math.max(g.min, g.val + delta));
+        $(g.count).innerText = g.val;
+        $(g.input).value = g.val;
+        $(g.minus).disabled = g.val <= g.min;
+        $(g.plus).disabled = g.val >= g.max;
+        $("guestSummary").innerText = `${guests.adults.val} adults, ${guests.children.val} children`;
+    }
+
+    updateGuest("adults");
+    updateGuest("children");
+
+    function toggleGuestDropdown(e) {
+        e.stopPropagation();
+        $("bookingUserDropdown")?.classList.remove("open");
+        $("guestDropdown").classList.toggle("open");
+    }
+
+    /* ================= 3. DUAL-MONTH DATE PICKER ================= */
+    const monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    ];
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const pad = n => String(n).padStart(2, "0");
+    const toYMD = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const toDMY = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+    const addDays = (d, days) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + days);
+
+    function parseYMD(str, fallbackOffset = 0) {
+        if (str && /^\d{4}-\d{2}-\d{2}$/.test(str.trim())) {
+            const [y, m, d] = str.trim().split("-").map(Number);
+            const parsed = new Date(y, m - 1, d);
+            if (!isNaN(parsed.getTime())) return parsed;
+        }
+        return addDays(today, fallbackOffset);
+    }
+
+    let checkinDate = parseYMD($("checkinInput").value, 0);
+    let checkoutDate = parseYMD($("checkoutInput").value, 1);
+    if (checkoutDate <= checkinDate) checkoutDate = addDays(checkinDate, 1);
+
+    let selectionStep = 0; // 0: chọn ngày nhận, 1: chọn ngày trả
+    let viewYear = checkinDate.getFullYear();
+    let viewMonth = checkinDate.getMonth();
+
+    function syncDateDisplays() {
+        $("checkinDisplay").innerText = toDMY(checkinDate);
+        $("checkinInput").value = toYMD(checkinDate);
+        if (checkoutDate) {
+            $("checkoutDisplay").innerText = toDMY(checkoutDate);
+            $("checkoutInput").value = toYMD(checkoutDate);
+        }
+    }
+    syncDateDisplays();
+
+    function openDatePicker(mode) {
+        $("guestDropdown")?.classList.remove("open");
+        $("bookingUserDropdown")?.classList.remove("open");
+
+        viewYear = checkinDate.getFullYear();
+        viewMonth = checkinDate.getMonth();
+        selectionStep = (mode === "checkout" && checkinDate) ? 1 : 0;
+        $("calPromptText").innerText = selectionStep ? "Select the check-out date" : "Select the check-in date";
+
+        renderCalendars();
+        $("datePickerOverlay").classList.add("open");
+    }
+
+    function closeDatePicker() {
+        if (!checkoutDate) {
+            checkoutDate = addDays(checkinDate, 1);
+            syncDateDisplays();
+        }
+        $("datePickerOverlay").classList.remove("open");
+    }
+
+    function changeCalMonth(delta) {
+        const next = new Date(viewYear, viewMonth + delta, 1);
+        viewYear = next.getFullYear();
+        viewMonth = next.getMonth();
+        renderCalendars();
+    }
+
+    function highlightHoverRange(hoverTime) {
+        const tIn = checkinDate?.getTime();
+        document.querySelectorAll(".day-cell.available").forEach(cell => {
+            const tCell = Number(cell.dataset.time);
+            cell.classList.toggle("in-range", Boolean(selectionStep === 1 && tIn && hoverTime && tCell > tIn && tCell <= hoverTime));
+        });
+    }
+
+    function renderSingleMonth(year, month, titleId, gridId) {
+        $(titleId).innerText = `${monthNames[month]} ${year}`;
+        const grid = $(gridId);
+        grid.innerHTML = "";
+
+        const startOffset = (new Date(year, month, 1).getDay() + 6) % 7;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const tIn = checkinDate?.getTime();
+        const tOut = checkoutDate?.getTime();
+
+        for (let i = 0; i < startOffset; i++) {
+            grid.insertAdjacentHTML("beforeend", '<div class="day-cell empty"></div>');
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+            const cellDate = new Date(year, month, d);
+            const cell = document.createElement("div");
+            cell.className = "day-cell";
+
+            if (cellDate < today) {
+                cell.classList.add("disabled");
+                cell.innerHTML = `<span>${d}</span>`;
+            } else {
+                const tCell = cellDate.getTime();
+                cell.classList.add("available");
+                cell.dataset.time = tCell;
+                cell.innerHTML = `<span>${d}</span><small>&bull;</small>`;
+
+                if (tCell === tIn) cell.classList.add("selected-start");
+                if (tCell === tOut) cell.classList.add("selected-end");
+                if (tIn && tOut && tCell > tIn && tCell < tOut) cell.classList.add("in-range");
+
+                cell.addEventListener("mouseenter", () => { if (selectionStep === 1) highlightHoverRange(tCell); });
+                cell.addEventListener("click", e => { e.stopPropagation(); handleDateSelect(cellDate); });
+            }
+            grid.appendChild(cell);
+        }
+    }
+
+    function renderCalendars() {
+        renderSingleMonth(viewYear, viewMonth, "calTitleLeft", "calDaysLeft");
+        const nextMonth = new Date(viewYear, viewMonth + 1, 1);
+        renderSingleMonth(nextMonth.getFullYear(), nextMonth.getMonth(), "calTitleRight", "calDaysRight");
+    }
+
+    function handleDateSelect(pickedDate) {
+        if (selectionStep === 0 || pickedDate <= checkinDate) {
+            checkinDate = pickedDate;
+            checkoutDate = null;
+            selectionStep = 1;
+            syncDateDisplays();
+            $("calPromptText").innerText = "Select the check-out date";
+            renderCalendars();
+        } else {
+            checkoutDate = pickedDate;
+            selectionStep = 0;
+            syncDateDisplays();
+            renderCalendars();
+            setTimeout(() => $("datePickerOverlay").classList.remove("open"), 180);
+        }
+    }
+
+    /* ================= 4. USER MENU & GLOBAL CLOSE ================= */
+    function toggleBookingUserMenu(e) {
+        e.stopPropagation();
+        $("guestDropdown")?.classList.remove("open");
+        $("bookingUserDropdown").classList.toggle("open");
+    }
+
+    function openAuthFromUserMenu(type) {
+        $("bookingUserDropdown").classList.remove("open");
+        openAuthModal(type);
+    }
+
+    document.addEventListener("click", () => {
+        $("guestDropdown")?.classList.remove("open");
+        $("bookingUserDropdown")?.classList.remove("open");
+    });
+</script>
+{% endblock %}

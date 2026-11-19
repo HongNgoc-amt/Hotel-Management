@@ -1,33 +1,11 @@
-from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy.engine import URL
-
-app = Flask(__name__)
-
-# ==============================
-# KẾT NỐI SQL SERVER
-# ==============================
-connection_url = URL.create(
-    "mssql+pyodbc",
-    host=r"LAPTOP-QOBGOUKS\SQLEXPRESS",
-    database="quanlykhachsan",
-    query={
-        "driver": "ODBC Driver 17 for SQL Server",
-        "Trusted_Connection": "yes",
-        "TrustServerCertificate": "yes"
-    }
-)
-
-app.config["SQLALCHEMY_DATABASE_URI"] = connection_url
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-
-db = SQLAlchemy(app)
+from flask_login import UserMixin
+from eapp import db, app
 
 
 # ==============================
 # 1. TÀI KHOẢN
 # ==============================
-class TaiKhoan(db.Model):
+class TaiKhoan(db.Model, UserMixin):
     __tablename__ = "TaiKhoan"
 
     maTaiKhoan = db.Column(db.String(20), primary_key=True)
@@ -35,6 +13,13 @@ class TaiKhoan(db.Model):
     matKhau = db.Column(db.String(255))
     email = db.Column(db.String(100))
     vaiTro = db.Column(db.String(50))
+
+    nhan_vien = db.relationship("NhanVien", back_populates="tai_khoan", uselist=False)
+    khach_hang = db.relationship("KhachHang", back_populates="tai_khoan", uselist=False)
+
+    # Ghi đè get_id() cho Flask-Login vì khóa chính tên là maTaiKhoan (không phải id)
+    def get_id(self):
+        return self.maTaiKhoan
 
 
 # ==============================
@@ -48,6 +33,8 @@ class LoaiKhach(db.Model):
     heSo = db.Column(db.Numeric(10, 2))
     tyLePhuThu = db.Column(db.Numeric(10, 2))
 
+    ds_khach_hang = db.relationship("KhachHang", back_populates="loai_khach")
+
 
 # ==============================
 # 3. LOẠI PHÒNG
@@ -60,6 +47,9 @@ class LoaiPhong(db.Model):
     soLuong = db.Column(db.Integer)
     donGia = db.Column(db.Numeric(15, 2))
     moTa = db.Column(db.String(255))
+
+    ds_phong = db.relationship("Phong", back_populates="loai_phong")
+    ds_dat_phong_chi_tiet = db.relationship("DatPhongChiTiet", back_populates="loai_phong")
 
 
 # ==============================
@@ -76,6 +66,11 @@ class NhanVien(db.Model):
     )
     tenNV = db.Column(db.String(100))
 
+    tai_khoan = db.relationship("TaiKhoan", back_populates="nhan_vien")
+    nguoi_quan_tri = db.relationship("NguoiQuanTri", back_populates="nhan_vien", uselist=False)
+    ds_phieu_thue = db.relationship("PhieuThuePhong", back_populates="nhan_vien")
+    ds_hoa_don = db.relationship("HoaDon", back_populates="nhan_vien")
+
 
 # ==============================
 # 5. NGƯỜI QUẢN TRỊ
@@ -88,6 +83,10 @@ class NguoiQuanTri(db.Model):
         db.ForeignKey("NhanVien.maNV"),
         primary_key=True
     )
+
+    nhan_vien = db.relationship("NhanVien", back_populates="nguoi_quan_tri")
+    ds_bao_cao = db.relationship("BaoCao", back_populates="nguoi_quan_tri")
+    ds_quy_dinh = db.relationship("QuyDinhKhachSan", back_populates="nguoi_quan_tri")
 
 
 # ==============================
@@ -112,6 +111,11 @@ class KhachHang(db.Model):
         db.ForeignKey("LoaiKhach.maLoaiKhach")
     )
 
+    tai_khoan = db.relationship("TaiKhoan", back_populates="khach_hang")
+    loai_khach = db.relationship("LoaiKhach", back_populates="ds_khach_hang")
+    ds_phieu_dat = db.relationship("PhieuDatPhong", back_populates="khach_hang")
+    ds_khach_thue_chi_tiet = db.relationship("KhachThueChiTiet", back_populates="khach_hang")
+
 
 # ==============================
 # 7. PHÒNG
@@ -127,6 +131,9 @@ class Phong(db.Model):
         db.String(20),
         db.ForeignKey("LoaiPhong.maLoaiPhong")
     )
+
+    loai_phong = db.relationship("LoaiPhong", back_populates="ds_phong")
+    ds_chi_tiet_phieu_thue = db.relationship("ChiTietPhieuThue", back_populates="phong")
 
 
 # ==============================
@@ -145,6 +152,10 @@ class PhieuDatPhong(db.Model):
     ngayTra = db.Column(db.Date)
     tongTien = db.Column(db.Numeric(15, 2))
     trangThai = db.Column(db.BigInteger)
+
+    khach_hang = db.relationship("KhachHang", back_populates="ds_phieu_dat")
+    ds_dat_phong_chi_tiet = db.relationship("DatPhongChiTiet", back_populates="phieu_dat")
+    phieu_thue = db.relationship("PhieuThuePhong", back_populates="phieu_dat", uselist=False)
 
 
 # ==============================
@@ -165,6 +176,9 @@ class DatPhongChiTiet(db.Model):
     soLuong = db.Column(db.Integer)
     donGia = db.Column(db.Numeric(15, 2))
 
+    phieu_dat = db.relationship("PhieuDatPhong", back_populates="ds_dat_phong_chi_tiet")
+    loai_phong = db.relationship("LoaiPhong", back_populates="ds_dat_phong_chi_tiet")
+
 
 # ==============================
 # 10. PHIẾU THUÊ PHÒNG
@@ -178,9 +192,18 @@ class PhieuThuePhong(db.Model):
         db.ForeignKey("PhieuDatPhong.maPhieuDat"),
         unique=True
     )
+    maNV = db.Column(
+        db.String(20),
+        db.ForeignKey("NhanVien.maNV")
+    )
     ngayNhanPhong = db.Column(db.Date)
     ngayTraPhong = db.Column(db.Date)
     trangThai = db.Column(db.String(50))
+
+    phieu_dat = db.relationship("PhieuDatPhong", back_populates="phieu_thue")
+    nhan_vien = db.relationship("NhanVien", back_populates="ds_phieu_thue")
+    ds_chi_tiet_phieu_thue = db.relationship("ChiTietPhieuThue", back_populates="phieu_thue")
+    hoa_don = db.relationship("HoaDon", back_populates="phieu_thue", uselist=False)
 
 
 # ==============================
@@ -189,10 +212,7 @@ class PhieuThuePhong(db.Model):
 class ChiTietPhieuThue(db.Model):
     __tablename__ = "ChiTietPhieuThue"
 
-    maChiTietPhieuThue = db.Column(
-        db.String(20),
-        primary_key=True
-    )
+    maChiTietPhieuThue = db.Column(db.String(20), primary_key=True)
     maPhieuThue = db.Column(
         db.String(20),
         db.ForeignKey("PhieuThuePhong.maPhieuThue")
@@ -201,6 +221,10 @@ class ChiTietPhieuThue(db.Model):
         db.String(20),
         db.ForeignKey("Phong.maPhong")
     )
+
+    phieu_thue = db.relationship("PhieuThuePhong", back_populates="ds_chi_tiet_phieu_thue")
+    phong = db.relationship("Phong", back_populates="ds_chi_tiet_phieu_thue")
+    ds_khach_thue_chi_tiet = db.relationship("KhachThueChiTiet", back_populates="chi_tiet_phieu_thue")
 
 
 # ==============================
@@ -220,6 +244,9 @@ class KhachThueChiTiet(db.Model):
         primary_key=True
     )
 
+    chi_tiet_phieu_thue = db.relationship("ChiTietPhieuThue", back_populates="ds_khach_thue_chi_tiet")
+    khach_hang = db.relationship("KhachHang", back_populates="ds_khach_thue_chi_tiet")
+
 
 # ==============================
 # 13. HÓA ĐƠN
@@ -233,11 +260,18 @@ class HoaDon(db.Model):
         db.ForeignKey("PhieuThuePhong.maPhieuThue"),
         unique=True
     )
+    maNV = db.Column(
+        db.String(20),
+        db.ForeignKey("NhanVien.maNV")
+    )
     ngayThanhToan = db.Column(db.Date)
     tienPhong = db.Column(db.Numeric(15, 2))
     tienPhuThu = db.Column(db.Numeric(15, 2))
     tongTien = db.Column(db.Numeric(15, 2))
     trangThai = db.Column(db.String(50))
+
+    phieu_thue = db.relationship("PhieuThuePhong", back_populates="hoa_don")
+    nhan_vien = db.relationship("NhanVien", back_populates="ds_hoa_don")
 
 
 # ==============================
@@ -257,6 +291,8 @@ class BaoCao(db.Model):
     ngayLap = db.Column(db.Date)
     duLieuBaoCao = db.Column(db.Text)
 
+    nguoi_quan_tri = db.relationship("NguoiQuanTri", back_populates="ds_bao_cao")
+
 
 # ==============================
 # 15. QUY ĐỊNH KHÁCH SẠN
@@ -273,27 +309,10 @@ class QuyDinhKhachSan(db.Model):
     soKhachToiDa = db.Column(db.Integer)
     tyLePhuThu = db.Column(db.Numeric(10, 2))
 
-
-# ==============================
-# TẠO CƠ SỞ DỮ LIỆU
-# ==============================
-with app.app_context():
-    try:
-        db.create_all()
-        print("Da tao 15 bang thanh cong!")
-    except Exception as e:
-        print("Loi ket noi hoac tao bang:")
-        print(e)
-        raise
-
-
-# ==============================
-# CHẠY FLASK
-# ==============================
-@app.route("/")
-def home():
-    return "He thong quan ly khach san dang hoat dong!"
+    nguoi_quan_tri = db.relationship("NguoiQuanTri", back_populates="ds_quy_dinh")
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    with app.app_context():
+        db.create_all()
+        print("Da tao 15 bang thanh cong!")
