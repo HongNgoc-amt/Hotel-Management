@@ -1,0 +1,126 @@
+{
+  "gallery_images": [
+    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=85",
+    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=85"
+  ],
+  "venues": [
+    {
+      "id": "breakfast",
+      "filter_key": "Bữa sáng",
+      "name": "Bữa sáng Majestic",
+      "tags": "Quốc tế · Buffet · Ban công đồi thông · Lựa chọn ăn chay · Wi-Fi miễn phí",
+      "rating": null,
+      "reviews": 0,
+      "image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=80",
+      "photos": [
+        "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1200&q=85"
+      ],
+      "schedules": [
+        { "label": "Các ngày trong tuần", "time": "06:30 - 10:30" },
+        { "label": "Những ngày cuối tuần", "time": "06:30 - 11:00" }
+      ],
+      "desc": "Khởi đầu ngày mới trong làn sương sớm Đà Lạt với tiệc buffet sáng phong phú gồm bánh ngọt Pháp mới nướng, phở truyền thống, trứng chế biến tại chỗ và cà phê Arabica Cầu Đất.",
+      "highlights": [
+        "Quầy bánh ngọt & trái cây Đà Lạt",
+        "Bếp mở chế biến món nóng tại chỗ",
+        "Trà Atisô & cà phê đặc sản miễn phí"
+      ]
+    },
+    {
+      "id": "le-jardin",
+      "filter_key": "Le Jardin",
+      "name": "Le Jardin",
+      "tags": "Quốc tế · Á - Âu · À La Carte · Buffet · Thực đơn hàng ngày · Dịch vụ phòng",
+      "rating": "5.0",
+      "reviews": 48,
+      "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+      "photos": [
+        "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85"
+      ],
+      "schedules": [
+        { "label": "Bữa sáng", "time": "06:30 - 10:30" },
+        { "label": "Bữa trưa", "time": "12:00 - 14:00" },
+        { "label": "Bữa tối", "time": "17:00 - 21:30" }
+      ],
+      "desc": "Nhà hàng chính phục vụ cả ngày với không gian bán cổ điển sang trọng, kết hợp tinh hoa ẩm thực châu Âu và đặc sản cao nguyên Lâm Đồng.",
+      "highlights": [
+        "Thực đơn À La Carte & Buffet theo mùa",
+        "Hầm rượu vang chọn lọc",
+        "Không gian ấm cúng hướng vườn thông"
+      ]
+    },
+    {
+      "id": "pinewood",
+      "filter_key": "Pinewood Bistro",
+      "name": "Pinewood Bistro",
+      "tags": "Đồ ăn nhẹ · Món ăn truyền thống · À La Carte · Rượu khai vị · Bữa tối",
+      "rating": "4.8",
+      "reviews": 64,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80",
+      "photos": [
+        "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1200&q=85"
+      ],
+      "schedules": [
+        { "label": "Phục vụ tối", "time": "16:00 - 21:30" }
+      ],
+      "desc": "Thưởng thức các món nướng trên đá núi lửa, lẩu gà lá é đặc trưng Đà Lạt và thực đơn fusion tinh tế trong ánh đèn vàng ấm áp.",
+      "highlights": [
+        "Nguyên liệu hữu cơ từ nông trại Đà Lạt",
+        "Khu vực bàn tiệc riêng cho gia đình",
+        "Phục vụ rượu khai vị trước bữa tối"
+      ]
+    },
+    {
+      "id": "the-lounge",
+      "filter_key": "The Lounge",
+      "name": "The Lounge",
+      "tags": "Quốc tế · Quán bar phục vụ đầy đủ · Cocktail · Trà chiều · Nhạc sống",
+      "rating": "4.9",
+      "reviews": 52,
+      "image": "https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&w=900&q=80",
+      "photos": [
+        "https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=85"
+      ],
+      "schedules": [
+        { "label": "Rượu khai vị", "time": "12:00 - 22:00" },
+        { "label": "Trà chiều", "time": "15:00 - 16:30" },
+        { "label": "Đồ uống & Nhạc sống", "time": "17:00 - 22:30" }
+      ],
+      "desc": "Quầy bar sảnh thanh lịch phục vụ bộ trà chiều kiểu Anh, bánh ngọt thủ công và các loại cocktail pha chế riêng bên tiếng piano du dương mỗi tối.",
+      "highlights": [
+        "Set trà chiều & bánh ngọt thủ công",
+        "Nhạc piano & acoustic mỗi tối cuối tuần",
+        "Cocktail đặc trưng từ trái cây cao nguyên"
+      ]
+    },
+    {
+      "id": "skyline-bar",
+      "filter_key": "Skyline Bar",
+      "name": "Skyline Tea & Bar",
+      "tags": "Sân thượng · Cocktail · Rượu vang · Ngắm hoàng hôn · Đồ ăn nhẹ",
+      "rating": "4.9",
+      "reviews": 39,
+      "image": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80",
+      "photos": [
+        "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=85"
+      ],
+      "schedules": [
+        { "label": "Mở cửa hàng ngày", "time": "15:30 - 23:00" }
+      ],
+      "desc": "Không gian tầng thượng thoáng đãng ngắm trọn hoàng hôn thung lũng thông với thực đơn vang nóng, cocktail thảo mộc và tapas nhẹ.",
+      "highlights": [
+        "Tầm nhìn 360 độ toàn cảnh thung lũng",
+        "Rượu vang nóng Mulled Wine đặc trưng",
+        "Không gian ngoài trời có lò sưởi ấm"
+      ]
+    }
+  ]
+}

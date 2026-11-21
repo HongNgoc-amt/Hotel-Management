@@ -1,0 +1,29 @@
+/* ==========================================================================
+   MAIN STYLESHEET - IMPORT TẤT CẢ MODULE THEO THỨ TỰ ƯU TIÊN
+   ========================================================================== */
+
+/* 1. Base */
+@import url('./base/variables.css');
+@import url('./base/reset.css');
+
+/* 2. Layout */
+@import url('./layout/navbar.css');
+@import url('./layout/booking-bar.css');
+@import url('./layout/footer.css');
+
+/* 3. Components */
+@import url('./components/date-picker.css');
+@import url('./components/auth-modal.css');
+@import url('./components/room-carousel.css');
+@import url('./components/room-modals.css');
+
+/* 4. Pages */
+@import url('./pages/home.css');
+@import url('./pages/rooms.css');
+@import url('./pages/search.css');
+@import url('./pages/addons.css');
+@import url('./pages/checkout.css');
+@import url('./pages/dining.css');
+@import url('./pages/experience.css');
+@import url('./pages/services.css');
+@import url('./pages/profile.css');

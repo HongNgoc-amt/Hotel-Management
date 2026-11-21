@@ -1,0 +1,200 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Ẩm thực & Nhà hàng - THE MAJESTIC Hotel{% endblock %}
+
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/dining.css') }}">{% endblock %}
+
+{% block content %}
+<div class="dining-page" id="diningPage" data-gallery='{{ gallery_images | tojson }}'>
+    <!-- PHẦN 1: HERO GIỚI THIỆU ẨM THỰC -->
+    <section class="dining-hero-section">
+        <div class="dining-container">
+            <nav class="dining-breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ url_for('home') }}">Trang chủ</a>
+                <span>&rsaquo;</span>
+                <a href="{{ url_for('home') }}">The Majestic Hotel</a>
+                <span>&rsaquo;</span>
+                <strong>Ăn uống</strong>
+            </nav>
+
+            <div class="dining-topbar">
+                <h1 class="dining-hotel-title">
+                    The Majestic Hotel
+                    <span class="dining-stars" aria-label="5 sao">
+                        {% for _ in range(5) %}<i class="fa-solid fa-star"></i>{% endfor %}
+                    </span>
+                </h1>
+            </div>
+
+            <div class="dining-hero-card">
+                <div class="dining-collage-grid">
+                    <div class="dining-collage-main" onclick="openDiningGallery(0)">
+                        <img src="{{ gallery_images[0] }}" alt="Không gian nhà hàng The Majestic Hotel">
+                        <button type="button" class="btn-view-gallery" onclick="event.stopPropagation(); openDiningGallery(0)">
+                            <i class="fa-regular fa-images"></i> XEM THƯ VIỆN HÌNH ẢNH
+                        </button>
+                    </div>
+
+                    <div class="dining-collage-stack">
+                        {% for idx, alt_text in [(1, 'Ẩm thực tinh tế'), (2, 'Quầy bar & Lounge')] %}
+                        <div class="dining-collage-sub" data-index="{{ idx }}" onclick="openDiningGallery(Number(this.dataset.index))">
+                            <img src="{{ gallery_images[idx] }}" alt="{{ alt_text }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="dining-hero-intro">
+                    <h2>Thưởng thức bữa tối ngon miệng tại khách sạn của chúng tôi ở Đà Lạt</h2>
+                    <p>
+                        Thưởng thức món ngon từ nhiều nhà hàng và quán bar ngay trong khuôn viên của The Majestic Hotel. Từ bữa sáng giàu dinh dưỡng đến thực đơn đặc sản cao nguyên tại Pinewood Bistro, có rất nhiều lựa chọn ẩm thực đa dạng để bạn thưởng thức. Thư giãn tại quầy bar bên sảnh hoặc ngắm cảnh đồi thông trong khi dùng bữa tại Le Jardin.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHẦN 2: BỘ LỌC NHÀ HÀNG, GIỚI THIỆU TỔNG QUAN & F&D FEATURES -->
+    <section class="dining-overview-section">
+        <div class="dining-container">
+            <div class="dining-filter-pills" id="diningFilterPills">
+                <button type="button" class="dining-pill active" data-filter="ALL" onclick="filterVenues('ALL')">
+                    Tất cả các Nhà hàng &amp; Quán bar
+                </button>
+                {% for v in venues %}
+                <button type="button" class="dining-pill" data-filter="{{ v.filter_key }}" onclick="filterVenues(this.dataset.filter)">
+                    {{ v.filter_key }}
+                </button>
+                {% endfor %}
+            </div>
+
+            <div class="dining-story-box">
+                <h3>Thưởng thức đặc sản địa phương và tiệc buffet thịnh soạn tại các nhà hàng của chúng tôi ở Đà Lạt</h3>
+                <p>
+                    Dù bạn đang muốn thưởng thức một đĩa thức ăn thoải mái, tiệc buffet theo chủ đề hay đặc sản Đà Lạt tươi ngon trong ngày, các nhà hàng tại The Majestic Hotel luôn sẵn sàng phục vụ nhiều phong cách ẩm thực khác nhau để thỏa mãn mong muốn của bạn. Le Jardin là nhà hàng phục vụ ăn uống cả ngày, nơi bạn thưởng thức điểm tâm cao cấp của khách sạn vào mỗi buổi sáng, và sau đó trong ngày, bạn có thể thưởng thức thực đơn Á – Âu tinh tế tại Pinewood Bistro.
+                </p>
+                <p>
+                    Khi bạn đã sẵn sàng để giải khát sau một ngày dạo bước giữa rừng thông hay khám phá trung tâm thành phố ngàn hoa, hãy đến một trong những quán bar của chúng tôi. Quầy bar ở sảnh The Lounge phục vụ nhiều loại cocktail, trà nóng và bánh ngọt đầy tính nghệ thuật trong bầu không khí dễ chịu, trong khi Skyline Tea &amp; Bar tầng thượng mang đến tầm nhìn toàn cảnh thung lũng lãng mạn.
+                </p>
+            </div>
+
+            <div class="fd-features-block">
+                <h2 class="dining-section-heading">F&amp;D Features</h2>
+                <div class="fd-features-grid">
+                    {% for icon, label in [
+                        ('fa-mug-saucer', 'Phục vụ Điểm tâm'),
+                        ('fa-bell-concierge', 'Phục vụ Bữa trưa'),
+                        ('fa-utensils', 'Phục vụ Bữa tối'),
+                        ('fa-martini-glass-citrus', 'Quán bar tại chỗ'),
+                        ('fa-music', 'Nhạc sống')
+                    ] %}
+                    <div class="fd-feature-card">
+                        <i class="fa-solid {{ icon }}"></i>
+                        <span>{{ label }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHẦN 3: DANH SÁCH THẺ NHÀ HÀNG VÀ QUÁN BAR -->
+    <section class="dining-venues-section" id="venuesGridSection">
+        <div class="dining-container">
+            <h2 class="dining-section-heading">The Majestic Hotel – Nhà hàng và quán bar</h2>
+
+            <div class="dining-venues-grid" id="diningVenuesGrid">
+                {% for v in venues %}
+                <article class="venue-card"
+                         data-filter-key="{{ v.filter_key }}"
+                         data-venue='{{ v | tojson }}'>
+                    <div class="venue-card-media" onclick="openVenueModal(this.closest('.venue-card'))">
+                        <img src="{{ v.image }}" alt="{{ v.name }}">
+                        <span class="venue-photo-badge" title="Xem hình ảnh">
+                            <i class="fa-regular fa-clone"></i>
+                        </span>
+                    </div>
+
+                    <div class="venue-card-body">
+                        <div>
+                            <p class="venue-tags">{{ v.tags }}</p>
+                            <h3 class="venue-name">{{ v.name }}</h3>
+
+                            {% if v.rating %}
+                            <div class="venue-rating">
+                                <span class="venue-rating-badge">{{ v.rating }}</span>
+                                <span class="venue-rating-dots" aria-hidden="true">
+                                    {% for _ in range(5) %}<i></i>{% endfor %}
+                                </span>
+                                <span class="venue-rating-count">({{ v.reviews }} đánh giá)</span>
+                            </div>
+                            {% endif %}
+
+                            <div class="venue-schedules">
+                                {% for sc in v.schedules %}
+                                <div class="venue-schedule-item">
+                                    <strong>{{ sc.label }}</strong>
+                                    <span>{{ sc.time }}</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <button type="button"
+                                class="btn-venue-more"
+                                onclick="openVenueModal(this.closest('.venue-card'))">
+                            XEM THÊM
+                        </button>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL CHI TIẾT NHÀ HÀNG / QUÁN BAR -->
+    <div class="dining-modal-overlay" id="venueModalOverlay" onclick="closeVenueModal()">
+        <div class="dining-modal-box" onclick="event.stopPropagation()">
+            <button type="button" class="dining-modal-close" onclick="closeVenueModal()">&times;</button>
+            <img id="vmImg" src="" alt="" class="dining-modal-img">
+            <div class="dining-modal-body">
+                <p class="venue-tags" id="vmTags"></p>
+                <h3 id="vmTitle"></h3>
+                <p class="vm-desc" id="vmDesc"></p>
+
+                <div class="vm-two-cols">
+                    <div>
+                        <h4>Giờ phục vụ</h4>
+                        <div id="vmSchedules"></div>
+                    </div>
+                    <div>
+                        <h4>Điểm nổi bật</h4>
+                        <ul id="vmHighlights"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL THƯ VIỆN HÌNH ẢNH -->
+    <div class="dining-modal-overlay" id="galleryModalOverlay" onclick="closeDiningGallery()">
+        <div class="gallery-lightbox-box" onclick="event.stopPropagation()">
+            <button type="button" class="dining-modal-close" onclick="closeDiningGallery()">&times;</button>
+            <img id="glMainImg" src="" alt="Thư viện hình ảnh ẩm thực">
+            <div class="gallery-lightbox-bar">
+                <button type="button" class="gl-nav-btn" onclick="stepDiningGallery(-1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <span id="glCounter">1 / 1</span>
+                <button type="button" class="gl-nav-btn" onclick="stepDiningGallery(1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dining.js') }}"></script>
+{% endblock %}

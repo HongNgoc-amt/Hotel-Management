@@ -19,12 +19,25 @@
                             <i class="fa-solid fa-chevron-down"></i>
                         </div>
                         <span class="dial-code">+84</span>
-                        <input type="tel" name="phone" placeholder="Số điện thoại" required>
+                        <input type="tel"
+                            name="phone"
+                            placeholder="Số điện thoại (VD: 0901234567)"
+                            maxlength="10"
+                            pattern="^0?[35789][0-9]{8}$"
+                            title="Vui lòng nhập số điện thoại hợp lệ (9 hoặc 10 chữ số)"
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                            required>
                     </div>
 
                     <div class="signup-icon-input">
                         <i class="fa-regular fa-envelope left-ic"></i>
-                        <input type="email" name="email" placeholder="Email" required>
+                        <input type="email"
+                            name="email"
+                            placeholder="Email * (VD: nguyenvana@gmail.com)"
+                            pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                            title="Vui lòng nhập email đúng định dạng (VD: ten@gmail.com)"
+                            oninput="this.value = this.value.replace(/\s/g, '')"
+                            required>
                     </div>
 
                     <div class="signup-icon-input">
@@ -62,9 +75,13 @@
                     </div>
                     <h3>Join our loyalty program</h3>
                     <ul>
-                        <li>Unlock exclusive discounts for your stay.</li>
-                        <li>Book more and get bigger discounts on future stays.</li>
-                        <li>Book accommodation in no time by having your contact details filled in automatically.</li>
+                        {% for perk in [
+                            'Unlock exclusive discounts for your stay.',
+                            'Book more and get bigger discounts on future stays.',
+                            'Book accommodation in no time by having your contact details filled in automatically.'
+                        ] %}
+                        <li>{{ perk }}</li>
+                        {% endfor %}
                     </ul>
                 </div>
             </div>

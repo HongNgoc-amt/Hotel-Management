@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --primary-teal: #0E4D6E;
+    --primary-teal-dark: #09364f;
+    --overlay-teal: rgba(12, 66, 94, 0.80);
+    --accent-gold: #E6C235;
+    --accent-gold-hover: #d4b024;
+    --gold-dark: #A88E28;
+    --input-bg: #DCE0E5;
+    --bg-light: #F8FAFC;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+    --border-light: #E2E8F0;
+    --border-muted: #CBD5E1;
+    --danger: #DC2626;
+    --white: #ffffff;
+}

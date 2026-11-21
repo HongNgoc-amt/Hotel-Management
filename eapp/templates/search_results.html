@@ -1,0 +1,125 @@
+{% extends 'layout/base.html' %}
+
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/search.css') }}">{% endblock %}
+
+{% macro calendar_month(picker, side, title_id, days_id) %}
+<div class="calendar-month">
+    <div class="calendar-header">
+        {% if side == 'left' %}
+            <button type="button" class="cal-nav-btn" onclick="changeCalMonth('{{ picker }}', -1)" title="Tháng trước">&#8592;</button>
+        {% else %}
+            <span style="width: 28px;"></span>
+        {% endif %}
+        <span class="cal-month-title" id="{{ title_id }}"></span>
+        {% if side == 'right' %}
+            <button type="button" class="cal-nav-btn" onclick="changeCalMonth('{{ picker }}', 1)" title="Tháng sau">&#8594;</button>
+        {% else %}
+            <span style="width: 28px;"></span>
+        {% endif %}
+    </div>
+    <div class="calendar-weekdays">
+        {% for day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] %}<span>{{ day }}</span>{% endfor %}
+        <span class="weekend">Sat</span><span class="weekend">Sun</span>
+    </div>
+    <div class="calendar-days" id="{{ days_id }}"></div>
+</div>
+{% endmacro %}
+
+{% macro guest_dropdown(key, dropdown_id, count_id, list_id, extra_class='', initial_count=1) %}
+<div class="guest-dropdown multi-room-dropdown {{ extra_class }}" id="{{ dropdown_id }}" onclick="event.stopPropagation()">
+    <div class="multi-room-top">
+        <strong>Phòng</strong>
+        <div class="guest-controls">
+            <button type="button" onclick="guestManagers['{{ key }}'].changeCount(-1)">-</button>
+            <span id="{{ count_id }}">{{ initial_count }}</span>
+            <button type="button" onclick="guestManagers['{{ key }}'].changeCount(1)">+</button>
+        </div>
+    </div>
+    <div id="{{ list_id }}" class="room-criteria-list"></div>
+    <div class="multi-room-footer">
+        <button type="button" class="btn-add-room" onclick="guestManagers['{{ key }}'].addRoom()">+ THÊM PHÒNG MỚI</button>
+        <button type="button" class="btn-done-rooms" onclick="guestManagers['{{ key }}'].close()">XONG</button>
+    </div>
+</div>
+{% endmacro %}
+
+{% block title %}Chọn phòng - THE MAJESTIC Hotel{% endblock %}
+
+{% block content %}
+<section class="search-results-page">
+    <!-- THANH TÌM KIẾM TRỰC TIẾP -->
+    <form class="search-top-filter-bar" action="/search" method="GET" onsubmit="guestManagers.search.sync()">
+        <div class="filter-bar-item" onclick="openDatePicker()">
+            <i class="fa-regular fa-calendar filter-bar-icon"></i>
+            <div class="filter-bar-text">
+                <span>Nhận phòng - Trả phòng</span>
+                <strong id="topDateRangeDisplay">
+                    {{ checkin[8:10] }}/{{ checkin[5:7] }}/{{ checkin[0:4] }} - {{ checkout[8:10] }}/{{ checkout[5:7] }}/{{ checkout[0:4] }} ({{ nights }} đêm)
+                </strong>
+            </div>
+            <i class="fa-solid fa-chevron-down filter-bar-arrow"></i>
+            <input type="hidden" id="checkinInput" name="checkin" value="{{ checkin }}">
+            <input type="hidden" id="checkoutInput" name="checkout" value="{{ checkout }}">
+        </div>
+
+        <div class="filter-bar-divider"></div>
+
+        <div class="filter-bar-item" id="topGuestField" onclick="guestManagers.search.toggle(event)">
+            <i class="fa-solid fa-door-open filter-bar-icon"></i>
+            <div class="filter-bar-text">
+                <span>Số phòng và số khách</span>
+                <strong id="topGuestSummary">{{ rooms_criteria|length }} phòng</strong>
+            </div>
+            <i class="fa-solid fa-chevron-down filter-bar-arrow"></i>
+
+            <input type="hidden" name="adults" id="adultsInput" value="2">
+            <input type="hidden" name="children" id="childrenInput" value="0">
+            <input type="hidden" name="rooms_json" id="roomsJsonInput" value='{{ rooms_criteria | tojson }}'>
+
+            {{ guest_dropdown('search', 'topGuestDropdown', 'totalRoomsCount', 'roomCriteriaList', 'top-bar-dropdown', rooms_criteria|length) }}
+        </div>
+
+        <button type="submit" class="btn-search-inline" id="btnSearchInline">TÌM KIẾM</button>
+    </form>
+
+    <!-- POPUP LỊCH 2 THÁNG -->
+    <div class="date-picker-overlay top-picker-overlay" id="datePickerOverlay" onclick="closeDatePicker()">
+        <div class="date-picker-popup" onclick="event.stopPropagation()">
+            <div class="calendar-months-grid">
+                {{ calendar_month('search', 'left', 'calTitleLeft', 'calDaysLeft') }}
+                {{ calendar_month('search', 'right', 'calTitleRight', 'calDaysRight') }}
+            </div>
+            <div class="calendar-footer">
+                <div class="cal-prompt" id="calPromptText">Chọn ngày nhận phòng</div>
+                <div class="cal-subtext">Chọn xong ngày nhận &amp; trả phòng rồi bấm <strong>TÌM KIẾM</strong> để cập nhật danh sách phòng trống</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- THANH CHUYỂN TAB TỪNG PHÒNG -->
+    <div class="multi-room-nav-bar">
+        <div id="multiRoomTabs" class="multi-room-tabs" style="display: none;"></div>
+        <button type="button" id="btnProceedAllBookings" class="btn-select-booking" style="display: none;" onclick="goToBookingPage()">
+            ĐẶT PHÒNG NGAY →
+        </button>
+    </div>
+
+    <!-- BANNER TIÊU CHÍ & DANH SÁCH PHÒNG -->
+    <div id="activeRoomBanner" class="active-room-banner"></div>
+    <div id="roomListContainer"
+         class="search-room-list"
+         data-room-types='{{ room_types_data | tojson }}'
+         data-rooms-criteria='{{ rooms_criteria | tojson }}'
+         data-checkin="{{ checkin }}"
+         data-checkout="{{ checkout }}"
+         data-nights="{{ nights }}"
+         data-preferred-room-id="{{ preferred_room_id or '' }}"
+         data-preferred-room-name="{{ preferred_room_name or '' }}">
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/booking-core.js') }}"></script>
+<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+{% endblock %}

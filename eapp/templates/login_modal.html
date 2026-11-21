@@ -35,7 +35,7 @@
                 <div class="login-sub-links">
                     <a href="#" class="activate-link">KÍCH HOẠT TÀI KHOẢN CỦA QUÝ KHÁCH &rarr;</a>
                     <p>
-                        Chưa là hội viên Ladalat Rewards?
+                        Chưa là hội viên The Majestic Rewards?
                         <a href="#" onclick="openAuthModal('register'); return false;">Tham gia với chúng tôi</a>
                     </p>
                 </div>
@@ -44,9 +44,9 @@
             <div class="login-right-col">
                 <h4>Chưa là hội viên The Majestic Rewards?</h4>
                 <div class="loyalty-cards-showcase">
-                    <div class="tier-card card-club"><span>MAJESTIC</span><strong>CLUB</strong></div>
-                    <div class="tier-card card-premium"><span>MAJESTIC</span><strong>PREMIUM</strong></div>
-                    <div class="tier-card card-vip"><span>MAJESTIC</span><strong>VIP</strong></div>
+                    {% for tier in ['club', 'premium', 'vip'] %}
+                    <div class="tier-card card-{{ tier }}"><span>MAJESTIC</span><strong>{{ tier | upper }}</strong></div>
+                    {% endfor %}
                 </div>
                 <button type="button" class="btn-join-outline" onclick="openAuthModal('register')">
                     THAM GIA VỚI CHÚNG TÔI

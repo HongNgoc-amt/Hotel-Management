@@ -1,0 +1,710 @@
+/* ================= TRANG PHÒNG: HERO & TIỆN ÍCH NGƯỜI KHUYẾT TẬT ================= */
+.rm-intro-wrapper {
+    background-color: #EFEFEF;
+    color: #0F172A;
+}
+
+.rm-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ================= PHẦN 1: HERO ================= */
+.rm-hero-section {
+    background-color: #FFFFFF;
+    padding: 18px 0 32px;
+}
+
+.rm-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #64748B;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.rm-breadcrumb a {
+    color: #475569;
+    text-decoration: none;
+}
+
+.rm-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.rm-topbar {
+    margin-bottom: 18px;
+}
+
+.rm-hotel-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.rm-stars {
+    display: inline-flex;
+    gap: 3px;
+    font-size: 13px;
+    color: #0F172A;
+}
+
+.rm-hero-card {
+    display: grid;
+    grid-template-columns: 1.85fr 1fr;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.rm-collage-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 3px;
+    background: #E2E8F0;
+    height: 440px;
+}
+
+.rm-collage-main {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.rm-collage-main img,
+.rm-collage-sub img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+}
+
+.rm-collage-main:hover img,
+.rm-collage-sub:hover img {
+    transform: scale(1.03);
+}
+
+.rm-collage-stack {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    height: 440px;
+}
+
+.rm-collage-sub {
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.btn-rm-gallery {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    background: rgba(51, 65, 85, 0.85);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-rm-gallery:hover {
+    background: #0F172A;
+}
+
+.rm-hero-intro {
+    padding: 36px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background: #FFFFFF;
+}
+
+.rm-hero-intro h2 {
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #0F172A;
+    margin: 0 0 16px;
+}
+
+.rm-hero-intro p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #334155;
+    margin: 0 0 20px;
+}
+
+.rm-checkin-badge {
+    display: inline-block;
+    background: #F1F5F9;
+    color: #0F172A;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 999px;
+}
+
+/* ================= PHẦN 2: GIỚI THIỆU & TIỆN ÍCH NGƯỜI KHUYẾT TẬT ================= */
+.rm-overview-section {
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    padding: 38px 0 42px;
+}
+
+.rm-overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 2.25fr;
+    gap: 44px;
+    align-items: start;
+}
+
+.rm-overview-grid h2 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #0F172A;
+    margin: 0;
+}
+
+.rm-overview-details p {
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: #334155;
+    margin: 0 0 14px;
+}
+
+.rm-overview-details h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 18px 0 8px;
+}
+
+.rm-access-label {
+    margin-bottom: 8px !important;
+}
+
+.rm-access-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #334155;
+}
+
+/* ================= PHẦN 3: DẢI CHỌN NHANH LOẠI PHÒNG ================= */
+.rm-quick-strip-section {
+    padding: 32px 0 24px;
+}
+
+.rm-quick-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.rm-quick-header h2 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #0F172A;
+    margin: 0;
+}
+
+.rm-quick-nav {
+    display: flex;
+    gap: 8px;
+}
+
+.rm-circle-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #94A3B8;
+    background: #FFFFFF;
+    color: #0F172A;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.rm-circle-btn:hover {
+    background: #0F172A;
+    border-color: #0F172A;
+    color: #FFFFFF;
+}
+
+.rm-quick-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 56px) / 5);
+    gap: 14px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.rm-quick-track::-webkit-scrollbar {
+    display: none;
+}
+
+.rm-quick-card {
+    background: #FFFFFF;
+    border-radius: 8px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    min-height: 104px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    transition: all 0.2s ease;
+}
+
+.rm-quick-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+}
+
+.rm-quick-card.active {
+    background: #23272D;
+    color: #FFFFFF;
+}
+
+.rm-quick-thumb {
+    height: 100%;
+    overflow: hidden;
+}
+
+.rm-quick-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.rm-quick-info {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rm-quick-info h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.rm-quick-info span {
+    font-size: 11.5px;
+    color: #64748B;
+    margin-bottom: 2px;
+}
+
+.rm-quick-info p {
+    font-size: 11.5px;
+    color: #475569;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rm-quick-card.active .rm-quick-info span,
+.rm-quick-card.active .rm-quick-info p {
+    color: #CBD5E1;
+}
+
+/* ================= LIGHTBOX MODAL ================= */
+.rm-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1060;
+}
+
+.rm-modal-overlay.open {
+    display: flex;
+}
+
+.rm-lightbox-box {
+    position: relative;
+    max-width: 880px;
+    width: 100%;
+    background: #0F172A;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.rm-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.92);
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.rm-lightbox-box img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.rm-lightbox-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 12px;
+    color: #FFFFFF;
+    font-size: 13.5px;
+}
+
+.rm-nav-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: transparent;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+@media (max-width: 1180px) {
+    .rm-quick-track {
+        grid-auto-columns: calc((100% - 28px) / 3);
+    }
+}
+
+@media (max-width: 1024px) {
+    .rm-hero-card,
+    .rm-overview-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .rm-collage-grid { grid-template-columns: 1fr; height: 280px; }
+    .rm-collage-stack { display: none; }
+    .rm-quick-track { grid-auto-columns: 82%; }
+}
+
+/* ================= TRANG CHI TIẾT LOẠI PHÒNG (/ROOMS) ================= */
+.room-showcase-page {
+    background-color: #F4F5F7;
+    padding: 38px 6% 64px;
+    min-height: calc(100vh - 162px);
+}
+
+.showcase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.showcase-header h2 {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.showcase-nav-arrows {
+    display: flex;
+    gap: 10px;
+}
+
+.circle-arrow-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-muted);
+    background: var(--white);
+    color: #475569;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.circle-arrow-btn:hover {
+    background-color: var(--primary-teal);
+    color: var(--white);
+    border-color: var(--primary-teal);
+}
+
+.room-tabs-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(255px, 1fr);
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    scrollbar-width: none;
+}
+
+.room-tabs-track::-webkit-scrollbar {
+    display: none;
+}
+
+.room-tab-card {
+    display: flex;
+    height: 104px;
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1.5px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.room-tab-card img {
+    width: 96px;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.room-tab-info {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.room-tab-info h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.room-tab-info p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.35;
+}
+
+.tab-bed-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.room-tab-card.active {
+    background-color: var(--text-dark);
+    box-shadow: 0 6px 16px rgba(30, 41, 59, 0.25);
+}
+
+.room-tab-card.active h4 {
+    color: var(--white);
+}
+
+.room-tab-card.active p {
+    color: var(--border-muted);
+}
+
+.room-detail-container {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.room-gallery-box {
+    position: relative;
+    height: 510px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--border-light);
+}
+
+.room-gallery-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-dots {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.28);
+    border-radius: 20px;
+}
+
+.gallery-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.gallery-dot.active {
+    background: var(--white);
+    transform: scale(1.2);
+}
+
+.room-info-panel {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.detail-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.detail-title-row h3 {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.detail-price {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--primary-teal);
+    white-space: nowrap;
+}
+
+.detail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.spec-badge {
+    background-color: #F1F5F9;
+    color: #475569;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.detail-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #475569;
+    margin-bottom: 20px;
+}
+
+.amenities-heading {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+}
+
+.amenities-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    margin-bottom: 24px;
+}
+
+.amenity-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12.5px;
+    color: #334155;
+}
+
+.amenity-item i {
+    width: 16px;
+    text-align: center;
+    color: var(--primary-teal);
+    font-size: 14px;
+}
+
+.btn-book-detail {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    text-align: center;
+    background-color: var(--primary-teal);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.btn-book-detail:hover {
+    background-color: var(--primary-teal-dark);
+}
+
+/* ================= RESPONSIVE CHI TIẾT PHÒNG ================= */
+@media (max-width: 992px) {
+    .room-detail-container {
+        grid-template-columns: 1fr;
+    }
+
+    .room-gallery-box {
+        height: 340px;
+    }
+}

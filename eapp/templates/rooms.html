@@ -1,7 +1,174 @@
 {% extends "layout/base.html" %}
 
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/rooms.css') }}">{% endblock %}
+
+{% macro calendar_month(picker, side, title_id, days_id) %}
+<div class="calendar-month">
+    <div class="calendar-header">
+        {% if side == 'left' %}
+            <button type="button" class="cal-nav-btn" onclick="changeCalMonth('{{ picker }}', -1)" title="Tháng trước">&#8592;</button>
+        {% else %}
+            <span style="width: 28px;"></span>
+        {% endif %}
+        <span class="cal-month-title" id="{{ title_id }}"></span>
+        {% if side == 'right' %}
+            <button type="button" class="cal-nav-btn" onclick="changeCalMonth('{{ picker }}', 1)" title="Tháng sau">&#8594;</button>
+        {% else %}
+            <span style="width: 28px;"></span>
+        {% endif %}
+    </div>
+    <div class="calendar-weekdays">
+        {% for day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] %}<span>{{ day }}</span>{% endfor %}
+        <span class="weekend">Sat</span><span class="weekend">Sun</span>
+    </div>
+    <div class="calendar-days" id="{{ days_id }}"></div>
+</div>
+{% endmacro %}
+
+{% macro guest_dropdown(key, dropdown_id, count_id, list_id, extra_class='', initial_count=1) %}
+<div class="guest-dropdown multi-room-dropdown {{ extra_class }}" id="{{ dropdown_id }}" onclick="event.stopPropagation()">
+    <div class="multi-room-top">
+        <strong>Phòng</strong>
+        <div class="guest-controls">
+            <button type="button" onclick="guestManagers['{{ key }}'].changeCount(-1)">-</button>
+            <span id="{{ count_id }}">{{ initial_count }}</span>
+            <button type="button" onclick="guestManagers['{{ key }}'].changeCount(1)">+</button>
+        </div>
+    </div>
+    <div id="{{ list_id }}" class="room-criteria-list"></div>
+    <div class="multi-room-footer">
+        <button type="button" class="btn-add-room" onclick="guestManagers['{{ key }}'].addRoom()">+ THÊM PHÒNG MỚI</button>
+        <button type="button" class="btn-done-rooms" onclick="guestManagers['{{ key }}'].close()">XONG</button>
+    </div>
+</div>
+{% endmacro %}
+
 {% block content %}
-<section class="room-showcase-page">
+{% set default_room_page = {
+    "gallery_images": [
+        "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85",
+        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85"
+    ],
+    "hero": {
+        "title": "Ngắm nhìn cảnh đồi thông tuyệt đẹp từ các phòng và căn suite của chúng tôi",
+        "description": "Thư thả trong chiếc áo choàng tắm mềm mại và tận hưởng cảm giác sảng khoái giữa khí trời se lạnh tại Đà Lạt. Để kỳ nghỉ của bạn thêm trọn vẹn, hãy đặt phòng Deluxe có ban công riêng hoặc căn Suite hướng thung lũng thông xanh mát.",
+        "checkin_checkout": "Nhận phòng: 14:00 | Trả phòng: 12:00"
+    },
+    "overview": {
+        "heading": "Nạp lại năng lượng trong các phòng khách sạn và các căn suite hiện đại ở Đà Lạt",
+        "description": "Với hệ thống phòng nghỉ và căn suite bán cổ điển được thiết kế tinh tế để tận hưởng trọn vẹn vẻ đẹp của đồi thông phố núi, The Majestic Hotel thực sự là ốc đảo thư giãn dành cho khách lưu trú. Mỗi buổi sáng, hãy pha cho mình một tách trà nóng hoặc cà phê thơm lừng và ngắm nhìn khung cảnh thung lũng mờ sương từ ban công riêng.",
+        "accessibility_title": "Tiện ích dành cho người khuyết tật",
+        "accessibility_intro": "Chúng tôi hiểu rằng tiện ích dành cho người khuyết tật là rất quan trọng đối với khách hàng của chúng tôi. Vui lòng liên hệ với khách sạn để xác nhận xem phòng dành cho người khuyết tật có đáp ứng nhu cầu của bạn hay không hoặc nếu bạn có bất kỳ câu hỏi nào khác.",
+        "accessibility_list_label": "Khách sạn này có các phòng phù hợp cho người khuyết tật có thể bao gồm các tiện ích sau:",
+        "accessibility_items": [
+            "Tiện nghi trong phạm vi tiếp cận cho người khuyết tật",
+            "Thiết bị cảnh báo khẩn cấp bằng âm thanh và hình ảnh",
+            "Tay nắm cửa thiết kế trợ lực",
+            "Phòng tắm dành cho người khuyết tật ngồi xe lăn",
+            "Sảnh và thang máy rộng dành cho xe lăn",
+            "Lối vào công cộng có đường dốc dành cho xe lăn",
+            "Phòng vệ sinh công cộng dành cho người khuyết tật ngồi xe lăn",
+            "Xe lăn có sẵn theo yêu cầu tại quầy lễ tân"
+        ]
+    }
+} %}
+{% set rdata = room_page_data or default_room_page %}
+
+<div class="rm-intro-wrapper" id="rmIntroPage" data-gallery='{{ rdata.gallery_images | tojson }}'>
+    <!-- PHẦN 1: HERO COLLAGE 3 KHUNG ẢNH + GIỜ NHẬN/TRẢ PHÒNG -->
+    <section class="rm-hero-section">
+        <div class="rm-container">
+            <nav class="rm-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Trang chủ</a>
+                <span>&rsaquo;</span>
+                <a href="/">The Majestic Hotel</a>
+                <span>&rsaquo;</span>
+                <strong>Phòng</strong>
+            </nav>
+
+            <div class="rm-topbar">
+                <h1 class="rm-hotel-title">
+                    The Majestic Hotel
+                    <span class="rm-stars" aria-label="5 sao">
+                        {% for _ in range(5) %}<i class="fa-solid fa-star"></i>{% endfor %}
+                    </span>
+                </h1>
+            </div>
+
+            <div class="rm-hero-card">
+                <div class="rm-collage-grid">
+                    <div class="rm-collage-main" onclick="openRmGallery(0)">
+                        <img src="{{ rdata.gallery_images[0] }}" alt="{{ rdata.hero.title }}">
+                        <button type="button" class="btn-rm-gallery" onclick="event.stopPropagation(); openRmGallery(0)">
+                            <i class="fa-regular fa-images"></i> XEM THƯ VIỆN HÌNH ẢNH
+                        </button>
+                    </div>
+
+                    <div class="rm-collage-stack">
+                        {% for idx, alt_text in [(1, 'Phòng nghỉ dưỡng'), (2, 'Căn Suite cao cấp')] %}
+                        <div class="rm-collage-sub" data-index="{{ idx }}" onclick="openRmGallery(Number(this.dataset.index))">
+                            <img src="{{ rdata.gallery_images[idx] }}" alt="{{ alt_text }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="rm-hero-intro">
+                    <h2>{{ rdata.hero.title }}</h2>
+                    <p>{{ rdata.hero.description }}</p>
+                    <div class="rm-checkin-badge">{{ rdata.hero.checkin_checkout }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHẦN 2: GIỚI THIỆU PHÒNG & TIỆN ÍCH DÀNH CHO NGƯỜI KHUYẾT TẬT -->
+    <section class="rm-overview-section">
+        <div class="rm-container rm-overview-grid">
+            <h2>{{ rdata.overview.heading }}</h2>
+
+            <div class="rm-overview-details">
+                <p>{{ rdata.overview.description }}</p>
+
+                <h3>{{ rdata.overview.accessibility_title }}</h3>
+                <p>{{ rdata.overview.accessibility_intro }}</p>
+                <p class="rm-access-label">{{ rdata.overview.accessibility_list_label }}</p>
+
+                <ul class="rm-access-list">
+                    {% for item in rdata.overview.accessibility_items %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL THƯ VIỆN HÌNH ẢNH -->
+    <div class="rm-modal-overlay" id="rmGalleryOverlay" onclick="closeRmGallery()">
+        <div class="rm-lightbox-box" onclick="event.stopPropagation()">
+            <button type="button" class="rm-modal-close" onclick="closeRmGallery()">&times;</button>
+            <img id="rmGlMainImg" src="" alt="Thư viện hình ảnh phòng">
+            <div class="rm-lightbox-bar">
+                <button type="button" class="rm-nav-btn" onclick="stepRmGallery(-1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <span id="rmGlCounter">1 / 1</span>
+                <button type="button" class="rm-nav-btn" onclick="stepRmGallery(1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PHẦN 3: DANH SÁCH CHỌN & CHI TIẾT TỪNG HẠNG PHÒNG -->
+<section class="room-showcase-page"
+         id="roomShowcasePage"
+         data-checkin="{{ checkin or '' }}"
+         data-checkout="{{ checkout or '' }}">
     <div class="showcase-header">
         <h2>The Majestic Hotel – Loại phòng</h2>
         <div class="showcase-nav-arrows">
@@ -15,14 +182,16 @@
     </div>
 
     <div class="room-tabs-track" id="roomTabsTrack">
+        {% set fallback_tab_img = 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80' %}
         {% for lp in loai_phongs %}
+        {% set has_gallery = lp.danhSachAnh and lp.danhSachAnh is not string and lp.danhSachAnh|length > 0 %}
+        {% set tab_img = lp.hinhAnh or (lp.danhSachAnh[0] if has_gallery else fallback_tab_img) %}
         <div class="room-tab-card" data-index="{{ loop.index0 }}" onclick="selectRoomTab(+this.dataset.index)">
-            <img src="{{ lp.hinhAnh or 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80' }}"
-                 alt="{{ lp.tenLoai }}">
+            <img src="{{ tab_img }}" alt="{{ lp.tenLoai }}">
             <div class="room-tab-info">
                 <h4>{{ lp.tenLoai }}</h4>
-                <p>{{ lp.dienTich or (40 + loop.index0 * 15) }} m²</p>
-                <p class="tab-bed-text">{{ lp.loaiGiuong or '1 giường cỡ king hoặc 2 giường đơn' }}</p>
+                <p>{{ lp.dienTich or 25 }} m²</p>
+                <p class="tab-bed-text">{{ lp.loaiGiuong or '1 giường đôi' }}</p>
             </div>
         </div>
         {% endfor %}
@@ -42,112 +211,116 @@
                 </div>
 
                 <div class="detail-badges">
-                    <span class="spec-badge" id="badgeArea">45 m²</span>
-                    <span class="spec-badge" id="badgeGuests">3 người lớn</span>
-                    <span class="spec-badge" id="badgeBed">2 giường đơn hoặc 1 giường cỡ king</span>
+                    <span class="spec-badge" id="badgeArea">25 m²</span>
+                    <span class="spec-badge" id="badgeGuests">Tối đa 2 khách</span>
+                    <span class="spec-badge" id="badgeBed">1 giường đôi</span>
                 </div>
 
                 <p class="detail-desc" id="detailDesc"></p>
 
                 <h5 class="amenities-heading">Tiện nghi chính</h5>
-                {% set amenities = [
-                    ('fa-building', 'Ban công hướng đồi thông'),
-                    ('fa-bath', 'Bồn tắm độc lập'),
-                    ('fa-mug-hot', 'Tiện nghi trà và cà phê'),
-                    ('fa-tv', 'Tivi màn hình phẳng'),
-                    ('fa-wifi', 'Wi-Fi miễn phí tốc độ cao'),
-                    ('fa-vault', 'Két sắt trong phòng'),
-                    ('fa-snowflake', 'Điều hòa hai chiều'),
-                    ('fa-wheelchair', 'Hỗ trợ lối đi thuận tiện')
-                ] %}
-                <div class="amenities-grid">
-                    {% for icon, label in amenities %}
-                        <div class="amenity-item"><i class="fa-solid {{ icon }}"></i> {{ label }}</div>
-                    {% endfor %}
-                </div>
+                <div class="amenities-grid" id="detailAmenitiesGrid"></div>
             </div>
 
-            <a id="btnBookRoomDetail" href="/" class="btn-book-detail">ĐẶT NGAY</a>
+            <button type="button"
+                    id="btnBookRoomDetail"
+                    class="btn-book-detail"
+                    style="border: none; cursor: pointer; width: 100%;"
+                    onclick="openQuickRoomModal(this)">
+                ĐẶT NGAY
+            </button>
         </div>
     </div>
 </section>
+
+<!-- POPUP CHỌN NGÀY & TIÊU CHÍ PHÒNG KHI BẤM "ĐẶT NGAY" -->
+<div class="quick-room-modal-overlay" id="quickRoomModalOverlay" onclick="closeQuickRoomModal()">
+    <div class="quick-room-modal-box" onclick="event.stopPropagation()">
+        <div class="qm-header">
+            <div>
+                <h3>Chọn ngày &amp; tiêu chí đặt phòng</h3>
+                <p class="qm-selected-room-tag">
+                    Hạng phòng đã chọn: <strong id="qmRoomTitle">Standard</strong>
+                </p>
+            </div>
+            <button type="button" class="qm-close-btn" onclick="closeQuickRoomModal()">&times;</button>
+        </div>
+
+        <form action="/search" method="GET" onsubmit="prepareQuickModalSubmit()">
+            {% for name, input_id, val in [
+                ('preferred_room', 'qmPreferredRoomInput', ''),
+                ('checkin', 'qmCheckinInput', ''),
+                ('checkout', 'qmCheckoutInput', ''),
+                ('adults', 'qmAdultsInput', '2'),
+                ('children', 'qmChildrenInput', '0')
+            ] %}
+            <input type="hidden" name="{{ name }}" id="{{ input_id }}" value="{{ val }}">
+            {% endfor %}
+            <input type="hidden" name="rooms_json" id="qmRoomsJsonInput" value='[{"adults":2,"children":0}]'>
+
+            <div class="qm-criteria-bar">
+                <div class="qm-bar-col">
+                    <i class="fa-regular fa-calendar"></i>
+                    <div>
+                        <span>Nhận phòng - Trả phòng</span>
+                        <strong id="qmDateDisplay">20/11/2026 - 21/11/2026 (1 đêm)</strong>
+                    </div>
+                </div>
+
+                <div class="qm-bar-divider"></div>
+
+                <div class="qm-bar-col qm-guest-col" id="qmGuestCol" onclick="guestManagers.qm.toggle(event)">
+                    <i class="fa-solid fa-door-open"></i>
+                    <div>
+                        <span>Số phòng và số khách</span>
+                        <strong id="qmGuestSummary">1 phòng, 2 người lớn</strong>
+                    </div>
+                    <i class="fa-solid fa-chevron-down" style="margin-left:auto; font-size:12px; color:#64748B;"></i>
+
+                    {{ guest_dropdown('qm', 'qmGuestDropdown', 'qmTotalRoomsCount', 'qmRoomCriteriaList', 'qm-dropdown') }}
+                </div>
+            </div>
+
+            <div class="qm-calendar-wrap">
+                <div class="calendar-months-grid">
+                    {{ calendar_month('qm', 'left', 'qmCalTitleLeft', 'qmCalDaysLeft') }}
+                    {{ calendar_month('qm', 'right', 'qmCalTitleRight', 'qmCalDaysRight') }}
+                </div>
+            </div>
+
+            <div class="qm-footer">
+                <span class="qm-prompt-text" id="qmPromptText">Chọn ngày nhận phòng và ngày trả phòng</span>
+                <button type="submit" class="btn-qm-submit">ĐẶT PHÒNG</button>
+            </div>
+        </form>
+    </div>
+</div>
 {% endblock %}
 
 {% block scripts %}
 <script type="application/json" id="roomsDataJson">
+{% set fallback_img = "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80" %}
 [
     {% for lp in loai_phongs %}
+    {% set main_img = lp.hinhAnh or fallback_img %}
+    {% set gallery = lp.danhSachAnh if (lp.danhSachAnh and lp.danhSachAnh is not string and lp.danhSachAnh|length > 0) else [main_img] %}
+    {% set attrs = lp.thuocTinh if (lp.thuocTinh is mapping) else {} %}
     {
         "id": {{ lp.maLoaiPhong | tojson }},
         "name": {{ lp.tenLoai | tojson }},
         "price": {{ ("{:,.0f} VNĐ / đêm".format(lp.donGia)) | tojson }},
-        "area": {{ ((lp.dienTich or (40 + loop.index0 * 15)) ~ " m²") | tojson }},
-        "guests": "Tối đa 3 người lớn, 2 trẻ em",
-        "bed": {{ (lp.loaiGiuong or "2 giường đơn hoặc 1 giường cỡ king") | tojson }},
-        "desc": {{ (lp.moTa or "Tận hưởng khung cảnh thơ mộng của thành phố Đà Lạt từ ban công riêng cùng không gian thiết kế bán cổ điển sang trọng. Phòng trang bị đầy đủ IPTV thông minh, Wi-Fi miễn phí, máy pha trà/cà phê và phòng tắm rộng rãi với bồn tắm thư giãn.") | tojson }},
-        "images": [
-            {{ (lp.hinhAnh or "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80") | tojson }},
-            "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80",
-            "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80"
-        ]
+        "area": {{ ((lp.dienTich or 25) ~ " m²") | tojson }},
+        "guests": {{ ("Tối đa " ~ (lp.sucChuaToiDa or 2) ~ " khách") | tojson }},
+        "bed": {{ (lp.loaiGiuong or "1 giường đôi") | tojson }},
+        "desc": {{ (lp.moTa or "Tận hưởng khung cảnh thơ mộng của thành phố Đà Lạt từ ban công riêng cùng không gian thiết kế bán cổ điển sang trọng.") | tojson }},
+        "images": {{ gallery | tojson }},
+        "view": {{ attrs.get("huongNhin", "") | tojson }},
+        "amenities": {{ attrs.get("tienIch", []) | tojson }}
     }{{ "," if not loop.last }}
     {% endfor %}
 ]
 </script>
 
-<script>
-    const $ = id => document.getElementById(id);
-    const roomsData = JSON.parse($("roomsDataJson").textContent);
-
-    const idParam = new URLSearchParams(window.location.search).get("id");
-    const foundIdx = idParam ? roomsData.findIndex(r => r.id === Number(idParam)) : -1;
-    let activeRoomIndex = foundIdx > -1 ? foundIdx : 0;
-    let activeImgIndex = 0;
-
-    function selectRoomTab(index) {
-        if (!roomsData.length) return;
-        activeRoomIndex = (index + roomsData.length) % roomsData.length;
-        activeImgIndex = 0;
-
-        document.querySelectorAll(".room-tab-card").forEach((card, i) => {
-            const isActive = i === activeRoomIndex;
-            card.classList.toggle("active", isActive);
-            if (isActive) card.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-        });
-
-        const room = roomsData[activeRoomIndex];
-        $("detailTitle").innerText = room.name;
-        $("detailPrice").innerText = room.price;
-        $("badgeArea").innerText = room.area;
-        $("badgeGuests").innerText = room.guests;
-        $("badgeBed").innerText = room.bed;
-        $("detailDesc").innerText = room.desc;
-        $("btnBookRoomDetail").href = `/?room_id=${room.id}#booking-bar`;
-
-        renderGallery();
-    }
-
-    function renderGallery() {
-        const room = roomsData[activeRoomIndex];
-        $("detailMainImg").src = room.images[activeImgIndex];
-
-        const dotsWrap = $("galleryDots");
-        dotsWrap.innerHTML = "";
-        room.images.forEach((_, i) => {
-            const dot = document.createElement("span");
-            dot.className = "gallery-dot" + (i === activeImgIndex ? " active" : "");
-            dot.onclick = () => {
-                activeImgIndex = i;
-                renderGallery();
-            };
-            dotsWrap.appendChild(dot);
-        });
-    }
-
-    function stepRoom(delta) {
-        selectRoomTab(activeRoomIndex + delta);
-    }
-
-    selectRoomTab(activeRoomIndex);
-</script>
+<script src="{{ url_for('static', filename='js/booking-core.js') }}"></script>
+<script src="{{ url_for('static', filename='js/rooms_intro.js') }}"></script>
 {% endblock %}

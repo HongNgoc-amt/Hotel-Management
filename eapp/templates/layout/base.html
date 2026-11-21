@@ -12,10 +12,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}THE MAJESTIC Hotel - Hệ thống Quản lý Khách sạn{% endblock %}</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block styles %}{% endblock %}
 </head>
 <body>
-
     {% include 'layout/header.html' %}
 
     <main>{% block content %}{% endblock %}</main>
@@ -44,29 +44,28 @@
             document.getElementById(type === "register" ? "registerModal" : "loginModal")?.classList.add("open");
         }
 
-        function closeAuthModal(modalId) {
-            document.getElementById(modalId)?.classList.remove("open");
-        }
-
+        const closeAuthModal = modalId => document.getElementById(modalId)?.classList.remove("open");
         const switchAuthModal = openAuthModal;
 
         function toggleLoginPassword(checkbox) {
-            document.getElementById("loginPasswordInput").type = checkbox.checked ? "text" : "password";
+            const input = document.getElementById("loginPasswordInput");
+            if (input) input.type = checkbox.checked ? "text" : "password";
         }
 
         function toggleSignupPassword() {
             const input = document.getElementById("signupPasswordInput");
-            const isHidden = input.type === "password";
-            input.type = isHidden ? "text" : "password";
-            document.getElementById("signupEyeIcon").classList.replace(
-                isHidden ? "fa-eye" : "fa-eye-slash",
-                isHidden ? "fa-eye-slash" : "fa-eye"
+            if (!input) return;
+            const show = input.type === "password";
+            input.type = show ? "text" : "password";
+            document.getElementById("signupEyeIcon")?.classList.replace(
+                show ? "fa-eye" : "fa-eye-slash",
+                show ? "fa-eye-slash" : "fa-eye"
             );
         }
 
         function toggleBookingUserMenu(e) {
             e.stopPropagation();
-            document.getElementById("guestDropdown")?.classList.remove("open");
+            document.getElementById("guestDropdown")?.classList.remove("active", "open");
             document.getElementById("bookingUserDropdown")?.classList.toggle("open");
         }
 

@@ -1,0 +1,80 @@
+{
+  "gallery_images": [
+    "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1400&q=85",
+    "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=85"
+  ],
+  "hero": {
+    "title": "Khám phá nhiều hoạt động vui chơi thú vị tại Đà Lạt",
+    "description": "The Majestic Hotel tổ chức nhiều hoạt động thú vị dành cho mọi lứa tuổi, bao gồm hồ bơi nước ấm ngoài trời, tham quan hái trái cây tại vườn, thể thao trên bãi cỏ và lớp học nấu ăn đặc sản địa phương."
+  },
+  "overview": {
+    "heading": "Tận hưởng nhiều hoạt động thú vị của chúng tôi tại Đà Lạt",
+    "description": "Từ những chuyến phiêu lưu khó quên cùng gia đình, không gian thư giãn bên hồ bơi đến các hoạt động văn hóa – ẩm thực phong phú, khách sạn của chúng tôi mang đến nhiều trải nghiệm đa dạng được thiết kế cho mọi lứa tuổi. Cho dù bạn muốn nghỉ ngơi nhẹ nhàng hay hòa mình vào không khí hứng khởi giữa thiên nhiên, mọi khoảnh khắc đều được chăm chút chu đáo để tạo nên kỳ nghỉ đáng nhớ."
+  },
+  "contact": {
+    "phone": "+84 263 382 9999",
+    "email": "experience@themajestichotel.vn"
+  },
+  "activities": [
+    {
+      "id": "pool-zone",
+      "title": "Hồ bơi nước ấm & Khu vui chơi gia đình",
+      "paragraphs": [
+        "Trải nghiệm thư giãn tuyệt đối tại khu hồ bơi nước ấm ngoài trời của The Majestic Hotel, bao gồm khu vực bơi lội dành cho người lớn, hồ vầy an toàn cho trẻ nhỏ và ghế tắm nắng hướng đồi thông. Dù bạn thích vận động dưới nước hay nghỉ ngơi bên quầy bar hồ bơi, đây là điểm đến lý tưởng cho một ngày trọn vẹn."
+      ],
+      "bullets": [],
+      "hours_label": "Giờ mở cửa:",
+      "hours": "Từ 07:00 sáng - 08:00 tối.",
+      "note": "",
+      "image": "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1100&q=85"
+    },
+    {
+      "id": "garden-harvest",
+      "title": "Thu hoạch dâu tây & Nông sản hữu cơ",
+      "paragraphs": [
+        "Hòa vào niềm vui khám phá thiên nhiên cao nguyên với trải nghiệm thu hoạch tại vườn hữu cơ của chúng tôi. Tham gia hoạt động thực tế cùng đội ngũ hướng dẫn, nơi bạn sẽ được tự tay hái những trái dâu tây chín mọng, rau sạch theo mùa và thưởng thức hương vị tươi mát ngay tại vườn.",
+        "Hoạt động này có thể điều chỉnh tùy thuộc vào tình trạng thu hoạch của vườn. Vui lòng xác nhận trước với quầy lễ tân. Điểm tập trung tại sảnh chính khách sạn."
+      ],
+      "bullets": [],
+      "hours_label": "Giờ mở cửa:",
+      "hours": "Từ 08:30 sáng - 11:30 trưa.",
+      "note": "",
+      "image": "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=1100&q=85"
+    },
+    {
+      "id": "lawn-activities",
+      "title": "Đồi thông và bãi cỏ ngoài trời",
+      "paragraphs": [
+        "Thỏa sức vận động với nhiều trò chơi ngoài trời và hoạt động dã ngoại được tổ chức hàng ngày tại khuôn viên sân vườn rộng lớn của khách sạn. Từ đạp xe dạo quanh đồi thông, thả diều đến cờ vua khổng lồ và bắn cung giải trí, luôn có nhiều lựa chọn cho du khách yêu thiên nhiên.",
+        "Xin lưu ý rằng các hoạt động ngoài trời có thể tạm dừng do điều kiện thời tiết."
+      ],
+      "bullets_title": "Hoạt động hàng ngày bao gồm:",
+      "bullets": [
+        "Đạp xe khám phá đồi thông (diễn ra hàng ngày từ 07:00 - 17:00)",
+        "Thả diều nghệ thuật (diễn ra hàng ngày tại bãi cỏ trung tâm)",
+        "Cờ vua khổng lồ (diễn ra hàng ngày tại sân vườn phía Đông)",
+        "Bóng đá mini & Bóng chuyền (diễn ra hàng ngày tại bãi cỏ)"
+      ],
+      "hours_label": "",
+      "hours": "",
+      "note": "Để biết lịch trình đầy đủ, vui lòng tham khảo bảng hoạt động tại sảnh hoặc liên hệ với lễ tân.",
+      "image": "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=1100&q=85"
+    },
+    {
+      "id": "cooking-class",
+      "title": "Lớp học nấu ăn & Pha chế",
+      "paragraphs": [
+        "Khám phá khả năng vào bếp hoặc pha chế của bạn với các lớp học ẩm thực thú vị dưới sự hướng dẫn trực tiếp của bếp trưởng và chuyên gia pha chế tại The Majestic Hotel. Bạn sẽ được tự tay chế biến các món đặc sản Đà Lạt truyền thống hoặc pha chế những ly cocktail từ thảo mộc và trái cây địa phương.",
+        "Vui lòng đăng ký trước ít nhất 4 tiếng tại quầy lễ tân để đội ngũ bếp chuẩn bị nguyên liệu tươi mới nhất."
+      ],
+      "bullets": [],
+      "hours_label": "Khung giờ tổ chức:",
+      "hours": "10:00 sáng & 03:30 chiều hàng ngày.",
+      "note": "",
+      "image": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1100&q=85"
+    }
+  ]
+}

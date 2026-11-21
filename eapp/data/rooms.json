@@ -1,0 +1,31 @@
+{
+  "gallery_images": [
+    "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85",
+    "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85"
+  ],
+  "hero": {
+    "title": "Ngắm nhìn cảnh đồi thông tuyệt đẹp từ các phòng và căn suite của chúng tôi",
+    "description": "Thư thả trong chiếc áo choàng tắm mềm mại và tận hưởng cảm giác sảng khoái giữa khí trời se lạnh tại Đà Lạt. Để kỳ nghỉ của bạn thêm trọn vẹn, hãy đặt phòng Deluxe có ban công riêng hoặc căn Suite hướng thung lũng thông xanh mát.",
+    "checkin_checkout": "Nhận phòng: 14:00 | Trả phòng: 12:00"
+  },
+  "overview": {
+    "heading": "Nạp lại năng lượng trong các phòng khách sạn và các căn suite hiện đại ở Đà Lạt",
+    "description": "Với hệ thống phòng nghỉ và căn suite bán cổ điển được thiết kế tinh tế để tận hưởng trọn vẹn vẻ đẹp của đồi thông phố núi, The Majestic Hotel thực sự là ốc đảo thư giãn dành cho khách lưu trú. Mỗi buổi sáng, hãy pha cho mình một tách trà nóng hoặc cà phê thơm lừng và ngắm nhìn khung cảnh thung lũng mờ sương từ ban công riêng.",
+    "accessibility_title": "Tiện ích dành cho người khuyết tật",
+    "accessibility_intro": "Chúng tôi hiểu rằng tiện ích dành cho người khuyết tật là rất quan trọng đối với khách hàng của chúng tôi. Vui lòng liên hệ với khách sạn để xác nhận xem phòng dành cho người khuyết tật có đáp ứng nhu cầu của bạn hay không hoặc nếu bạn có bất kỳ câu hỏi nào khác.",
+    "accessibility_list_label": "Khách sạn này có các phòng phù hợp cho người khuyết tật có thể bao gồm các tiện ích sau:",
+    "accessibility_items": [
+      "Tiện nghi trong phạm vi tiếp cận cho người khuyết tật",
+      "Thiết bị cảnh báo khẩn cấp bằng âm thanh và hình ảnh",
+      "Tay nắm cửa thiết kế trợ lực",
+      "Phòng tắm dành cho người khuyết tật ngồi xe lăn",
+      "Sảnh và thang máy rộng dành cho xe lăn",
+      "Lối vào công cộng có đường dốc dành cho xe lăn",
+      "Phòng vệ sinh công cộng dành cho người khuyết tật ngồi xe lăn",
+      "Xe lăn có sẵn theo yêu cầu tại quầy lễ tân"
+    ]
+  }
+}

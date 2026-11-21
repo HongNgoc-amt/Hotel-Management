@@ -1,0 +1,433 @@
+/* ================= TRANG CHỌN TIỆN ÍCH BỔ SUNG (ADD-ONS) ================= */
+.addons-page {
+    background-color: #F5F5F5;
+    padding: 28px 0 64px;
+    min-height: 80vh;
+}
+.addons-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Thanh tiến trình 3 bước */
+.booking-stepper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #94A3B8;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+.step-item {
+    color: #94A3B8;
+    text-decoration: none;
+    padding-bottom: 4px;
+}
+.step-item.done {
+    color: #475569;
+}
+.step-item.done:hover {
+    text-decoration: underline;
+}
+.step-item.active {
+    color: #0F172A;
+    font-weight: 600;
+    border-bottom: 2px solid #0F172A;
+}
+
+.addons-layout {
+    display: grid;
+    grid-template-columns: 1.75fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.addons-heading {
+    font-size: 28px;
+    font-weight: 500;
+    color: #0F172A;
+    margin: 0 0 20px;
+}
+
+/* Chọn Phòng 1, Phòng 2... */
+.addons-room-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+.room-pill-btn {
+    padding: 8px 20px;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.room-pill-btn.active {
+    background: #1E293B;
+    border-color: #1E293B;
+    color: #FFFFFF;
+}
+
+/* Tabs danh mục */
+.addons-cat-tabs {
+    display: flex;
+    gap: 24px;
+    border-bottom: 1px solid #E2E8F0;
+    margin-bottom: 22px;
+}
+.cat-tab {
+    background: none;
+    border: none;
+    padding: 10px 2px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748B;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+.cat-tab.active {
+    color: #0F172A;
+    font-weight: 700;
+    border-bottom-color: #C8102E;
+}
+
+.addons-cat-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: #1E293B;
+    margin: 0 0 16px;
+}
+
+/* Thẻ dịch vụ nổi bật ngang */
+.featured-addon-card {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    background: #FFFFFF;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    margin-bottom: 20px;
+}
+.featured-addon-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+.featured-addon-body {
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.featured-addon-body h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 8px;
+}
+.featured-addon-body p {
+    font-size: 13.5px;
+    color: #475569;
+    line-height: 1.55;
+    margin: 0 0 12px;
+}
+
+/* Lưới 3 cột dịch vụ bên dưới */
+.addons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.addon-grid-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.addon-grid-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    display: block;
+}
+.addon-grid-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+}
+.addon-grid-body h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 8px;
+}
+
+.addon-detail-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #C8102E;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+.addon-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #F1F5F9;
+}
+.addon-price-tag {
+    font-size: 13px;
+    color: #0F172A;
+}
+.addon-price-tag strong {
+    font-weight: 700;
+}
+.btn-addon-toggle {
+    padding: 7px 18px;
+    border-radius: 999px;
+    border: 1px solid #1E293B;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-addon-toggle:hover,
+.btn-addon-toggle.added {
+    background: #1E293B;
+    color: #FFFFFF;
+}
+
+/* Cột phải: Tóm tắt đặt phòng */
+.addons-summary-card {
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    position: sticky;
+    top: 24px;
+}
+.summary-title {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #0F172A;
+    margin: 0 0 18px;
+}
+.summary-dates-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+}
+.summary-date-label {
+    display: block;
+    font-size: 11.5px;
+    color: #64748B;
+    margin-bottom: 4px;
+}
+.summary-date-main {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.summary-date-main strong {
+    font-size: 24px;
+    color: #0F172A;
+    line-height: 1;
+}
+.summary-date-main span {
+    font-size: 11.5px;
+    color: #334155;
+    line-height: 1.25;
+}
+.summary-nights-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    background: #E2E8F0;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.summary-room-block {
+    padding: 12px 0;
+    border-bottom: 1px solid #E2E8F0;
+    font-size: 13.5px;
+}
+.summary-room-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    color: #0F172A;
+}
+.summary-room-sub {
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 2px;
+}
+.summary-addon-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 10px;
+    padding-left: 10px;
+    border-left: 2px solid #C8102E;
+    font-size: 13px;
+}
+.btn-remove-addon {
+    display: block;
+    background: none;
+    border: none;
+    padding: 0;
+    margin-top: 2px;
+    color: #C8102E;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.summary-totals {
+    padding-top: 14px;
+}
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    color: #1E293B;
+    margin-bottom: 8px;
+}
+.summary-row.muted {
+    color: #64748B;
+    font-size: 12.5px;
+}
+.summary-row.grand {
+    border-top: 1px solid #E2E8F0;
+    padding-top: 12px;
+    margin-top: 8px;
+    font-size: 17px;
+    color: #0F172A;
+}
+
+.btn-continue-booking {
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 999px;
+    background: #C8102E;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.btn-continue-booking:hover {
+    background: #A50D26;
+}
+
+/* Modal chi tiết dịch vụ */
+.addon-detail-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1050;
+}
+.addon-detail-overlay.open {
+    display: flex;
+}
+.addon-detail-box {
+    position: relative;
+    background: #FFFFFF;
+    border-radius: 16px;
+    max-width: 560px;
+    width: 100%;
+    overflow: hidden;
+}
+.addon-detail-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 22px;
+    cursor: pointer;
+}
+.addon-detail-box img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+.addon-detail-body {
+    padding: 22px 24px;
+}
+.addon-detail-cat {
+    font-size: 12px;
+    font-weight: 600;
+    color: #C8102E;
+    text-transform: uppercase;
+}
+.addon-detail-body h3 {
+    margin: 6px 0 10px;
+    font-size: 21px;
+    color: #0F172A;
+}
+.addon-detail-body p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0 0 18px;
+}
+.addon-detail-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid #E2E8F0;
+}
+
+@media (max-width: 960px) {
+    .addons-layout { grid-template-columns: 1fr; }
+    .addons-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+    .featured-addon-card,
+    .addons-grid { grid-template-columns: 1fr; }
+}

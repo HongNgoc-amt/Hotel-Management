@@ -1,0 +1,140 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Các hoạt động trải nghiệm - THE MAJESTIC Hotel{% endblock %}
+
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/experience.css') }}">{% endblock %}
+
+{% block content %}
+<div class="exp-page" id="expPage" data-gallery='{{ gallery_images | tojson }}'>
+    <!-- PHẦN 1: HERO COLLAGE 3 KHUNG ẢNH + GIỚI THIỆU -->
+    <section class="exp-hero-section">
+        <div class="exp-container">
+            <nav class="exp-breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ url_for('home') }}">Trang chủ</a>
+                <span>&rsaquo;</span>
+                <a href="{{ url_for('home') }}">The Majestic Hotel</a>
+                <span>&rsaquo;</span>
+                <strong>Các hoạt động</strong>
+            </nav>
+
+            <div class="exp-topbar">
+                <h1 class="exp-hotel-title">
+                    The Majestic Hotel
+                    <span class="exp-stars" aria-label="5 sao">
+                        {% for _ in range(5) %}<i class="fa-solid fa-star"></i>{% endfor %}
+                    </span>
+                </h1>
+            </div>
+
+            <div class="exp-hero-card">
+                <div class="exp-collage-grid">
+                    <div class="exp-collage-main" onclick="openExpGallery(0)">
+                        <img src="{{ gallery_images[0] }}" alt="{{ hero.title }}">
+                        <button type="button" class="btn-exp-gallery" onclick="event.stopPropagation(); openExpGallery(0)">
+                            <i class="fa-regular fa-images"></i> XEM THƯ VIỆN HÌNH ẢNH
+                        </button>
+                    </div>
+
+                    <div class="exp-collage-stack">
+                        {% for idx, alt_text in [(1, 'Hoạt động ngoài trời'), (2, 'Không gian nghỉ dưỡng')] %}
+                        <div class="exp-collage-sub" data-index="{{ idx }}" onclick="openExpGallery(Number(this.dataset.index))">
+                            <img src="{{ gallery_images[idx] }}" alt="{{ alt_text }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="exp-hero-intro">
+                    <h2>{{ hero.title }}</h2>
+                    <p>{{ hero.description }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHẦN 2: TỔNG QUAN 2 CỘT & THÔNG TIN LIÊN HỆ -->
+    <section class="exp-overview-section">
+        <div class="exp-overview-banner">
+            <div class="exp-container exp-overview-grid">
+                <h2>{{ overview.heading }}</h2>
+                <p>{{ overview.description }}</p>
+            </div>
+        </div>
+
+        <div class="exp-container">
+            <div class="exp-contact-card">
+                <h3>Thông tin liên hệ</h3>
+                {% for icon, scheme, value in [
+                    ('fa-solid fa-phone', 'tel:', contact.phone),
+                    ('fa-regular fa-envelope', 'mailto:', contact.email)
+                ] %}
+                <div class="exp-contact-row">
+                    <i class="{{ icon }}"></i>
+                    <a href="{{ scheme }}{{ value }}">{{ value }}</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- PHẦN 3: DANH SÁCH CÁC HOẠT ĐỘNG (XEN KẼ TRÁI - PHẢI) -->
+    <section class="exp-activities-section">
+        <div class="exp-container">
+            {% for act in activities %}
+            <article class="exp-activity-card {{ 'reverse' if loop.index is even }}">
+                <div class="exp-activity-content">
+                    <h3>{{ act.title }}</h3>
+
+                    {% for p in act.paragraphs %}
+                    <p>{{ p }}</p>
+                    {% endfor %}
+
+                    {% if act.bullets %}
+                    <p class="exp-bullets-title">{{ act.bullets_title }}</p>
+                    <ul class="exp-bullets-list">
+                        {% for item in act.bullets %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+
+                    {% if act.hours_label %}
+                    <p class="exp-hours-label">{{ act.hours_label }}</p>
+                    <p class="exp-hours-value">{{ act.hours }}</p>
+                    {% endif %}
+
+                    {% if act.note %}
+                    <p class="exp-activity-note">{{ act.note }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="exp-activity-media">
+                    <img src="{{ act.image }}" alt="{{ act.title }}">
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- MODAL THƯ VIỆN HÌNH ẢNH -->
+    <div class="exp-modal-overlay" id="expGalleryOverlay" onclick="closeExpGallery()">
+        <div class="exp-lightbox-box" onclick="event.stopPropagation()">
+            <button type="button" class="exp-modal-close" onclick="closeExpGallery()">&times;</button>
+            <img id="expGlMainImg" src="" alt="Thư viện hình ảnh hoạt động">
+            <div class="exp-lightbox-bar">
+                <button type="button" class="exp-nav-btn" onclick="stepExpGallery(-1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <span id="expGlCounter">1 / 1</span>
+                <button type="button" class="exp-nav-btn" onclick="stepExpGallery(1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/experience.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,385 @@
+/* ================= TRANG TRẢI NGHIỆM (/EXPERIENCE) ================= */
+.exp-page {
+    background-color: #EFEFEF;
+    color: #0F172A;
+    padding-bottom: 64px;
+}
+
+.exp-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ================= PHẦN 1: HERO ================= */
+.exp-hero-section {
+    background-color: #FFFFFF;
+    padding: 18px 0 32px;
+}
+
+.exp-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #64748B;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.exp-breadcrumb a {
+    color: #475569;
+    text-decoration: none;
+}
+
+.exp-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.exp-topbar {
+    margin-bottom: 18px;
+}
+
+.exp-hotel-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.exp-stars {
+    display: inline-flex;
+    gap: 3px;
+    font-size: 13px;
+    color: #0F172A;
+}
+
+.exp-hero-card {
+    display: grid;
+    grid-template-columns: 1.85fr 1fr;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.exp-collage-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 3px;
+    background: #E2E8F0;
+    height: 440px;
+}
+
+.exp-collage-main {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.exp-collage-main img,
+.exp-collage-sub img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+}
+
+.exp-collage-main:hover img,
+.exp-collage-sub:hover img {
+    transform: scale(1.03);
+}
+
+.exp-collage-stack {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    height: 440px;
+}
+
+.exp-collage-sub {
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.btn-exp-gallery {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    background: rgba(51, 65, 85, 0.85);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-exp-gallery:hover {
+    background: #0F172A;
+}
+
+.exp-hero-intro {
+    padding: 36px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #FFFFFF;
+}
+
+.exp-hero-intro h2 {
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #0F172A;
+    margin: 0 0 16px;
+}
+
+.exp-hero-intro p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #334155;
+    margin: 0;
+}
+
+/* ================= PHẦN 2: TỔNG QUAN & LIÊN HỆ ================= */
+.exp-overview-banner {
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    padding: 36px 0 40px;
+    margin-bottom: 24px;
+}
+
+.exp-overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 2.2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.exp-overview-grid h2 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #0F172A;
+    margin: 0;
+}
+
+.exp-overview-grid p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #334155;
+    margin: 0;
+}
+
+.exp-contact-card {
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 22px 26px;
+    max-width: 400px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.exp-contact-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 14px;
+    color: #0F172A;
+}
+
+.exp-contact-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    margin-bottom: 10px;
+}
+
+.exp-contact-row:last-child {
+    margin-bottom: 0;
+}
+
+.exp-contact-row i {
+    color: #475569;
+    width: 16px;
+    text-align: center;
+}
+
+.exp-contact-row a {
+    color: #0F172A;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.exp-contact-row a:hover {
+    text-decoration: underline;
+}
+
+/* ================= PHẦN 3: THẺ HOẠT ĐỘNG XEN KẼ ================= */
+.exp-activity-card {
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 34px 38px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+.exp-activity-card.reverse .exp-activity-media {
+    order: -1;
+}
+
+.exp-activity-content h3 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #0F172A;
+    margin: 0 0 14px;
+}
+
+.exp-activity-content p {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #334155;
+    margin: 0 0 12px;
+}
+
+.exp-bullets-title {
+    font-weight: 600;
+    color: #0F172A;
+    margin-top: 8px;
+}
+
+.exp-bullets-list {
+    margin: 0 0 14px;
+    padding-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #334155;
+}
+
+.exp-hours-label {
+    font-weight: 600;
+    color: #0F172A;
+    margin-bottom: 4px !important;
+}
+
+.exp-hours-value {
+    color: #1E293B;
+}
+
+.exp-activity-note {
+    font-size: 13px;
+    color: #475569;
+}
+
+.exp-activity-media {
+    border-radius: 6px;
+    overflow: hidden;
+    height: 330px;
+}
+
+.exp-activity-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ================= LIGHTBOX MODAL ================= */
+.exp-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1060;
+}
+
+.exp-modal-overlay.open {
+    display: flex;
+}
+
+.exp-lightbox-box {
+    position: relative;
+    max-width: 880px;
+    width: 100%;
+    background: #0F172A;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.exp-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.92);
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.exp-lightbox-box img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.exp-lightbox-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 12px;
+    color: #FFFFFF;
+    font-size: 13.5px;
+}
+
+.exp-nav-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: transparent;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+    .exp-hero-card,
+    .exp-overview-grid,
+    .exp-activity-card {
+        grid-template-columns: 1fr;
+    }
+    .exp-activity-card .exp-activity-media,
+    .exp-activity-card.reverse .exp-activity-media {
+        order: -1;
+        height: 260px;
+    }
+}
+
+@media (max-width: 640px) {
+    .exp-collage-grid { grid-template-columns: 1fr; height: 280px; }
+    .exp-collage-stack { display: none; }
+    .exp-activity-card { padding: 22px 20px; }
+}

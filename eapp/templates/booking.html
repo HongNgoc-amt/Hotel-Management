@@ -1,0 +1,427 @@
+{% extends "layout/base.html" %}
+
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/checkout.css') }}">{% endblock %}
+
+{% block content %}
+{% set bk = booking_info or {} %}
+{% set room_name = bk.get('room_name', 'Phòng Deluxe - Hướng Đồi Thông') %}
+{% set room_price = bk.get('room_price', 2850000) %}
+{% set nights = bk.get('nights', 1) %}
+{% set adults = bk.get('adults', 2) %}
+{% set children = bk.get('children', 0) %}
+{% set rooms_count = bk.get('rooms_count', 1) %}
+{% set checkin_label = bk.get('checkin_label', 'T7 21, Th11') %}
+{% set checkout_label = bk.get('checkout_label', 'CN 22, Th11') %}
+{% set name_parts = current_user.hoTen.split() if current_user.is_authenticated and current_user.hoTen else [] %}
+
+{% set default_addons = [
+    {"id": "champagne", "name": "Rượu sâm panh", "price": 1250000, "unit": "/đêm", "image": "https://images.unsplash.com/photo-1594372365401-3b5ff14eaaed?auto=format&fit=crop&w=600&q=80", "selected": true},
+    {"id": "fruit_basket", "name": "Giỏ trái cây Đà Lạt", "price": 350000, "unit": "/đêm", "image": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=600&q=80", "selected": true},
+    {"id": "red_wine", "name": "Rượu vang đỏ", "price": 890000, "unit": "/đêm", "image": "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=600&q=80", "selected": false},
+    {"id": "high_tea", "name": "Set trà chiều hoa hồng", "price": 450000, "unit": "/khách", "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80", "selected": false},
+    {"id": "airport_pickup", "name": "Đưa đón sân bay Liên Khương", "price": 650000, "unit": "/lượt", "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80", "selected": false},
+    {"id": "herbal_spa", "name": "Liệu trình Spa thảo mộc 60'", "price": 950000, "unit": "/người", "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80", "selected": false}
+] %}
+{% set addons_list = bk.get('addons', default_addons) %}
+
+<div class="bk-checkout-page"
+     id="bkCheckoutPage"
+     data-room-price="{{ room_price }}"
+     data-nights="{{ nights }}"
+     data-rooms="{{ rooms_count }}"
+     data-checkin-short="{{ checkin_label }}">
+
+    <!-- THANH TIÊU ĐỀ & TIẾN TRÌNH 3 BƯỚC -->
+    <div class="bk-top-header">
+        <div class="bk-container bk-header-flex">
+            <h1 class="bk-page-title">Đặt phòng của quý khách</h1>
+
+            <div class="bk-stepper-area">
+                <div class="bk-steps">
+                    <a href="{{ url_for('search_rooms', checkin=bk.get('checkin', ''), checkout=bk.get('checkout', ''), adults=adults, children=children) }}" class="bk-step done">
+                        1. Đặt phòng của quý khách
+                    </a>
+                    <a href="javascript:history.back()" class="bk-step done">
+                        2. Thông tin chi tiết của quý khách
+                    </a>
+                    <div class="bk-step active">
+                        3. Thanh toán và xác nhận
+                    </div>
+                </div>
+                <div class="bk-almost-badge">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Bước cuối cùng! Vui lòng kiểm tra thông tin và xác nhận đặt phòng của quý khách.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NỘI DUNG CHÍNH 2 CỘT -->
+    <form action="/booking/confirm" method="POST" id="bkCheckoutForm" class="bk-container bk-main-grid">
+        {% for name, val in [
+            ('checkin', bk.get('checkin', '')),
+            ('checkout', bk.get('checkout', '')),
+            ('room_id', bk.get('room_id', '')),
+            ('room_name', room_name),
+            ('adults', adults),
+            ('children', children),
+            ('rooms_count', rooms_count)
+        ] %}
+        <input type="hidden" name="{{ name }}" value="{{ val }}">
+        {% endfor %}
+        <input type="hidden" name="rooms_selection_json" value="{{ bk.get('rooms_selection_json', '[]') }}">
+        <input type="hidden" name="selected_addons_json" id="bkSelectedAddonsInput" value="[]">
+        <input type="hidden" name="total_amount" id="bkTotalAmountInput" value="0">
+
+        <!-- ==================== CỘT TRÁI ==================== -->
+        <div class="bk-left-col">
+            <!-- 1. THÔNG TIN LƯU TRÚ -->
+            <section class="bk-card">
+                <h2 class="bk-card-title">Thông tin lưu trú</h2>
+                <ul class="bk-stay-list">
+                    <li>
+                        <span class="bk-hotel-dot"><i class="fa-solid fa-crown"></i></span>
+                        <strong>The Majestic Hotel Đà Lạt</strong>
+                    </li>
+                    <li>
+                        <i class="fa-regular fa-calendar"></i>
+                        <span><strong>{{ checkin_label }} - {{ checkout_label }}</strong> ({{ nights }} đêm)</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-door-open"></i>
+                        <span><strong>{{ rooms_count }} phòng, {{ adults }} người lớn{% if children > 0 %}, {{ children }} trẻ em{% endif %}</strong></span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-mug-saucer"></i>
+                        <span><strong>Có bao gồm bữa sáng</strong></span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- BANNER ĐĂNG NHẬP NHANH -->
+            {% if not current_user.is_authenticated %}
+            <button type="button" class="bk-login-banner" onclick="typeof openLoginModal === 'function' ? openLoginModal() : openAuthModal?.('login')">
+                <span>Đăng nhập để đặt phòng nhanh hơn.</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            {% endif %}
+
+            <!-- 2. THÊM CHI TIẾT CỦA QUÝ KHÁCH -->
+            <section class="bk-card">
+                <div class="bk-card-head-row">
+                    <h2 class="bk-card-title" style="margin:0;">Thêm chi tiết của quý khách</h2>
+                    <button type="button" class="bk-pill-outline-btn" id="btnToggleMoreGuest" onclick="toggleMoreGuestFields()">
+                        THÔNG TIN KHÁC
+                    </button>
+                </div>
+
+                <div class="bk-radio-group">
+                    {% for sal in ['Anh', 'Bà/Cô', 'Khác'] %}
+                    <label class="bk-radio-label">
+                        <input type="radio" name="salutation" value="{{ sal }}" {{ 'checked' if loop.first }}>
+                        <span>{{ sal }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <div class="bk-form-grid">
+                    <div class="bk-field">
+                        <input type="text"
+                            name="first_name"
+                            id="bkFirstName"
+                            placeholder="Tên * (Ký tự Latinh)"
+                            value="{{ form_data.get('first_name') if form_data else (name_parts[-1] if name_parts else '') }}"
+                            required>
+                    </div>
+                    <div class="bk-field">
+                        <input type="text"
+                            name="last_name"
+                            id="bkLastName"
+                            placeholder="Họ * (Ký tự Latinh)"
+                            value="{{ form_data.get('last_name') if form_data else (name_parts[0] if name_parts else '') }}"
+                            required>
+                    </div>
+                    <div class="bk-field bk-field-icon">
+                        <input type="email"
+                            name="email"
+                            id="bkEmail"
+                            placeholder="Email * (VD: ten@gmail.com)"
+                            value="{{ form_data.get('email') if form_data else (current_user.email if current_user.is_authenticated and current_user.email else '') }}"
+                            pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                            title="Vui lòng nhập email đúng định dạng (VD: ten@gmail.com)"
+                            oninput="this.value = this.value.replace(/\s/g, '')"
+                            required>
+                        <span class="bk-info-tip" title="Xác nhận đặt phòng sẽ được gửi về email này">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </span>
+                    </div>
+                    <div class="bk-field">
+                        <input type="tel"
+                            name="phone"
+                            id="bkPhone"
+                            placeholder="Số điện thoại liên hệ * (VD: 0901234567)"
+                            value="{{ form_data.get('phone') if form_data else (current_user.khach_hang.soDienThoai if current_user.is_authenticated and current_user.khach_hang and current_user.khach_hang.soDienThoai else '') }}"
+                            maxlength="12"
+                            pattern="^(0|\+84)[35789][0-9]{8}$"
+                            title="Số điện thoại Việt Nam hợp lệ gồm 10 số (VD: 0901234567)"
+                            oninput="this.value = this.value.replace(/[^0-9+]/g, '')"
+                            required>
+                    </div>
+                    <div class="bk-field bk-select-wrap">
+                        <label class="bk-floating-label">Quốc gia hoặc khu vực cư trú</label>
+                        <select name="country">
+                            {% for country in ['Việt Nam', 'Hoa Kỳ', 'Hàn Quốc', 'Nhật Bản', 'Singapore', 'Pháp', 'Úc'] %}
+                            <option value="{{ country }}" {{ 'selected' if loop.first }}>{{ country }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="bk-field">
+                        <input type="text" name="address" placeholder="Địa chỉ / Thành phố (Tùy chọn)">
+                    </div>
+                </div>
+
+                <div class="bk-form-grid bk-extra-guest-fields" id="bkExtraGuestFields" style="display:none; margin-top:14px;">
+                    <div class="bk-field">
+                        <input type="tel"
+                               name="phone"
+                               placeholder="Số điện thoại liên hệ *"
+                               value="{{ current_user.soDienThoai if current_user.is_authenticated and current_user.soDienThoai else '' }}">
+                    </div>
+                    <div class="bk-field">
+                        <input type="text" name="address" placeholder="Địa chỉ / Thành phố (Tùy chọn)">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. CÁC LỰA CHỌN GIAO DỊCH THANH TOÁN -->
+            <section class="bk-card">
+                <h2 class="bk-card-title">Các lựa chọn giao dịch thanh toán</h2>
+                <p class="bk-sub-muted">Chọn tùy chọn thanh toán muốn sử dụng.</p>
+
+                <div class="bk-payment-block">
+                    <h4>Phương thức thanh toán</h4>
+                    <p class="bk-pay-subtitle">Thanh toán hoặc bảo đảm</p>
+
+                    <label class="bk-pay-option">
+                        <input type="radio" name="payment_method" value="guarantee" checked onchange="toggleCardBox()">
+                        <div>
+                            <strong>Đảm bảo đặt phòng <i class="fa-solid fa-circle-info" style="color:#64748B;"></i></strong>
+                            <small>Số thẻ đảm bảo có phòng của quý khách vào ngày đến.</small>
+                        </div>
+                    </label>
+
+                    <label class="bk-pay-option" style="margin-top:10px;">
+                        <input type="radio" name="payment_method" value="pay_at_hotel" onchange="toggleCardBox()">
+                        <div>
+                            <strong>Thanh toán trực tiếp tại quầy lễ tân</strong>
+                            <small>Thanh toán bằng tiền mặt hoặc thẻ khi làm thủ tục nhận phòng.</small>
+                        </div>
+                    </label>
+
+                    <div class="bk-card-inputs" id="bkCardInputs">
+                        <input type="text" name="card_number" placeholder="Số thẻ tín dụng / ghi nợ (VD: 4111 •••• •••• 1111)">
+                        <div class="bk-card-row">
+                            <input type="text" name="card_expiry" placeholder="MM / YY">
+                            <input type="text" name="card_cvv" placeholder="CVV">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bk-promo-divider">
+                    <button type="button" class="bk-promo-trigger" onclick="togglePromoBox()">
+                        <span><i class="fa-solid fa-tag"></i> Nhập mã phiếu ưu đãi</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <div class="bk-promo-box" id="bkPromoBox" style="display:none;">
+                        <input type="text" id="bkPromoCodeInput" placeholder="Nhập mã giảm giá (VD: MAJESTIC10)">
+                        <button type="button" class="bk-pill-outline-btn" onclick="applyPromoCode()">ÁP DỤNG</button>
+                    </div>
+                    <p class="bk-promo-msg" id="bkPromoMsg"></p>
+                </div>
+            </section>
+
+            <!-- 4. THÔNG TIN PHÒNG & THÊM TIỆN ÍCH BỔ SUNG -->
+            <section class="bk-card">
+                <div class="bk-room-pref-row">
+                    <div class="bk-room-pref-left">
+                        <h3>{{ room_name }}</h3>
+                        <p>{{ adults }} người lớn{% if children > 0 %}, {{ children }} trẻ em{% endif %}, <span id="bkBedLabel">1 giường king</span></p>
+                    </div>
+
+                    <div class="bk-room-pref-right">
+                        <button type="button" class="bk-pref-link" onclick="toggleBedSelect()">
+                            <span><i class="fa-solid fa-bed"></i> Đã chọn <strong id="bkBedText">1 giường king</strong></span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <div class="bk-inline-drawer" id="bkBedDrawer" style="display:none;">
+                            <select name="bed_preference" id="bkBedSelect" onchange="updateBedPreference(this.value)">
+                                <option value="1 giường king" selected>1 giường cỡ King</option>
+                                <option value="2 giường đơn">2 giường đơn (Twin)</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="bk-pref-link" onclick="toggleNoteDrawer()">
+                            <span><i class="fa-regular fa-comment-dots"></i> Ghi chú hoặc yêu cầu đặc biệt</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <div class="bk-inline-drawer" id="bkNoteDrawer" style="display:none;">
+                            <textarea name="special_request" rows="2" placeholder="Ví dụ: Nhận phòng sớm, phòng tầng cao, không hút thuốc..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="bk-hr">
+
+                <div class="bk-addons-header">
+                    <h2 class="bk-card-title" style="margin:0;">Thêm tiện ích bổ sung</h2>
+                    <div class="bk-addons-controls">
+                        <button type="button" class="bk-pill-outline-btn" id="btnToggleAllAddons" onclick="toggleShowAllAddons()">
+                            CHỈNH SỬA TIỆN ÍCH BỔ SUNG
+                        </button>
+                        <div class="bk-page-nav" id="bkAddonPagination">
+                            <button type="button" class="bk-circle-nav" onclick="changeAddonPage(-1)">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <span id="bkAddonPageIndicator">1/2</span>
+                            <button type="button" class="bk-circle-nav" onclick="changeAddonPage(1)">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bk-addons-grid" id="bkAddonsGrid">
+                    {% for ad in addons_list %}
+                   <div class="bk-addon-card {{ 'selected' if ad.selected }}"
+                        data-index="{{ loop.index0 }}"
+                        data-id="{{ ad.id }}"
+                        data-name="{{ ad.name }}"
+                        data-price="{{ ad.price }}"
+                        data-room-number="{{ ad.get('room_number', 1) }}"
+                        data-qty="{{ ad.get('qty', 1) }}">
+                        <div class="bk-addon-img-wrap">
+                            <img src="{{ ad.image }}" alt="{{ ad.name }}">
+                            <span class="bk-qty-badge">x1</span>
+                        </div>
+
+                        <div class="bk-addon-body">
+                            <h4>{{ ad.name }}</h4>
+
+                            <div class="bk-addon-selected-bar">
+                                <label class="bk-check-box">
+                                    <input type="checkbox"
+                                           class="bk-addon-checkbox"
+                                           {{ 'checked' if ad.selected }}
+                                           onchange="toggleAddonCard(this)">
+                                    <span class="bk-checkmark"><i class="fa-solid fa-check"></i></span>
+                                </label>
+                                <select class="bk-addon-date-select">
+                                    <option>{{ checkin_label }}</option>
+                                    <option>Toàn kỳ nghỉ ({{ nights }} đêm)</option>
+                                </select>
+                            </div>
+
+                            <div class="bk-addon-unselected-bar">
+                                <span class="bk-addon-price">
+                                    <strong>{{ "{:,.0f}".format(ad.price) }} VNĐ</strong> <small>{{ ad.unit }}</small>
+                                </span>
+                                <button type="button" class="bk-btn-add-addon" onclick="addAddonFromBtn(this)">
+                                    THÊM
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== CỘT PHẢI: GIỮ PHÒNG & TỔNG GIÁ ==================== -->
+        <aside class="bk-right-col">
+            <div class="bk-timer-card">
+                <i class="fa-solid fa-stopwatch"></i>
+                <span>(Các) phòng được giữ trong <strong id="bkCountdownText">14 phút 59 giây</strong></span>
+            </div>
+
+            <div class="bk-summary-card">
+                <div class="bk-best-rate-note">
+                    <i class="fa-solid fa-tag"></i>
+                    <span>Đảm bảo mức giá trực tuyến tốt nhất trên trang web The Majestic Hotel.</span>
+                </div>
+
+                <div class="bk-price-accordion">
+                    <button type="button" class="bk-acc-header" onclick="togglePriceDetail()">
+                        <span><strong>Phòng 1</strong> <i class="fa-solid fa-circle-info" style="color:#64748B;"></i></span>
+                        <span>
+                            <strong id="bkRoomSubtotalText">0 VNĐ</strong>
+                            <i class="fa-solid fa-chevron-up" id="bkPriceArrow" style="margin-left:6px; font-size:12px;"></i>
+                        </span>
+                    </button>
+
+                    <div class="bk-acc-body" id="bkPriceDetailBody">
+                        <div class="bk-line-item">
+                            <span>Giá phòng ({{ nights }} đêm)</span>
+                            <span id="bkBaseRoomPriceText">{{ "{:,.0f} VNĐ".format(room_price * nights) }}</span>
+                        </div>
+                        <div id="bkDynamicAddonLines"></div>
+                        <div class="bk-line-item bk-discount-line" id="bkPromoLine" style="display:none;">
+                            <span>Ưu đãi mã giảm giá (-10%)</span>
+                            <span id="bkPromoDiscountText">-0 VNĐ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bk-tax-row">
+                    <span>Tổng các khoản thuế (10% VAT)</span>
+                    <span><strong id="bkTaxAmountText">0 VNĐ</strong></span>
+                </div>
+
+                <div class="bk-total-row">
+                    <span>Tổng giá</span>
+                    <strong id="bkGrandTotalText">0 VNĐ</strong>
+                </div>
+
+                <div class="bk-consents">
+                    <label class="bk-consent-item">
+                        <input type="checkbox" name="agree_terms" checked required>
+                        <span>
+                            Tham gia <strong>Majestic Rewards</strong> và đồng ý với <strong>Điều khoản và Điều kiện</strong> và <strong>Thông báo quyền riêng tư</strong> của The Majestic Hotel
+                        </span>
+                    </label>
+
+                    <label class="bk-consent-item">
+                        <input type="checkbox" name="agree_marketing">
+                        <span>
+                            Có, tôi muốn nhận tin tức và các ưu đãi thương mại về The Majestic Hotel qua email. Tôi có thể từ chối bất cứ lúc nào.
+                        </span>
+                    </label>
+                </div>
+
+                <p class="bk-legal-note">
+                    Khi hoàn tất đặt chỗ, quý khách xác nhận đã đọc, hiểu và đồng ý với <strong>chi tiết giá</strong>, <strong>điều khoản kinh doanh</strong> và <strong>Thông báo quyền riêng tư</strong> của chúng tôi.
+                </p>
+
+                <button type="submit" class="bk-btn-confirm">
+                    XÁC NHẬN ĐẶT PHÒNG
+                </button>
+
+                <div class="bk-currency-note">
+                    Quý khách sẽ thanh toán bằng đơn vị tiền tệ của khách sạn (VNĐ). Mức giá hiển thị đã bao gồm thuế và phí dịch vụ theo quy định hiện hành.
+                </div>
+
+                <div class="bk-policy-footer">
+                    <h4>HỦY ĐẶT PHÒNG VÀ THÔNG TIN CHI TIẾT VỀ GIÁ</h4>
+                    <p>
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Miễn phí hủy phòng trước 48 giờ so với thời điểm nhận phòng. Thuế bổ sung và phụ phí có thể được áp dụng tại khách sạn.</span>
+                    </p>
+                </div>
+            </div>
+        </aside>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/booking-checkout.js') }}"></script>
+{% endblock %}

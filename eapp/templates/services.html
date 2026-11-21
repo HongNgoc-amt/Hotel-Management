@@ -1,0 +1,173 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Dịch vụ & Tiện nghi - THE MAJESTIC Hotel{% endblock %}
+
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/services.css') }}">{% endblock %}
+
+{% block content %}
+<div class="sv-page" id="svPage" data-gallery='{{ gallery_images | tojson }}'>
+    <!-- PHẦN 1: HERO COLLAGE 3 KHUNG ẢNH + GIỚI THIỆU -->
+    <section class="sv-hero-section">
+        <div class="sv-container">
+            <nav class="sv-breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ url_for('home') }}">Trang chủ</a>
+                <span>&rsaquo;</span>
+                <a href="{{ url_for('home') }}">The Majestic Hotel</a>
+                <span>&rsaquo;</span>
+                <strong>Dịch vụ</strong>
+            </nav>
+
+            <div class="sv-topbar">
+                <h1 class="sv-hotel-title">
+                    The Majestic Hotel
+                    <span class="sv-stars" aria-label="5 sao">
+                        {% for _ in range(5) %}<i class="fa-solid fa-star"></i>{% endfor %}
+                    </span>
+                </h1>
+            </div>
+
+            <div class="sv-hero-card">
+                <div class="sv-collage-grid">
+                    <div class="sv-collage-main" onclick="openSvGallery(0)">
+                        <img src="{{ gallery_images[0] }}" alt="{{ hero.title }}">
+                        <button type="button" class="btn-sv-gallery" onclick="event.stopPropagation(); openSvGallery(0)">
+                            <i class="fa-regular fa-images"></i> XEM THƯ VIỆN HÌNH ẢNH
+                        </button>
+                    </div>
+
+                    <div class="sv-collage-stack">
+                        {% for idx, alt_text in [(1, 'Tiện nghi khách sạn'), (2, 'Hồ bơi & Giải trí')] %}
+                        <div class="sv-collage-sub" data-index="{{ idx }}" onclick="openSvGallery(Number(this.dataset.index))">
+                            <img src="{{ gallery_images[idx] }}" alt="{{ alt_text }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="sv-hero-intro">
+                    <h2>{{ hero.title }}</h2>
+                    <p>{{ hero.description }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHẦN 2: BĂNG TỔNG QUAN 2 CỘT & DỊCH VỤ NỔI BẬT -->
+    <section class="sv-overview-banner">
+        <div class="sv-container sv-overview-grid">
+            <h2>{{ overview.heading }}</h2>
+            <p>{{ overview.description }}</p>
+        </div>
+    </section>
+
+    <section class="sv-featured-section">
+        <div class="sv-container">
+            <div class="sv-featured-header">
+                <h2>Dịch vụ nổi bật</h2>
+                <div class="sv-featured-nav">
+                    <button type="button" class="sv-circle-btn" onclick="scrollFeaturedServices(-1)" title="Trước">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button type="button" class="sv-circle-btn" onclick="scrollFeaturedServices(1)" title="Tiếp">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sv-featured-track" id="svFeaturedTrack">
+                {% for item in featured_services %}
+                <article class="sv-featured-card">
+                    <div class="sv-featured-img">
+                        <img src="{{ item.image }}" alt="{{ item.title }}">
+                    </div>
+                    <div class="sv-featured-body">
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.desc }}</p>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- PHẦN 3: DANH MỤC TẤT CẢ DỊCH VỤ & TIỆN NGHI -->
+    <section class="sv-directory-section">
+        <div class="sv-container">
+            <h2 class="sv-directory-main-title">Dịch vụ</h2>
+
+            {% for cat in categories %}
+            <div class="sv-category-block">
+                <h3 class="sv-category-heading">{{ cat.name }}</h3>
+
+                <div class="sv-amenity-grid">
+                    {% for item in cat['items'] %}
+                    <div class="sv-amenity-card">
+                        <div class="sv-amenity-icon">
+                            <i class="{{ item.icon }}"></i>
+                        </div>
+                        <div class="sv-amenity-info">
+                            <h4>{{ item.title }}</h4>
+                            {% if item.sub %}<p>{{ item.sub }}</p>{% endif %}
+                            {% if item.detail %}
+                            <button type="button"
+                                    class="sv-readmore-btn"
+                                    data-title="{{ item.title }}"
+                                    data-detail="{{ item.detail }}"
+                                    onclick="openServiceDetailModal(this)">
+                                Đọc thêm &rarr;
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- THÔNG TIN LIÊN HỆ CHUNG -->
+            <div class="sv-contact-card">
+                <h3>Thông tin liên hệ chung</h3>
+                {% for icon, scheme, value in [
+                    ('fa-solid fa-phone', 'tel:', contact.phone),
+                    ('fa-regular fa-envelope', 'mailto:', contact.email)
+                ] %}
+                <div class="sv-contact-row">
+                    <i class="{{ icon }}"></i>
+                    <a href="{{ scheme }}{{ value }}">{{ value }}</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL CHI TIẾT KHI BẤM "ĐỌC THÊM ->" -->
+    <div class="sv-modal-overlay" id="svDetailOverlay" onclick="closeServiceDetailModal()">
+        <div class="sv-detail-box" onclick="event.stopPropagation()">
+            <button type="button" class="sv-modal-close" onclick="closeServiceDetailModal()">&times;</button>
+            <h3 id="svDetailTitle"></h3>
+            <p id="svDetailBody"></p>
+        </div>
+    </div>
+
+    <!-- MODAL THƯ VIỆN HÌNH ẢNH -->
+    <div class="sv-modal-overlay" id="svGalleryOverlay" onclick="closeSvGallery()">
+        <div class="sv-lightbox-box" onclick="event.stopPropagation()">
+            <button type="button" class="sv-modal-close" onclick="closeSvGallery()">&times;</button>
+            <img id="svGlMainImg" src="" alt="Thư viện hình ảnh dịch vụ">
+            <div class="sv-lightbox-bar">
+                <button type="button" class="sv-nav-btn" onclick="stepSvGallery(-1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <span id="svGlCounter">1 / 1</span>
+                <button type="button" class="sv-nav-btn" onclick="stepSvGallery(1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/services.js') }}"></script>
+{% endblock %}

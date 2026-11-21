@@ -1,0 +1,86 @@
+/* ================= RESET & BASE ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--white);
+    overflow-x: hidden;
+    padding-top: 74px;    /* Chiều cao Navbar */
+    padding-bottom: 92px; /* Chiều cao Booking Bar */
+}
+
+/* Nhóm thuộc tính dùng chung */
+.hero-overlay-card h1,
+.booking-title h3,
+.section-header h2,
+.room-card-body h4,
+.footer-col h4,
+.search-results-header h2,
+.search-room-top h3,
+.qm-header h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+.nav-links,
+.footer-list {
+    list-style: none;
+}
+
+.brand-logo,
+.nav-links a,
+.btn-book-nav,
+.btn-load-more,
+.btn-zalo,
+.btn-hotline,
+.btn-user-account,
+.btn-select-room,
+.footer-list a,
+.btn-book-detail,
+.forgot-link,
+.activate-link,
+.login-sub-links p a,
+.switch-to-login-text a,
+.user-dropdown-item,
+.profile-back-link,
+.profile-checkbox-row a,
+.btn-change-search,
+.btn-select-booking {
+    text-decoration: none;
+}
+
+.btn-book-nav:hover,
+.btn-load-more:hover,
+.btn-find-room:hover,
+.btn-select-booking:hover,
+.btn-search-inline:hover,
+.btn-qm-submit:hover {
+    background-color: var(--accent-gold-hover);
+}
+
+/* Nút Đặt Ngay dùng chung */
+.btn-book-now,
+.btn-book-now:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #E6C23A;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    padding: 11px 22px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-book-now:hover {
+    background-color: #D4B02A;
+    color: #FFFFFF !important;
+}

@@ -1,5 +1,7 @@
 {% extends "layout/base.html" %}
 
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/profile.css') }}">{% endblock %}
+
 {% block title %}My Profile - THE MAJESTIC Hotel{% endblock %}
 
 {% block content %}
@@ -41,7 +43,13 @@
                         </div>
                         <div class="profile-field">
                             <label>Email</label>
-                            <input type="email" name="email" value="{{ email }}" placeholder="Email" required>
+                            <input type="email"
+                                name="email"
+                                placeholder="Email * (VD: nguyenvana@gmail.com)"
+                                pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                                title="Vui lòng nhập email đúng định dạng (VD: ten@gmail.com)"
+                                oninput="this.value = this.value.replace(/\s/g, '')"
+                                required>
                         </div>
                     </div>
 
@@ -50,17 +58,23 @@
                             <label>Phone number</label>
                             <div class="profile-phone-group">
                                 <span class="profile-phone-prefix">🇻🇳 +84</span>
-                                <input type="tel" name="phone" value="{{ phone }}" placeholder="901342635">
+                                <input type="tel"
+                                    name="phone"
+                                    value="{{ phone }}"
+                                    placeholder="901342635"
+                                    maxlength="10"
+                                    pattern="^0?[35789][0-9]{8}$"
+                                    title="Vui lòng nhập số điện thoại hợp lệ (9 hoặc 10 chữ số)"
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                    required>
                             </div>
                         </div>
                         <div class="profile-field">
                             <label>Country</label>
                             <select name="country">
-                                <option value="Vietnam" {{ 'selected' if country == 'Vietnam' }}>Vietnam</option>
-                                <option value="United States" {{ 'selected' if country == 'United States' }}>United States</option>
-                                <option value="South Korea" {{ 'selected' if country == 'South Korea' }}>South Korea</option>
-                                <option value="Japan" {{ 'selected' if country == 'Japan' }}>Japan</option>
-                                <option value="Other" {{ 'selected' if country == 'Other' }}>Other</option>
+                                {% for c in ['Vietnam', 'United States', 'South Korea', 'Japan', 'Other'] %}
+                                <option value="{{ c }}" {{ 'selected' if country == c }}>{{ c }}</option>
+                                {% endfor %}
                             </select>
                         </div>
                     </div>
@@ -80,12 +94,8 @@
                 <div class="profile-signin-info">
                     <div class="profile-signin-caption">Logged in with username and password</div>
                     <div class="profile-signin-badges">
-                        {% if phone %}
-                            <span class="profile-badge">+84{{ phone }}</span>
-                        {% endif %}
-                        {% if email %}
-                            <span class="profile-badge">{{ email }}</span>
-                        {% endif %}
+                        {% if phone %}<span class="profile-badge">+84{{ phone }}</span>{% endif %}
+                        {% if email %}<span class="profile-badge">{{ email }}</span>{% endif %}
                         <span class="profile-badge">Username: {{ current_user.tenDangNhap }}</span>
                     </div>
                 </div>
@@ -117,14 +127,15 @@
             <div class="profile-card">
                 <form action="/profile/password" method="POST">
                     <div class="profile-grid-2">
+                        {% for input_id, name, placeholder in [
+                            ('profileNewPw', 'new_password', 'New password'),
+                            ('profileConfirmPw', 'confirm_password', 'Confirm new password')
+                        ] %}
                         <div class="profile-field profile-pw-wrap">
-                            <input type="password" name="new_password" id="profileNewPw" placeholder="New password" required minlength="6">
-                            <i class="fa-regular fa-eye" onclick="toggleProfilePw('profileNewPw', this)"></i>
+                            <input type="password" name="{{ name }}" id="{{ input_id }}" placeholder="{{ placeholder }}" required minlength="6">
+                            <i class="fa-regular fa-eye" onclick="toggleProfilePw('{{ input_id }}', this)"></i>
                         </div>
-                        <div class="profile-field profile-pw-wrap">
-                            <input type="password" name="confirm_password" id="profileConfirmPw" placeholder="Confirm new password" required minlength="6">
-                            <i class="fa-regular fa-eye" onclick="toggleProfilePw('profileConfirmPw', this)"></i>
-                        </div>
+                        {% endfor %}
                     </div>
 
                     <p class="profile-pw-note">
@@ -141,12 +152,13 @@
 
 {% block scripts %}
 <script>
-    function toggleProfilePw(inputId, iconEl) {
-        const input = document.getElementById(inputId);
-        const isHidden = input.type === "password";
-        input.type = isHidden ? "text" : "password";
-        iconEl.classList.toggle("fa-eye", !isHidden);
-        iconEl.classList.toggle("fa-eye-slash", isHidden);
-    }
+function toggleProfilePw(inputId, iconEl) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    iconEl.classList.toggle("fa-eye", !show);
+    iconEl.classList.toggle("fa-eye-slash", show);
+}
 </script>
 {% endblock %}

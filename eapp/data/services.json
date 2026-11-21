@@ -1,0 +1,160 @@
+{
+  "gallery_images": [
+    "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85",
+    "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85"
+  ],
+  "hero": {
+    "title": "Lên kế hoạch cho kỳ nghỉ đáng nhớ ở Đà Lạt",
+    "description": "Tại The Majestic Hotel, chúng tôi cung cấp nhiều tiện nghi và hoạt động đa dạng cho cả gia đình. Tận hưởng kỳ nghỉ thư giãn trọn vẹn giữa đồi thông xanh mát và khí hậu se lạnh đặc trưng của phố núi."
+  },
+  "overview": {
+    "heading": "Khám phá nhiều dịch vụ và tiện nghi tại The Majestic Hotel, Đà Lạt.",
+    "description": "Trong thời gian lưu trú, hãy thư giãn tại The Lounge của chúng tôi với tầm nhìn đồi thông tuyệt đẹp, dịch vụ cá nhân hóa và Wi-Fi tốc độ cao miễn phí. Rèn luyện sức khỏe tại trung tâm thể dục hiện đại có phòng xông hơi khô, tận hưởng dịch vụ đưa đón sân bay riêng và khám phá Khu vui chơi trẻ em với nhiều hoạt động giải trí cho mọi lứa tuổi. Tham gia nhiều hoạt động phong phú khác như hái dâu tây hữu cơ, yoga buổi sáng, lớp học nấu ăn và đạp xe khám phá cao nguyên."
+  },
+  "featured_services": [
+    {
+      "title": "Vườn thông & Đồi dạo bộ riêng",
+      "desc": "Thư giãn và hít thở bầu không khí trong lành trên lối dạo bộ rợp bóng thông xanh và ghế nghỉ ngắm cảnh.",
+      "image": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "Hồ bơi nước ấm ngoài trời",
+      "desc": "Khu hồ bơi nước ấm duy trì nhiệt độ lý tưởng quanh năm cùng khu vực an toàn cho gia đình vui chơi. Mở cửa từ 07:00 – 20:00.",
+      "image": "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "The Lounge",
+      "desc": "Nằm tại tầng thượng với ban công kính thoáng đãng, The Lounge là nơi bạn có thể chiêm ngưỡng toàn cảnh thung lũng Đà Lạt.",
+      "image": "https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "Majestic Family",
+      "desc": "Khám phá nhiều hoạt động vui chơi, góc đọc sách và tiện nghi được thiết kế chu đáo dành riêng cho các gia đình có trẻ nhỏ.",
+      "image": "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "Thảo Mộc Spa & Xông hơi",
+      "desc": "Tái tạo năng lượng với các liệu trình massage đá nóng, xông hơi thảo dược bản địa và phòng trị liệu đá muối Himalaya.",
+      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Các hoạt động",
+      "items": [
+        { "icon": "fa-solid fa-child-reaching", "title": "Khu vui chơi trẻ em", "sub": "Trò chơi và hoạt động sáng tạo cho trẻ em" },
+        { "icon": "fa-solid fa-person-running", "title": "Đường chạy bộ", "sub": "Đường chạy bộ quanh khuôn viên đồi thông theo yêu cầu" },
+        { "icon": "fa-solid fa-baseball", "title": "Tennis", "sub": "(Các) Sân tennis ngoài trời trong khuôn viên" },
+        { "icon": "fa-solid fa-volleyball", "title": "Bóng chuyền", "sub": "(Các) Sân bóng chuyền trên bãi cỏ" },
+        { "icon": "fa-solid fa-spa", "title": "Yoga", "sub": "Các buổi tập yoga thư giãn buổi sáng" },
+        { "icon": "fa-solid fa-bicycle", "title": "Cho thuê xe đạp", "sub": "Xe đạp địa hình dạo quanh hồ và đồi thông" }
+      ]
+    },
+    {
+      "name": "Tiện nghi bổ sung",
+      "items": [
+        { "icon": "fa-solid fa-charging-station", "title": "Trạm sạc xe điện", "sub": "" },
+        { "icon": "fa-solid fa-shirt", "title": "Giặt khô", "sub": "Dịch vụ giặt khô & là ủi trong ngày" },
+        { "icon": "fa-regular fa-calendar-check", "title": "Trả phòng nhanh chóng", "sub": "" },
+        { "icon": "fa-solid fa-suitcase-rolling", "title": "Gửi hành lý", "sub": "" },
+        { "icon": "fa-solid fa-van-shuttle", "title": "Miễn phí xe đưa đón trong khu vực", "sub": "" },
+        { "icon": "fa-solid fa-clock-rotate-left", "title": "Nhận phòng sớm", "sub": "Theo yêu cầu trước và tùy thuộc tình trạng phòng trống" },
+        { "icon": "fa-regular fa-comments", "title": "Nhân viên nói được nhiều thứ tiếng", "sub": "" }
+      ]
+    },
+    {
+      "name": "Chăm sóc cho bạn",
+      "items": [
+        { "icon": "fa-solid fa-shield-halved", "title": "Chứng nhận an toàn và an ninh", "sub": "Được chứng nhận tiêu chuẩn Khách sạn an toàn" }
+      ]
+    },
+    {
+      "name": "Ăn uống",
+      "items": [
+        { "icon": "fa-solid fa-martini-glass-citrus", "title": "Quán bar", "sub": "Khu quầy bar sảnh và lounge giải trí" },
+        { "icon": "fa-solid fa-utensils", "title": "Phục vụ ăn uống trong phòng", "sub": "(Các) nhà hàng phục vụ tận phòng 24/7" },
+        { "icon": "fa-solid fa-mug-hot", "title": "Buffet sáng", "sub": "" },
+        { "icon": "fa-solid fa-bag-shopping", "title": "Bữa sáng dễ lấy và mang đi", "sub": "" },
+        { "icon": "fa-solid fa-wine-bottle", "title": "Quầy bar mini hoặc tủ lạnh", "sub": "" }
+      ]
+    },
+    {
+      "name": "Thể dục và Sức khỏe",
+      "items": [
+        { "icon": "fa-solid fa-dumbbell", "title": "Trung tâm thể dục", "sub": "" },
+        { "icon": "fa-solid fa-person-swimming", "title": "Bể bơi ngoài trời", "sub": "" },
+        { "icon": "fa-solid fa-hands-holding-circle", "title": "Spa", "sub": "Cơ sở spa và chăm sóc sức khỏe trong khuôn viên" },
+        { "icon": "fa-solid fa-hot-tub-person", "title": "Phòng xông hơi", "sub": "" }
+      ]
+    },
+    {
+      "name": "Dành cho gia đình",
+      "items": [
+        { "icon": "fa-solid fa-baby-carriage", "title": "Có sẵn cũi", "sub": "Có sẵn cũi trẻ em miễn phí khi được yêu cầu" },
+        {
+          "icon": "fa-solid fa-people-roof",
+          "title": "Chương trình dành cho Gia đình",
+          "sub": "Tiện ích bổ sung thân thiện với gia đình",
+          "detail": "Chương trình Majestic Family mang đến bộ quà chào mừng cho bé khi nhận phòng, thực đơn dinh dưỡng dành riêng cho trẻ em tại nhà hàng Le Jardin, cũi trẻ em, xe đẩy và các lớp thủ công cuối tuần hoàn toàn miễn phí."
+        }
+      ]
+    },
+    {
+      "name": "Dịch vụ chính của khách sạn",
+      "items": [
+        { "icon": "fa-solid fa-wheelchair", "title": "Người khuyết tật", "sub": "Có tính năng và lối đi hỗ trợ người khuyết tật" },
+        { "icon": "fa-solid fa-mountain-sun", "title": "Cảnh quan đồi thông", "sub": "Hướng nhìn toàn cảnh thung lũng và rừng thông" },
+        { "icon": "fa-solid fa-bell-concierge", "title": "Dịch vụ hỗ trợ khách hàng tại tiền sảnh", "sub": "" },
+        { "icon": "fa-solid fa-wifi", "title": "Wi-Fi miễn phí", "sub": "" },
+        { "icon": "fa-solid fa-concierge-bell", "title": "Dịch vụ phòng", "sub": "" },
+        { "icon": "fa-solid fa-bus", "title": "Xe đưa đón sân bay", "sub": "Xe đưa đón tuyến sân bay Liên Khương theo lịch" },
+        { "icon": "fa-regular fa-credit-card", "title": "Thanh toán không dùng tiền mặt", "sub": "" },
+        { "icon": "fa-solid fa-ban-smoking", "title": "Không hút thuốc", "sub": "Có khu vực phòng nghỉ không hút thuốc" }
+      ]
+    },
+    {
+      "name": "Hội nghị và Sự kiện",
+      "items": [
+        { "icon": "fa-solid fa-couch", "title": "Phòng chờ hạng thương gia", "sub": "" },
+        { "icon": "fa-solid fa-users-rectangle", "title": "Trang thiết bị cho hội nghị", "sub": "Trang thiết bị âm thanh ánh sáng & không gian giao tiếp" }
+      ]
+    },
+    {
+      "name": "Tiện nghi đỗ xe",
+      "items": [
+        { "icon": "fa-solid fa-square-parking", "title": "Bãi đỗ xe trong khuôn viên", "sub": "Bãi đỗ xe riêng miễn phí có bảo vệ 24/7" },
+        { "icon": "fa-solid fa-bolt", "title": "Điểm sạc xe điện", "sub": "Hỗ trợ sạc nhanh cho ô tô điện của khách lưu trú" }
+      ]
+    },
+    {
+      "name": "Chuyến công tác doanh nghiệp",
+      "items": [
+        {
+          "icon": "fa-solid fa-medal",
+          "title": "Các môn thể thao đã được phê duyệt",
+          "sub": "Chỗ ở dành cho đội chơi thể thao",
+          "detail": "Khách sạn đạt tiêu chuẩn đón tiếp các đoàn vận động viên chuyên nghiệp với chế độ dinh dưỡng thiết kế riêng theo yêu cầu huấn luyện viên, phòng họp chiến thuật, khu vực phục hồi thể lực và bãi đỗ xe cỡ lớn riêng biệt."
+        },
+        {
+          "icon": "fa-solid fa-award",
+          "title": "Du lịch khen thưởng",
+          "sub": "Gói nghỉ dưỡng MICE & Gala Dinner doanh nghiệp",
+          "detail": "Cung cấp gói tổ chức sự kiện trọn gói cho doanh nghiệp bao gồm phòng hội nghị sức chứa 300 khách, tiệc Gala Dinner ngoài trời, hoạt động team building và ưu đãi giá phòng theo đoàn."
+        },
+        {
+          "icon": "fa-solid fa-headset",
+          "title": "Esports Ready",
+          "sub": "Đường truyền cáp quang tốc độ cao & phòng thi đấu riêng",
+          "detail": "Trang bị đường truyền internet cáp quang dự phòng độ trễ thấp, hệ thống điện ổn định, khu vực tập luyện riêng tư và dịch vụ ăn uống phục vụ 24/24 cho các đội tuyển thể thao điện tử."
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "phone": "+84 263 382 9999",
+    "email": "services@themajestichotel.vn"
+  }
+}

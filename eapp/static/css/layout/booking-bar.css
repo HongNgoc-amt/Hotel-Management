@@ -1,0 +1,320 @@
+
+/* ================= BOOKING BAR & USER MENU ================= */
+.booking-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 16px 48px;
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(14, 77, 110, 0.12);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.booking-form {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1.4fr auto;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.booking-title h3 {
+    color: var(--primary-teal);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.booking-title p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.booking-field {
+    position: relative;
+    border-bottom: 1.5px solid var(--primary-teal);
+    padding-bottom: 6px;
+}
+
+.booking-field label {
+    display: block;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.field-input-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.field-input-wrap input[type="date"],
+.guest-display {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    outline: none;
+    cursor: pointer;
+}
+
+.field-icon {
+    color: var(--accent-gold);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.promo-input {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: var(--input-bg);
+    border: none;
+    font-size: 13.5px;
+    color: var(--text-dark);
+    outline: none;
+}
+
+.promo-input::placeholder {
+    color: #7c8794;
+}
+
+.btn-find-room {
+    background-color: var(--accent-gold);
+    color: #222222;
+    font-weight: 600;
+    font-size: 13.5px;
+    letter-spacing: 0.5px;
+    padding: 15px 30px;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+
+.btn-user-account {
+    width: 46px;
+    height: 46px;
+    background-color: var(--input-bg);
+    color: var(--primary-teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: background-color 0.2s;
+}
+
+.btn-user-account:hover {
+    background-color: #cfd5dc;
+}
+
+/* ================= DROPDOWN CHỌN SỐ KHÁCH & MULTI-ROOM ================= */
+.guest-selector-wrapper {
+    position: relative;
+}
+
+.guest-summary-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-dark);
+    padding-top: 4px;
+}
+
+.guest-dropdown {
+    display: none;
+    position: absolute;
+    bottom: 58px;
+    left: 0;
+    width: 240px;
+    padding: 14px 16px;
+    background: var(--white);
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    z-index: 999;
+}
+
+.guest-dropdown.open {
+    display: block;
+}
+
+.guest-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 13.5px;
+}
+
+.guest-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.guest-controls button {
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--border-muted);
+    background: var(--bg-light);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.guest-controls button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.multi-room-dropdown {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 0;
+    width: 340px !important;
+    padding: 18px !important;
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    border: 1px solid var(--border-light);
+    z-index: 999;
+    color: var(--text-dark);
+}
+
+.multi-room-dropdown.active {
+    display: block !important;
+}
+
+.dropdown-top-row,
+.multi-room-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-dark);
+}
+
+.room-criteria-list {
+    max-height: 270px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.room-criterion-block,
+.room-criterion-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.room-criterion-header,
+.room-criterion-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-teal);
+    margin-bottom: 8px;
+}
+
+.btn-remove-room {
+    background: none;
+    border: none;
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.criterion-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+}
+
+.criterion-row small {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.counter-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.counter-controls button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border-muted);
+    background: var(--bg-light);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.counter-controls button:hover {
+    border-color: var(--primary-teal);
+    color: var(--primary-teal);
+}
+
+.dropdown-footer-actions,
+.multi-room-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+}
+
+.btn-add-room {
+    background: none;
+    border: none;
+    color: var(--primary-teal);
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+}
+
+.btn-done-rooms {
+    background-color: var(--primary-teal);
+    color: var(--white);
+    border: none;
+    padding: 8px 22px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-done-rooms:hover {
+    background-color: #09364e;
+}
+
+/* ================= RESPONSIVE BOOKING BAR ================= */
+@media (max-width: 1100px) {
+    .booking-form {
+        grid-template-columns: 1fr 1fr;
+    }
+}
