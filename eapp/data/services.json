@@ -7,7 +7,7 @@
     "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85"
   ],
   "hero": {
-    "title": "Lên kế hoạch cho kỳ nghỉ đáng nhớ ở Đà Lạt",
+    "title": "Nơi thiên nhiên ôm trọn kỳ nghỉ",
     "description": "Tại The Majestic Hotel, chúng tôi cung cấp nhiều tiện nghi và hoạt động đa dạng cho cả gia đình. Tận hưởng kỳ nghỉ thư giãn trọn vẹn giữa đồi thông xanh mát và khí hậu se lạnh đặc trưng của phố núi."
   },
   "overview": {
@@ -56,13 +56,13 @@
     {
       "name": "Tiện nghi bổ sung",
       "items": [
-        { "icon": "fa-solid fa-charging-station", "title": "Trạm sạc xe điện", "sub": "" },
+        { "icon": "fa-solid fa-charging-station", "title": "Trạm sạc xe điện", "sub": "Hỗ trợ sạc xe điện thuận tiện và an toàn" },
         { "icon": "fa-solid fa-shirt", "title": "Giặt khô", "sub": "Dịch vụ giặt khô & là ủi trong ngày" },
-        { "icon": "fa-regular fa-calendar-check", "title": "Trả phòng nhanh chóng", "sub": "" },
-        { "icon": "fa-solid fa-suitcase-rolling", "title": "Gửi hành lý", "sub": "" },
-        { "icon": "fa-solid fa-van-shuttle", "title": "Miễn phí xe đưa đón trong khu vực", "sub": "" },
+        { "icon": "fa-regular fa-calendar-check", "title": "Trả phòng nhanh chóng", "sub": "Tiết kiệm thời gian với thủ tục trả phòng đơn giản." },
+        { "icon": "fa-solid fa-suitcase-rolling", "title": "Gửi hành lý", "sub": "Hỗ trợ bảo quản hành lý an toàn trước và sau khi nhận phòng." },
+        { "icon": "fa-solid fa-van-shuttle", "title": "Miễn phí xe đưa đón trong khu vực", "sub": "Dịch vụ đưa đón miễn phí tại các địa điểm trong khu vực quy định." },
         { "icon": "fa-solid fa-clock-rotate-left", "title": "Nhận phòng sớm", "sub": "Theo yêu cầu trước và tùy thuộc tình trạng phòng trống" },
-        { "icon": "fa-regular fa-comments", "title": "Nhân viên nói được nhiều thứ tiếng", "sub": "" }
+        { "icon": "fa-regular fa-comments", "title": "Nhân viên nói được nhiều thứ tiếng", "sub": "Đội ngũ nhân viên hỗ trợ khách hàng bằng nhiều ngôn ngữ." }
       ]
     },
     {
@@ -76,18 +76,18 @@
       "items": [
         { "icon": "fa-solid fa-martini-glass-citrus", "title": "Quán bar", "sub": "Khu quầy bar sảnh và lounge giải trí" },
         { "icon": "fa-solid fa-utensils", "title": "Phục vụ ăn uống trong phòng", "sub": "(Các) nhà hàng phục vụ tận phòng 24/7" },
-        { "icon": "fa-solid fa-mug-hot", "title": "Buffet sáng", "sub": "" },
-        { "icon": "fa-solid fa-bag-shopping", "title": "Bữa sáng dễ lấy và mang đi", "sub": "" },
-        { "icon": "fa-solid fa-wine-bottle", "title": "Quầy bar mini hoặc tủ lạnh", "sub": "" }
+        { "icon": "fa-solid fa-mug-hot", "title": "Buffet sáng", "sub": "Thưởng thức bữa sáng phong phú với các món ăn Á - Âu hấp dẫn." },
+        { "icon": "fa-solid fa-bag-shopping", "title": "Bữa sáng dễ lấy và mang đi", "sub": "Bữa sáng được đóng gói tiện lợi dành cho khách có lịch trình bận rộn" },
+        { "icon": "fa-solid fa-wine-bottle", "title": "Quầy bar mini hoặc tủ lạnh", "sub": "Trang bị minibar và tủ lạnh trong phòng để bảo quản đồ uống." }
       ]
     },
     {
       "name": "Thể dục và Sức khỏe",
       "items": [
-        { "icon": "fa-solid fa-dumbbell", "title": "Trung tâm thể dục", "sub": "" },
-        { "icon": "fa-solid fa-person-swimming", "title": "Bể bơi ngoài trời", "sub": "" },
+        { "icon": "fa-solid fa-dumbbell", "title": "Trung tâm thể dục", "sub": "Phòng tập hiện đại với đầy đủ thiết bị, giúp duy trì sức khỏe và vóc dáng." },
+        { "icon": "fa-solid fa-person-swimming", "title": "Bể bơi ngoài trời", "sub": "Hồ bơi rộng rãi với không gian thoáng mát, lý tưởng để thư giãn." },
         { "icon": "fa-solid fa-hands-holding-circle", "title": "Spa", "sub": "Cơ sở spa và chăm sóc sức khỏe trong khuôn viên" },
-        { "icon": "fa-solid fa-hot-tub-person", "title": "Phòng xông hơi", "sub": "" }
+        { "icon": "fa-solid fa-hot-tub-person", "title": "Phòng xông hơi", "sub": "Không gian xông hơi thư giãn, giúp giảm căng thẳng và phục hồi năng lượng." }
       ]
     },
     {
@@ -107,18 +107,18 @@
       "items": [
         { "icon": "fa-solid fa-wheelchair", "title": "Người khuyết tật", "sub": "Có tính năng và lối đi hỗ trợ người khuyết tật" },
         { "icon": "fa-solid fa-mountain-sun", "title": "Cảnh quan đồi thông", "sub": "Hướng nhìn toàn cảnh thung lũng và rừng thông" },
-        { "icon": "fa-solid fa-bell-concierge", "title": "Dịch vụ hỗ trợ khách hàng tại tiền sảnh", "sub": "" },
-        { "icon": "fa-solid fa-wifi", "title": "Wi-Fi miễn phí", "sub": "" },
-        { "icon": "fa-solid fa-concierge-bell", "title": "Dịch vụ phòng", "sub": "" },
+        { "icon": "fa-solid fa-bell-concierge", "title": "Dịch vụ hỗ trợ khách hàng tại tiền sảnh", "sub": "Đội ngũ lễ tân tận tình, sẵn sàng hỗ trợ và giải đáp thắc mắc của khách hàng." },
+        { "icon": "fa-solid fa-wifi", "title": "Wi-Fi miễn phí", "sub": "Kết nối Internet tốc độ cao miễn phí trong phòng nghỉ và khu vực công cộng." },
+        { "icon": "fa-solid fa-concierge-bell", "title": "Dịch vụ phòng", "sub": "Phục vụ tận phòng chu đáo, mang đến sự tiện nghi và thoải mái cho khách lưu trú." },
         { "icon": "fa-solid fa-bus", "title": "Xe đưa đón sân bay", "sub": "Xe đưa đón tuyến sân bay Liên Khương theo lịch" },
-        { "icon": "fa-regular fa-credit-card", "title": "Thanh toán không dùng tiền mặt", "sub": "" },
+        { "icon": "fa-regular fa-credit-card", "title": "Thanh toán không dùng tiền mặt", "sub": "Hỗ trợ thanh toán nhanh chóng, an toàn qua thẻ ngân hàng và phương thức điện tử." },
         { "icon": "fa-solid fa-ban-smoking", "title": "Không hút thuốc", "sub": "Có khu vực phòng nghỉ không hút thuốc" }
       ]
     },
     {
       "name": "Hội nghị và Sự kiện",
       "items": [
-        { "icon": "fa-solid fa-couch", "title": "Phòng chờ hạng thương gia", "sub": "" },
+        { "icon": "fa-solid fa-couch", "title": "Phòng chờ hạng thương gia", "sub": "Không gian sang trọng, yên tĩnh với ghế ngồi êm ái và các tiện ích cao cấp, mang đến trải nghiệm thư giãn thoải mái." },
         { "icon": "fa-solid fa-users-rectangle", "title": "Trang thiết bị cho hội nghị", "sub": "Trang thiết bị âm thanh ánh sáng & không gian giao tiếp" }
       ]
     },
