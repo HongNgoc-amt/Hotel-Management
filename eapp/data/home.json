@@ -1,11 +1,11 @@
 {
   "intro": {
-    "title": "Tạo nên những kỷ niệm tại khu nghỉ dưỡng giữa lòng Đà Lạt của chúng tôi",
+    "title": "The Majestic Hotel – Nơi lưu giữ những khoảnh khắc đáng nhớ giữa lòng Đà Lạt",
     "paragraphs": [
-      "Nằm giữa đồi thông xanh mát của thành phố ngàn hoa, The Majestic Hotel chào đón bạn đến với không gian nghỉ dưỡng thanh bình mang đậm dấu ấn kiến trúc Đông Dương cổ điển. Khuôn viên ngập tràn sắc hoa và sương sớm tạo nên điểm dừng chân lý tưởng cho mọi kỳ nghỉ.",
+      "Ẩn mình giữa khung cảnh thiên nhiên thơ mộng của Đà Lạt, The Majestic Hotel mở ra một không gian nghỉ dưỡng đầy cuốn hút, nơi kiến trúc thanh lịch giao hòa cùng vẻ đẹp của núi rừng và những tiện nghi hiện đại. Mỗi góc nhỏ đều được chăm chút tinh tế, mang đến cảm giác riêng tư, yên bình và thư thái.",
       "Sau một ngày dạo bước khám phá cao nguyên, hãy tái tạo năng lượng tại khu spa yên tĩnh với các liệu pháp thảo mộc bản địa. Ngắm cảnh thung lũng từ phòng tập hiện đại hoặc tham gia các hoạt động ngoài trời như đạp xe đồi thông, yoga buổi sáng và bắn cung.",
       "Tất cả các hạng phòng và suite của chúng tôi đều có cửa sổ lớn hoặc ban công riêng hướng vườn thông và toàn cảnh thành phố. Khách lưu trú hạng Suite còn được tận hưởng đặc quyền sử dụng không gian trà chiều riêng tư tại The Lounge.",
-      "Nếu bạn muốn khám phá địa phương, đội ngũ lễ tân luôn sẵn sàng hỗ trợ lên lịch trình tham quan các thác nước, nông trại dâu tây hữu cơ và chợ đêm Đà Lạt chỉ cách khách sạn vài phút di chuyển."
+      "Với dịch vụ tận tâm, ẩm thực tinh tế và không gian nghỉ dưỡng đầy cảm hứng, The Majestic Hotel hứa hẹn mang đến một kỳ nghỉ trọn vẹn cùng những khoảnh khắc đáng nhớ giữa lòng Đà Lạt."
     ],
     "highlights": [
       {
@@ -16,13 +16,13 @@
       },
       {
         "icon": "fa-solid fa-utensils",
-        "title": "Nhà hàng đạt giải thưởng",
+        "title": "Dấu ấn ẩm thực tinh tế",
         "btn_text": "TÌM HIỂU THÊM",
         "url": "/dining"
       },
       {
         "icon": "fa-solid fa-couch",
-        "title": "Đặc cách sử dụng The Lounge",
+        "title": "Đặc quyền tại The Lounge",
         "btn_text": "TÌM HIỂU THÊM",
         "url": "/dining"
       }
@@ -38,26 +38,26 @@
   },
   "editorial_blocks": [
     {
-      "title": "Nhà hàng và quán bar",
+      "title": "Tinh hoa ẩm thực & Không gian thư giãn đẳng cấp",
       "paragraphs": [
-        "Bắt đầu mỗi ngày với bữa sáng tự chọn phong phú tại Le Jardin, nhà hàng phục vụ ẩm thực cả ngày của chúng tôi. Sau đó, hãy quay lại dùng bữa trưa và bữa tối để thưởng thức thực đơn Á – Âu tinh tế, trong khi Pinewood Bistro là nơi ấm cúng để trải nghiệm đặc sản Đà Lạt nướng đá.",
-        "Bạn cũng có thể thưởng thức trà chiều, bánh ngọt thủ công và các loại cocktail đặc trưng suốt cả ngày tại The Lounge hoặc quầy bar tầng thượng Skyline."
+        "Khám phá hành trình ẩm thực đầy cảm hứng tại The Majestic Hotel, nơi tinh hoa ẩm thực Á – Âu hòa quyện cùng hương vị đặc trưng của Đà Lạt. Từ bữa sáng phong phú đến những bữa tối lãng mạn, mỗi món ăn đều được chế biến tinh tế, mang đến trải nghiệm đáng nhớ.",
+        "Thư giãn trong không gian nhà hàng sang trọng hoặc tận hưởng những ly cocktail đặc sắc tại quầy bar. Với phong cách phục vụ chuyên nghiệp và không gian ấm cúng, mỗi khoảnh khắc tại đây đều trở thành một trải nghiệm trọn vẹn."
       ],
       "image_main": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85",
       "image_inset": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=85",
       "url": "/dining"
     },
     {
-      "title": "Tổ chức một sự kiện trong Phòng Đại Yến hoặc lên kế hoạch cho tiệc cưới trong mơ",
+      "title": "Tinh hoa nghệ thuật yến tiệc – Điểm hẹn của những sự kiện đặc biệt",
       "paragraphs": [
-        "Khung cảnh đồi thông lãng mạn và đội ngũ điều phối sự kiện tận tâm, giàu kinh nghiệm của chúng tôi sẵn sàng đồng hành để biến mọi hội nghị, gala dinner hay lễ cưới ngoài trời của bạn trở nên trọn vẹn và đáng nhớ."
+        "Từ những buổi hội nghị trang trọng đến tiệc cưới lãng mạn, The Majestic Hotel mang đến không gian tổ chức sự kiện sang trọng và tinh tế. Với hệ thống sảnh tiệc hiện đại, cách bài trí linh hoạt cùng đội ngũ nhân viên tận tâm, chúng tôi luôn sẵn sàng đồng hành để tạo nên những khoảnh khắc trọn vẹn và đáng nhớ giữa lòng Đà Lạt."
       ],
       "image_main": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=85",
       "image_inset": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=700&q=85",
       "url": "/services"
     },
     {
-      "title": "Các hoạt động",
+      "title": "Khám phá những trải nghiệm thú vị giữa thiên nhiên",
       "paragraphs": [
         "The Majestic Hotel hứa hẹn biến mọi khoảnh khắc lưu trú đều trở nên đáng giá với nhiều hoạt động vui chơi và trải nghiệm khám phá dành cho cả gia đình. Từ hồ bơi nước ấm ngoài trời, khu vui chơi trẻ em đến trải nghiệm hái dâu tây hữu cơ tại vườn và lớp học nấu ăn đặc sản địa phương, nơi đây luôn có điều thú vị dành cho tất cả mọi người."
       ],
