@@ -4,18 +4,18 @@ var $ = id => document.getElementById(id);
 const slides = [
     {
         img: "https://res.cloudinary.com/vlksypff/image/upload/v1795235858/16256-124035-f84181029_4K.webp",
-        title: "Trải nghiệm nghỉ dưỡng bán cổ điển giữa lòng Đà Lạt",
-        desc: "Nằm giữa không gian thông reo yên bình của phố núi, The Majestic Hotel kết hợp tinh tế nét kiến trúc bán cổ điển Pháp cùng sự hiếu khách ấm áp, mang đến kỳ nghỉ trọn vẹn cho bạn và gia đình."
+        title: "Trải nghiệm nghỉ không gian cao cấp",
+        desc: "Nằm giữa không gian biển yên bình, The Majestic Hotel kết hợp tinh tế nét kiến trúc bán cổ điển Pháp cùng sự hiếu khách ấm áp, mang đến kỳ nghỉ trọn vẹn cho bạn và gia đình."
     },
     {
         img: "https://res.cloudinary.com/vlksypff/image/upload/v1795235858/16256-124035-f80246455_4K.avif",
-        title: "Kiến trúc sang trọng & tầm nhìn thung lũng",
-        desc: "Chiêm ngưỡng toàn cảnh đồi thông xanh mát và làn sương sớm thơ mộng của Đà Lạt ngay từ ban công riêng tư tại mỗi gian phòng."
+        title: "Kiến trúc sang trọng & tầm nhìn đẳng cấp",
+        desc: "Chiêm ngưỡng toàn cảnh bãi biển xanh mát và làn sương sớm thơ mộng ngay từ ban công riêng tư tại mỗi gian phòng."
     },
     {
         img: "https://res.cloudinary.com/vlksypff/image/upload/v1795239788/tc3.webp",
-        title: "Ẩm thực tinh hoa cao nguyên & quốc tế",
-        desc: "Thưởng thức thực đơn đặc sản Đà Lạt tươi ngon cùng tinh hoa ẩm thực Á – Âu được chế biến tỉ mỉ bởi đội ngũ đầu bếp giàu kinh nghiệm."
+        title: "Ẩm thực tinh hoa & quốc tế",
+        desc: "Thưởng thức thực đơn đặc sản tươi ngon cùng tinh hoa ẩm thực Á – Âu được chế biến tỉ mỉ bởi đội ngũ đầu bếp giàu kinh nghiệm."
     },
     {
         img: "https://res.cloudinary.com/vlksypff/image/upload/v1795239787/tc6.avif",
@@ -29,8 +29,8 @@ const slides = [
     },
     {
         img: "https://res.cloudinary.com/vlksypff/image/upload/v1795239876/tc7.avif",
-        title: "Chốn dừng chân bình yên giữa cao nguyên",
-        desc: "Thư giãn trong bầu không khí se lạnh đặc trưng và tận hưởng vẻ đẹp lãng mạn vượt thời gian của thành phố ngàn hoa."
+        title: "Chốn dừng chân bình yên ",
+        desc: "Thư giãn trong bầu không khí đặc trưng và tận hưởng vẻ đẹp lãng mạn vượt thời gian của thành phố biển."
     }
 ];
 
