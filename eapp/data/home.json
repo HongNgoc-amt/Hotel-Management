@@ -1,19 +1,20 @@
 {
   "intro": {
-    "title": "The Majestic Hotel – Nơi lưu giữ những khoảnh khắc đáng nhớ giữa lòng Đà Lạt",
+    "title": "The Majestic Hotel – Nơi lưu giữ những khoảnh khắc đáng nhớ",
     "paragraphs": [
-      "Ẩn mình giữa khung cảnh thiên nhiên thơ mộng của Đà Lạt, The Majestic Hotel mở ra một không gian nghỉ dưỡng đầy cuốn hút, nơi kiến trúc thanh lịch giao hòa cùng vẻ đẹp của núi rừng và những tiện nghi hiện đại. Mỗi góc nhỏ đều được chăm chút tinh tế, mang đến cảm giác riêng tư, yên bình và thư thái.",
-      "Sau một ngày dạo bước khám phá cao nguyên, hãy tái tạo năng lượng tại khu spa yên tĩnh với các liệu pháp thảo mộc bản địa. Ngắm cảnh thung lũng từ phòng tập hiện đại hoặc tham gia các hoạt động ngoài trời như đạp xe đồi thông, yoga buổi sáng và bắn cung.",
-      "Tất cả các hạng phòng và suite của chúng tôi đều có cửa sổ lớn hoặc ban công riêng hướng vườn thông và toàn cảnh thành phố. Khách lưu trú hạng Suite còn được tận hưởng đặc quyền sử dụng không gian trà chiều riêng tư tại The Lounge.",
-      "Với dịch vụ tận tâm, ẩm thực tinh tế và không gian nghỉ dưỡng đầy cảm hứng, The Majestic Hotel hứa hẹn mang đến một kỳ nghỉ trọn vẹn cùng những khoảnh khắc đáng nhớ giữa lòng Đà Lạt."
+      "Ẩn mình giữa khung cảnh thiên nhiên thơ mộng, The Majestic Hotel mở ra một không gian nghỉ dưỡng đầy cuốn hút, nơi kiến trúc thanh lịch giao hòa cùng vẻ đẹp của núi rừng và những tiện nghi hiện đại. Mỗi góc nhỏ đều được chăm chút tinh tế, mang đến cảm giác riêng tư, yên bình và thư thái.",
+      "Sau một ngày dạo bước khám phá, hãy tái tạo năng lượng tại khu spa yên tĩnh với các liệu pháp thảo mộc. Ngắm cảnh từ phòng tập hiện đại hoặc tham gia các hoạt động ngoài trời như đạp xe đồi thông, yoga buổi sáng và bắn cung.",
+      "Tất cả các hạng phòng và suite của chúng tôi đều có cửa sổ lớn hoặc ban công riêng và toàn cảnh thành phố. Khách lưu trú hạng Suite còn được tận hưởng đặc quyền sử dụng không gian trà chiều riêng tư tại The Lounge.",
+      "Với dịch vụ tận tâm, ẩm thực tinh tế và không gian nghỉ dưỡng đầy cảm hứng, The Majestic Hotel hứa hẹn mang đến một kỳ nghỉ trọn vẹn cùng những khoảnh khắc đáng nhớ."
     ],
     "highlights": [
       {
         "icon": "fa-solid fa-tree",
-        "title": "Phòng có tầm nhìn toàn cảnh thung lũng",
+        "title": "Phòng có tầm nhìn toàn cảnh",
         "btn_text": "TÌM HIỂU THÊM",
         "url": "/rooms"
       },
+      
       {
         "icon": "fa-solid fa-utensils",
         "title": "Dấu ấn ẩm thực tinh tế",
@@ -40,7 +41,7 @@
     {
       "title": "Tinh hoa ẩm thực & Không gian thư giãn đẳng cấp",
       "paragraphs": [
-        "Khám phá hành trình ẩm thực đầy cảm hứng tại The Majestic Hotel, nơi tinh hoa ẩm thực Á – Âu hòa quyện cùng hương vị đặc trưng của Đà Lạt. Từ bữa sáng phong phú đến những bữa tối lãng mạn, mỗi món ăn đều được chế biến tinh tế, mang đến trải nghiệm đáng nhớ.",
+        "Khám phá hành trình ẩm thực đầy cảm hứng tại The Majestic Hotel, nơi tinh hoa ẩm thực Á – Âu hòa quyện cùng hương vị đặc trưng. Từ bữa sáng phong phú đến những bữa tối lãng mạn, mỗi món ăn đều được chế biến tinh tế, mang đến trải nghiệm đáng nhớ.",
         "Thư giãn trong không gian nhà hàng sang trọng hoặc tận hưởng những ly cocktail đặc sắc tại quầy bar. Với phong cách phục vụ chuyên nghiệp và không gian ấm cúng, mỗi khoảnh khắc tại đây đều trở thành một trải nghiệm trọn vẹn."
       ],
       "image_main": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85",
@@ -50,7 +51,7 @@
     {
       "title": "Tinh hoa nghệ thuật yến tiệc – Điểm hẹn của những sự kiện đặc biệt",
       "paragraphs": [
-        "Từ những buổi hội nghị trang trọng đến tiệc cưới lãng mạn, The Majestic Hotel mang đến không gian tổ chức sự kiện sang trọng và tinh tế. Với hệ thống sảnh tiệc hiện đại, cách bài trí linh hoạt cùng đội ngũ nhân viên tận tâm, chúng tôi luôn sẵn sàng đồng hành để tạo nên những khoảnh khắc trọn vẹn và đáng nhớ giữa lòng Đà Lạt."
+        "Từ những buổi hội nghị trang trọng đến tiệc cưới lãng mạn, The Majestic Hotel mang đến không gian tổ chức sự kiện sang trọng và tinh tế. Với hệ thống sảnh tiệc hiện đại, cách bài trí linh hoạt cùng đội ngũ nhân viên tận tâm, chúng tôi luôn sẵn sàng đồng hành để tạo nên những khoảnh khắc trọn vẹn và đáng nhớ."
       ],
       "image_main": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=85",
       "image_inset": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=700&q=85",
@@ -59,7 +60,7 @@
     {
       "title": "Khám phá những trải nghiệm thú vị giữa thiên nhiên",
       "paragraphs": [
-        "The Majestic Hotel hứa hẹn biến mọi khoảnh khắc lưu trú đều trở nên đáng giá với nhiều hoạt động vui chơi và trải nghiệm khám phá dành cho cả gia đình. Từ hồ bơi nước ấm ngoài trời, khu vui chơi trẻ em đến trải nghiệm hái dâu tây hữu cơ tại vườn và lớp học nấu ăn đặc sản địa phương, nơi đây luôn có điều thú vị dành cho tất cả mọi người."
+        "The Majestic Hotel hứa hẹn biến mọi khoảnh khắc lưu trú đều trở nên đáng giá với nhiều hoạt động vui chơi và trải nghiệm khám phá dành cho cả gia đình. Từ hồ bơi nước ấm ngoài trời, khu vui chơi trẻ em đến trải nghiệm hái trái cây hữu cơ tại vườn và lớp học nấu ăn đặc sản địa phương, nơi đây luôn có điều thú vị dành cho tất cả mọi người."
       ],
       "image_main": "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1000&q=85",
       "image_inset": "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=700&q=85",
@@ -68,7 +69,7 @@
     {
       "title": "Thể dục và Sức khỏe",
       "paragraphs": [
-        "Khám phá thiên đường chăm sóc sức khỏe ngay trong khuôn viên khu nghỉ dưỡng của chúng tôi. Hồi sinh năng lượng với liệu pháp xông hơi thảo dược Đà Lạt, thanh lọc cơ thể trong phòng xông hơi ướt hoặc tìm lại sự cân bằng tại phòng trị liệu đá muối Himalaya.",
+        "Khám phá thiên đường chăm sóc sức khỏe ngay trong khuôn viên khu nghỉ dưỡng của chúng tôi. Hồi sinh năng lượng với liệu pháp xông hơi thảo dược, thanh lọc cơ thể trong phòng xông hơi ướt hoặc tìm lại sự cân bằng tại phòng trị liệu đá muối Himalaya.",
         "Sau khi rèn luyện thể chất tại trung tâm thể dục hiện đại, hãy tự thưởng cho bản thân liệu trình spa thư giãn chuyên sâu giúp tái tạo sinh lực."
       ],
       "image_main": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=85",
@@ -76,61 +77,61 @@
       "url": "/experience"
     }
   ],
-  "attractions_heading": "Những hoạt động nên làm ở Đà Lạt",
+  "attractions_heading": "Những hoạt động thú vị",
   "attractions": [
     {
-      "icon": "fa-regular fa-sun",
-      "name": "Hồ Xuân Hương",
-      "distance": "0.8 dặm / 1.3 km từ khách sạn",
-      "desc": "Trái tim thơ mộng của thành phố Đà Lạt với mặt hồ phẳng lặng soi bóng hàng thông và hoa anh đào. Đây là nơi lý tưởng để tản bộ buổi sáng, đạp vịt hoặc thưởng thức cà phê ven hồ."
-    },
-    {
-      "icon": "fa-solid fa-tree",
-      "name": "Sân golf Dalat Palace",
-      "distance": "1.1 dặm / 1.8 km từ khách sạn",
-      "desc": "Tận hưởng trải nghiệm chơi golf đẳng cấp trên những triền đồi uốn lượn xanh mướt ngay trung tâm thành phố với khí hậu se lạnh quanh năm."
+      "icon": "fa-solid fa-umbrella-beach",
+      "name": "Bãi biển Nha Trang",
+      "distance": "Dọc đường Trần Phú",
+      "desc": "Tận hưởng bờ cát trắng mịn, làn nước trong xanh và những buổi dạo biển thư thái dưới ánh bình minh rực rỡ."
     },
     {
       "icon": "fa-solid fa-landmark",
-      "name": "Cung đường đèo Tà Nung – Hồ Tuyền Lâm",
-      "distance": "4.5 dặm / 7.2 km từ khách sạn",
-      "desc": "Chinh phục những khúc cua uốn lượn giữa rừng thông bạt ngàn, ngắm nhìn hồ Tuyền Lâm xanh ngọc bích và ghé thăm các nông trại cà phê đặc sản trên triền đồi."
+      "name": "Tháp Trầm Hương",
+      "distance": "Quảng trường 2 Tháng 4",
+      "desc": "Khám phá công trình kiến trúc biểu tượng của Nha Trang, ngắm nhìn khung cảnh biển trời và lưu giữ những khoảnh khắc đáng nhớ."
     },
     {
-      "icon": "fa-solid fa-people-group",
-      "name": "Thung lũng Tình Yêu",
-      "distance": "3.4 dặm / 5.5 km từ khách sạn",
-      "desc": "Khám phá quần thể sinh thái rộng lớn với đồi Vọng Cảnh, vườn hoa đa sắc, cầu kính ngắm toàn cảnh rừng thông và các hoạt động dã ngoại dành cho gia đình."
+      "icon": "fa-solid fa-bag-shopping",
+      "name": "Chợ đêm Nha Trang",
+      "distance": "46 Trần Phú",
+      "desc": "Hòa mình vào không khí nhộn nhịp về đêm, thưởng thức ẩm thực đường phố và lựa chọn những món quà lưu niệm mang đậm bản sắc địa phương."
     },
     {
-      "icon": "fa-solid fa-building-columns",
-      "name": "Dinh Bảo Đại III",
-      "distance": "1.5 dặm / 2.4 km từ khách sạn",
-      "desc": "Công trình kiến trúc Pháp cổ điển nằm giữa rừng Ái Ân yên tĩnh, lưu giữ nguyên vẹn không gian sinh hoạt và làm việc của vị hoàng đế cuối cùng triều Nguyễn."
-    },
-    {
-      "icon": "fa-solid fa-cable-car",
-      "name": "Cáp treo Đồi Robin – Thiền viện Trúc Lâm",
-      "distance": "2.2 dặm / 3.5 km từ khách sạn",
-      "desc": "Di chuyển trên tuyến cáp treo dài hơn 2.200 mét lướt qua ngọn thông để ngắm toàn cảnh Đà Lạt từ trên cao và vãn cảnh Thiền viện Trúc Lâm thanh tịnh."
-    },
-    {
-      "icon": "fa-solid fa-plane-departure",
-      "name": "Sân bay quốc tế Liên Khương",
-      "distance": "18.5 dặm / 29.8 km từ khách sạn",
-      "desc": "Cảng hàng không chính kết nối Đà Lạt với các thành phố lớn trong nước và quốc tế, chỉ mất khoảng 35 phút di chuyển theo tuyến cao tốc Liên Khương – Prenn."
+      "icon": "fa-solid fa-fish",
+      "name": "Viện Hải dương học",
+      "distance": "Phía nam đường Trần Phú",
+      "desc": "Khám phá thế giới đại dương kỳ thú với những loài sinh vật biển đa dạng và các bộ sưu tập sinh vật biển độc đáo."
     },
     {
       "icon": "fa-solid fa-mountain-sun",
-      "name": "Khu du lịch Langbiang",
-      "distance": "7.5 dặm / 12.1 km từ khách sạn",
-      "desc": "Hòa mình vào thiên nhiên hùng vĩ trên đỉnh núi cao nhất vùng cao nguyên Lâm Viên, trải nghiệm xe jeep vượt đồi và giao lưu văn hóa cồng chiêng Tây Nguyên."
+      "name": "Danh thắng Hòn Chồng",
+      "distance": "Phía bắc Nha Trang",
+      "desc": "Chiêm ngưỡng những khối đá tự nhiên độc đáo, lắng nghe tiếng sóng vỗ và tận hưởng tầm nhìn bao quát vịnh biển thơ mộng."
     },
     {
       "icon": "fa-solid fa-gopuram",
-      "name": "Chùa Linh Phước (Chùa Ve Chai)",
-      "distance": "5.2 dặm / 8.4 km từ khách sạn",
-      "desc": "Ngôi chùa nổi tiếng với kiến trúc khảm sành sứ tinh xảo, tháp chuông cao nhất Việt Nam và tượng Phật kết từ hàng trăm ngàn bông hoa bất tử."
+      "name": "Tháp Bà Ponagar",
+      "distance": "Khu vực đường Hai Tháng Tư",
+      "desc": "Khám phá vẻ đẹp kiến trúc Chăm Pa cổ kính, tìm hiểu những giá trị văn hóa và lịch sử đặc sắc của vùng đất Khánh Hòa."
+    },
+    {
+      "icon": "fa-solid fa-spa",
+      "name": "Tắm bùn khoáng",
+      "distance": "Khu vực ngoại vi trung tâm",
+      "desc": "Tận hưởng những phút giây thư giãn với bùn khoáng thiên nhiên và không gian nghỉ dưỡng xanh mát."
+    },
+    {
+      "icon": "fa-solid fa-utensils",
+      "name": "Khám phá ẩm thực Nha Trang",
+      "distance": "Khu vực đường Trần Phú",
+      "desc": "Thưởng thức hải sản tươi ngon, nem nướng, bánh căn và những món đặc sản mang hương vị đặc trưng của miền biển."
+    },
+    {
+      "icon": "fa-solid fa-church",
+      "name": "Nhà thờ Đá Nha Trang",
+      "distance": "Khu vực trung tâm thành phố",
+      "desc": "Chiêm ngưỡng vẻ đẹp kiến trúc Gothic cổ kính trên đồi cao, tận hưởng không gian yên bình và lưu giữ những khoảnh khắc ấn tượng giữa lòng thành phố biển."
     }
   ]
 }

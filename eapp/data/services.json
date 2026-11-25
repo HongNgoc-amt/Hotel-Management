@@ -8,16 +8,16 @@
   ],
   "hero": {
     "title": "Nơi thiên nhiên ôm trọn kỳ nghỉ",
-    "description": "Tại The Majestic Hotel, chúng tôi cung cấp nhiều tiện nghi và hoạt động đa dạng cho cả gia đình. Tận hưởng kỳ nghỉ thư giãn trọn vẹn giữa đồi thông xanh mát và khí hậu se lạnh đặc trưng của phố núi."
+    "description": "Tại The Majestic Hotel, chúng tôi cung cấp nhiều tiện nghi và hoạt động đa dạng cho cả gia đình. Tận hưởng kỳ nghỉ thư giãn trọn vẹn xanh mát và khí hậu trong lành."
   },
   "overview": {
-    "heading": "Khám phá nhiều dịch vụ và tiện nghi tại The Majestic Hotel, Đà Lạt.",
-    "description": "Trong thời gian lưu trú, hãy thư giãn tại The Lounge của chúng tôi với tầm nhìn đồi thông tuyệt đẹp, dịch vụ cá nhân hóa và Wi-Fi tốc độ cao miễn phí. Rèn luyện sức khỏe tại trung tâm thể dục hiện đại có phòng xông hơi khô, tận hưởng dịch vụ đưa đón sân bay riêng và khám phá Khu vui chơi trẻ em với nhiều hoạt động giải trí cho mọi lứa tuổi. Tham gia nhiều hoạt động phong phú khác như hái dâu tây hữu cơ, yoga buổi sáng, lớp học nấu ăn và đạp xe khám phá cao nguyên."
+    "heading": "Khám phá nhiều dịch vụ và tiện nghi tại The Majestic Hotel",
+    "description": "Trong thời gian lưu trú, hãy thư giãn tại The Lounge của chúng tôi với tầm nhìn tuyệt đẹp, dịch vụ cá nhân hóa và Wi-Fi tốc độ cao miễn phí. Rèn luyện sức khỏe tại trung tâm thể dục hiện đại có phòng xông hơi khô, tận hưởng dịch vụ đưa đón sân bay riêng và khám phá Khu vui chơi trẻ em với nhiều hoạt động giải trí cho mọi lứa tuổi. Tham gia nhiều hoạt động phong phú khác như hái trái cây hữu cơ, yoga buổi sáng, lớp học nấu ăn và đạp xe khám phá."
   },
   "featured_services": [
     {
-      "title": "Vườn thông & Đồi dạo bộ riêng",
-      "desc": "Thư giãn và hít thở bầu không khí trong lành trên lối dạo bộ rợp bóng thông xanh và ghế nghỉ ngắm cảnh.",
+      "title": "Khu dạo bộ riêng",
+      "desc": "Thư giãn và hít thở bầu không khí trong lành trên lối dạo bộ rợp bóng xanh và ghế nghỉ ngắm cảnh.",
       "image": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
     },
     {
@@ -27,7 +27,7 @@
     },
     {
       "title": "The Lounge",
-      "desc": "Nằm tại tầng thượng với ban công kính thoáng đãng, The Lounge là nơi bạn có thể chiêm ngưỡng toàn cảnh thung lũng Đà Lạt.",
+      "desc": "Nằm tại tầng thượng với ban công kính thoáng đãng, The Lounge là nơi bạn có thể chiêm ngưỡng toàn cảnh.",
       "image": "https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&w=900&q=80"
     },
     {
@@ -50,7 +50,7 @@
         { "icon": "fa-solid fa-baseball", "title": "Tennis", "sub": "(Các) Sân tennis ngoài trời trong khuôn viên" },
         { "icon": "fa-solid fa-volleyball", "title": "Bóng chuyền", "sub": "(Các) Sân bóng chuyền trên bãi cỏ" },
         { "icon": "fa-solid fa-spa", "title": "Yoga", "sub": "Các buổi tập yoga thư giãn buổi sáng" },
-        { "icon": "fa-solid fa-bicycle", "title": "Cho thuê xe đạp", "sub": "Xe đạp địa hình dạo quanh hồ và đồi thông" }
+        { "icon": "fa-solid fa-bicycle", "title": "Cho thuê xe đạp", "sub": "Xe đạp địa hình dạo quanh biển" }
       ]
     },
     {
@@ -106,11 +106,11 @@
       "name": "Dịch vụ chính của khách sạn",
       "items": [
         { "icon": "fa-solid fa-wheelchair", "title": "Người khuyết tật", "sub": "Có tính năng và lối đi hỗ trợ người khuyết tật" },
-        { "icon": "fa-solid fa-mountain-sun", "title": "Cảnh quan đồi thông", "sub": "Hướng nhìn toàn cảnh thung lũng và rừng thông" },
+        { "icon": "fa-solid fa-mountain-sun", "title": "Cảnh quan biển", "sub": "Hướng nhìn toàn cảnh bãi biển" },
         { "icon": "fa-solid fa-bell-concierge", "title": "Dịch vụ hỗ trợ khách hàng tại tiền sảnh", "sub": "Đội ngũ lễ tân tận tình, sẵn sàng hỗ trợ và giải đáp thắc mắc của khách hàng." },
         { "icon": "fa-solid fa-wifi", "title": "Wi-Fi miễn phí", "sub": "Kết nối Internet tốc độ cao miễn phí trong phòng nghỉ và khu vực công cộng." },
         { "icon": "fa-solid fa-concierge-bell", "title": "Dịch vụ phòng", "sub": "Phục vụ tận phòng chu đáo, mang đến sự tiện nghi và thoải mái cho khách lưu trú." },
-        { "icon": "fa-solid fa-bus", "title": "Xe đưa đón sân bay", "sub": "Xe đưa đón tuyến sân bay Liên Khương theo lịch" },
+        { "icon": "fa-solid fa-bus", "title": "Xe đưa đón sân bay", "sub": "Xe đưa đón tuyến sân bay theo lịch" },
         { "icon": "fa-regular fa-credit-card", "title": "Thanh toán không dùng tiền mặt", "sub": "Hỗ trợ thanh toán nhanh chóng, an toàn qua thẻ ngân hàng và phương thức điện tử." },
         { "icon": "fa-solid fa-ban-smoking", "title": "Không hút thuốc", "sub": "Có khu vực phòng nghỉ không hút thuốc" }
       ]
