@@ -1,0 +1,86 @@
+<div id="tab-map">
+    <form method="GET" action="{{ url_for('staff_dashboard') }}" class="toolbar" style="box-shadow:0 1px 4px rgba(15,23,42,0.04);">
+        <div class="filter-left">
+            <select name="floor" onchange="this.form.submit()" style="font-weight:500;">
+                <option value="">Tất cả tầng</option>
+                {% for f in all_floor_nums %}
+                    <option value="{{ f }}" {{ 'selected' if floor|string == f|string else '' }}>Tầng {{ f }}</option>
+                {% endfor %}
+            </select>
+            <div style="display:flex;">
+                <input type="text" name="q" value="{{ keyword }}" placeholder="Tìm phòng, tên khách, SĐT..." style="border-radius:6px 0 0 6px;">
+                <button type="submit" class="btn btn-primary" style="border-radius:0 6px 6px 0;"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+
+        <div class="status-pills">
+            {% set pills = [
+                ('', 'fa-solid fa-hotel', 'Tất cả', counts.ALL),
+                ('TRONG', '', 'Phòng trống', counts.TRONG),
+                ('CO_KHACH', '', 'Có khách', counts.CO_KHACH),
+                ('PHONG_BAN', '', 'Phòng bẩn', counts.PHONG_BAN),
+                ('DANG_SUA', '', 'Phòng sửa', counts.DANG_SUA),
+                ('DA_DAT', '', 'Phòng đặt', counts.DA_DAT)
+            ] %}
+            {% for st_code, icon_cls, label, cnt in pills %}
+            <a href="{{ url_for('staff_dashboard', status=st_code or None, floor=floor, q=keyword) }}" class="pill {{ 'active' if status == st_code else '' }}">
+                {% if icon_cls %}<i class="{{ icon_cls }}"></i>{% else %}<span class="dot {{ st_code }}"></span>{% endif %}
+                <span>{{ label }}</span>
+                <strong style="margin-left:2px;">({{ cnt }})</strong>
+            </a>
+            {% endfor %}
+        </div>
+    </form>
+
+    <div class="board">
+        {% for fl in floors %}
+        <div class="floor-section" style="border-radius:10px; box-shadow:0 2px 8px rgba(15,23,42,0.04); border:1px solid #e2e8f0;">
+            <div class="floor-header" style="padding-bottom:10px; border-bottom:1px solid #f1f5f9;">
+                <span style="display:flex; align-items:center; gap:8px; font-size:15px;">
+                    <i class="fa-solid fa-layer-group" style="color:#0284c7;"></i> Tầng {{ fl.floor }}
+                </span>
+                <span class="floor-badge" style="border-radius:999px; padding:4px 12px;">
+                    <i class="fa-regular fa-circle-check"></i> Còn trống <strong>{{ fl.empty_count }}</strong> / {{ fl.total_count }} phòng
+                </span>
+            </div>
+
+            <div class="room-grid">
+                {% for r in fl.rooms %}
+                <div class="room-card"
+                     style="border-radius:9px; transition:transform .15s ease, box-shadow .15s ease;"
+                     data-room='{{ r | tojson | forceescape }}'
+                     oncontextmenu="openRoomMenu(event, this, false)"
+                     onmouseenter="showHoverCard(event, this); this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 18px rgba(15,23,42,0.10)';"
+                     onmousemove="moveHoverCard(event)"
+                     onmouseleave="hideHoverCard(); this.style.transform=''; this.style.boxShadow='';">
+                    <div class="room-head {{ r.state_code }}">
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <span style="font-weight:700; letter-spacing:0.2px;">{{ r.tenPhong }}</span>
+                            {% if r.date_badge %}<span class="date-tag">{{ r.date_badge }}</span>{% endif %}
+                        </div>
+                        <button type="button" class="dots-btn" onclick="openRoomMenu(event, this.closest('.room-card'), true)" title="Thao tác">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </button>
+                    </div>
+                    <div class="room-body">
+                        <div>
+                            <div class="room-type">{{ r.maLoaiPhong }} - {{ r.tenLoaiPhong }}</div>
+                            <div class="room-price">{{ "{:,.0f}".format(r.donGia) }}đ</div>
+                        </div>
+                        <div class="room-guest" style="border-top:1px dashed #e2e8f0; padding-top:5px; margin-top:4px;">
+                            {% if r.guest_name %}
+                                <i class="fa-solid fa-user" style="font-size:10px; color:#0284c7; margin-right:3px;"></i><strong>{{ r.guest_name }}</strong>
+                            {% elif r.state_code == 'DANG_SUA' %}
+                                <span style="color:#d97706;"><i class="fa-solid fa-wrench" style="font-size:10px; margin-right:3px;"></i>{{ r.ghiChu or 'Đang bảo trì' }}</span>
+                            {% else %}
+                                <span style="color:#94a3b8; font-size:11px;">Sẵn sàng</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>

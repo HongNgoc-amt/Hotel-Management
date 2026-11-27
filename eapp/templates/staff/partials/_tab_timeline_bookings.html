@@ -1,0 +1,223 @@
+<!-- TAB 2: TIMELINE -->
+<div id="tab-timeline" style="display:none; padding: 12px 16px;">
+    <div class="floor-section" style="padding: 14px 16px; position: relative; overflow: hidden; border-radius:10px; box-shadow:0 2px 8px rgba(15,23,42,0.04); border:1px solid #e2e8f0;">
+        <div class="tl-toolbar">
+            <div class="tl-toolbar-left">
+                <select id="tlGroupBy" onchange="renderTimeline()" style="font-weight:500;">
+                    <option value="ROOM_TYPE">Nhóm: Loại phòng</option>
+                    <option value="FLOOR">Nhóm: Tầng</option>
+                </select>
+
+                <input type="date" id="tlStartDate" value="{{ today_iso }}" onchange="renderTimeline()" title="Ngày bắt đầu hiển thị">
+
+                <div style="display:flex;">
+                    <input type="text" id="tlSearchGuest" placeholder="Tìm phòng, tên khách..." oninput="renderTimeline()" style="border-radius:6px 0 0 6px; width:175px;">
+                    <button type="button" class="btn btn-primary" style="border-radius:0 6px 6px 0; background:#0284c7;" onclick="renderTimeline()">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <div class="tl-span-group">
+                    <button type="button" class="tl-span-btn" data-days="15" onclick="setTimelineDays(15, this)">15 Ngày</button>
+                    <button type="button" class="tl-span-btn active" data-days="21" onclick="setTimelineDays(21, this)">21 Ngày</button>
+                    <button type="button" class="tl-span-btn" data-days="30" onclick="setTimelineDays(30, this)">30 Ngày</button>
+                </div>
+
+                <div class="tl-legend" style="background:#f8fafc; padding:5px 10px; border-radius:6px; border:1px solid #e2e8f0;">
+                    <span><i class="tl-dot-lg" style="background:#16a34a;"></i> Đặt chưa nhận</span>
+                    <span><i class="tl-dot-lg" style="background:#dc2626;"></i> Đang ở</span>
+                    <span><i class="tl-dot-lg" style="background:#64748b;"></i> Đã trả</span>
+                    <span><i class="tl-dot-lg" style="background:#d97706;"></i> Phòng sửa</span>
+                </div>
+            </div>
+
+            <div class="tl-toolbar-right">
+                <div style="position:relative;">
+                    <button type="button" class="btn btn-primary" style="background:#0284c7;" onclick="toggleTlAddMenu(event)">
+                        <i class="fa-solid fa-plus" style="margin-right:4px;"></i>Thêm <i class="fa-solid fa-chevron-down" style="font-size:11px; margin-left:4px;"></i>
+                    </button>
+                    <div id="tlAddDropdown" class="ctx-menu" style="right:0; left:auto; min-width:170px;">
+                        <div class="ctx-item" onclick="quickTimelineAdd('CHECKIN')"><i class="fa-solid fa-right-to-bracket"></i><span>Nhận phòng</span></div>
+                        <div class="ctx-item" onclick="quickTimelineAdd('BOOKING')"><i class="fa-regular fa-calendar-plus"></i><span>Đặt phòng</span></div>
+                        <div class="ctx-item" onclick="quickTimelineAdd('MAINTENANCE')"><i class="fa-solid fa-screwdriver-wrench"></i><span>Phòng sửa</span></div>
+                    </div>
+                </div>
+
+                <button type="button" class="icon-btn" onclick="toggleArrivalsDrawer()" title="Khách đến và đi trong ngày">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="tl-wrap" id="tlGridWrapper" style="border-radius:8px;">
+            <table class="tl-table" id="timelineTable">
+                <thead id="timelineHead"></thead>
+                <tbody id="timelineBody"></tbody>
+            </table>
+        </div>
+
+        <div id="tlArrivalsDrawer" class="tl-drawer">
+            <div class="tl-drawer-head">
+                <span><i class="fa-solid fa-arrows-left-right" style="color:#0284c7;"></i> Khách đến &amp; đi hôm nay ({{ today_iso }})</span>
+                <button type="button" class="clear-date-btn" onclick="toggleArrivalsDrawer()" style="font-size:18px;">&times;</button>
+            </div>
+            <div class="tl-drawer-body" id="tlDrawerContent"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TAB 3: ĐẶT PHÒNG -->
+<div id="tab-bookings" style="display:none; padding: 14px 16px;">
+    <div class="floor-section" style="padding: 16px 20px; border-radius:10px; box-shadow:0 2px 8px rgba(15,23,42,0.04); border:1px solid #e2e8f0;">
+        <div class="bk-list-toolbar">
+            <div class="bk-list-filters">
+                <span style="font-size:17px; font-weight:700; color:#0d3b66; margin-right:8px; display:inline-flex; align-items:center; gap:6px;">
+                    <i class="fa-regular fa-calendar-check" style="color:#0284c7;"></i> Danh sách đặt phòng
+                </span>
+                <select id="fltBkDateField" onchange="filterBookingsTable()">
+                    <option value="ngayNhanISO">Ngày đến</option>
+                    <option value="ngayDatISO">Ngày lập</option>
+                    <option value="ngayTraISO">Ngày đi</option>
+                </select>
+
+                <div class="date-range-box">
+                    <input type="date" id="fltBkFrom" onchange="filterBookingsTable()" title="Từ ngày">
+                    <span style="color:#94a3b8;">&rarr;</span>
+                    <input type="date" id="fltBkTo" onchange="filterBookingsTable()" title="Đến ngày">
+                    <button type="button" class="clear-date-btn" onclick="clearBookingDateFilter()" title="Xóa lọc ngày">&times;</button>
+                </div>
+
+                <select id="fltBkStatus" onchange="filterBookingsTable()">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="1">Chưa nhận</option>
+                    <option value="2">Đã nhận</option>
+                    <option value="0">Đã hủy</option>
+                </select>
+
+                <div style="display:flex;">
+                    <input type="text" id="fltBkName" placeholder="Tra cứu tên người đặt / mã phiếu..." oninput="filterBookingsTable()" style="border-radius:6px 0 0 6px; width:230px;">
+                    <button type="button" class="btn btn-primary" style="border-radius:0 6px 6px 0; background:#0284c7;" onclick="filterBookingsTable()">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button type="button" class="btn btn-primary" style="background:#0284c7;" onclick="openBookingModal()"><i class="fa-solid fa-plus"></i> Thêm</button>
+                <button type="button" id="btnBulkDeleteBk" class="btn btn-light" onclick="bulkDeleteBookings()"><i class="fa-regular fa-trash-can"></i> Xóa</button>
+            </div>
+        </div>
+
+        <div style="overflow-x:auto; margin-top:14px; border:1px solid #e2e8f0; border-radius:8px;">
+            <table class="ehotel-table">
+                <thead>
+                    <tr>
+                        <th style="width:36px; text-align:center;"><input type="checkbox" id="chkAllBookings" onclick="toggleAllBookingCheckboxes(this)"></th>
+                        <th>Mã phiếu đặt</th>
+                        <th>Mã chi tiết</th>
+                        <th>Ngày lập</th>
+                        <th>Tên người đặt</th>
+                        <th>SĐT</th>
+                        <th>Phòng</th>
+                        <th>Ngày đến</th>
+                        <th>Ngày đi</th>
+                        <th style="text-align:right;">Tổng tiền</th>
+                        <th style="text-align:center;">Trạng thái</th>
+                        <th style="width:36px;"></th>
+                    </tr>
+                    <tr class="summary-row">
+                        <td colspan="9" style="text-align:right; font-weight:600; color:#475569;">Tổng cộng:</td>
+                        <td id="sumBkTotal" style="text-align:right; font-weight:700;">0</td>
+                        <td colspan="2"></td>
+                    </tr>
+                </thead>
+                <tbody id="bkListBody"></tbody>
+            </table>
+        </div>
+        <div id="bkRecordFooter" style="margin-top:12px; text-align:right; color:#475569; font-weight:600; font-size:12px;"></div>
+    </div>
+</div>
+
+<!-- TAB 4: HÓA ĐƠN PHÒNG -->
+<div id="tab-rentals" style="display:none; padding: 14px 16px;">
+    <div class="floor-section" style="padding:16px 20px; border-radius:10px; box-shadow:0 2px 8px rgba(15,23,42,0.04); border:1px solid #e2e8f0;">
+        <div class="bk-list-toolbar" style="flex-wrap:wrap; gap:10px;">
+            <div class="bk-list-filters" style="flex-wrap:wrap; gap:8px;">
+                <span style="font-size:18px; font-weight:700; color:#0d3b66; margin-right:6px; display:inline-flex; align-items:center; gap:7px;">
+                    <i class="fa-solid fa-file-invoice-dollar" style="color:#0284c7;"></i> Hóa đơn phòng
+                </span>
+
+                <select id="fltInvDateField" onchange="filterInvoicesTable()">
+                    <option value="ngayLapISO">Ngày lập</option>
+                    <option value="ngayDenISO">Ngày đến</option>
+                    <option value="ngayDiISO">Ngày đi</option>
+                </select>
+
+                <div class="date-range-box">
+                    <input type="date" id="fltInvFrom" onchange="filterInvoicesTable()" title="Từ ngày">
+                    <span style="color:#94a3b8;">&rarr;</span>
+                    <input type="date" id="fltInvTo" onchange="filterInvoicesTable()" title="Đến ngày">
+                    <select id="fltInvQuickRange" onchange="applyInvoiceQuickRange(this.value)" style="border:none; background:#f1f5f9; font-size:11.5px; padding:2px 4px; border-radius:4px; color:#334155;">
+                        <option value="7D">7 ngày qua</option>
+                        <option value="TODAY">Hôm nay</option>
+                        <option value="MONTH">Tháng này</option>
+                        <option value="ALL">Tất cả ngày</option>
+                    </select>
+                </div>
+
+                <select id="fltInvStatus" onchange="filterInvoicesTable()">
+                    <option value="">Chọn trạng thái</option>
+                    <option value="DANG_O">Đang ở</option>
+                    <option value="DA_TRA">Đã trả</option>
+                </select>
+
+                <div style="display:flex;">
+                    <input type="text" id="fltInvKeyword" placeholder="Tìm kiếm số phiếu, khách, phòng..." oninput="filterInvoicesTable()" style="border-radius:6px 0 0 6px; width:210px;">
+                    <button type="button" class="btn btn-primary" style="border-radius:0 6px 6px 0; background:#0284c7;" onclick="filterInvoicesTable()">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button type="button" class="btn btn-primary" style="background:#0284c7;" onclick="initCheckinModalData([], null)">
+                    <i class="fa-solid fa-plus"></i> Thêm
+                </button>
+                <button type="button" id="btnBulkDeleteInv" class="btn btn-light" onclick="bulkDeleteInvoices()">
+                    <i class="fa-regular fa-trash-can"></i> Xóa
+                </button>
+            </div>
+        </div>
+
+        <div style="overflow-x:auto; margin-top:14px; border:1px solid #e2e8f0; border-radius:8px;">
+            <table class="ehotel-table">
+                <thead>
+                    <tr>
+                        <th style="width:36px; text-align:center;">
+                            <input type="checkbox" id="chkAllInvoices" onclick="toggleAllInvoiceCheckboxes(this)" title="Chỉ chọn hóa đơn đã trả">
+                        </th>
+                        <th>Số phiếu</th>
+                        <th>Ngày lập</th>
+                        <th>Khách hàng</th>
+                        <th>Phòng</th>
+                        <th style="text-align:center;">Người</th>
+                        <th>Ngày đến</th>
+                        <th>Ngày đi</th>
+                        <th style="text-align:right;">Tổng tiền</th>
+                        <th style="text-align:center;">Trạng thái</th>
+                        <th style="width:36px;"></th>
+                    </tr>
+                    <tr class="summary-row">
+                        <td colspan="5" style="text-align:right; font-weight:600; color:#475569;">Tổng cộng:</td>
+                        <td id="sumInvGuests" style="text-align:center; font-weight:700;">0/0</td>
+                        <td colspan="2"></td>
+                        <td id="sumInvTotal" style="text-align:right; font-weight:700;">0</td>
+                        <td colspan="2"></td>
+                    </tr>
+                </thead>
+                <tbody id="invListBody"></tbody>
+            </table>
+        </div>
+        <div id="invRecordFooter" style="margin-top:12px; text-align:right; color:#475569; font-weight:600; font-size:12px;"></div>
+    </div>
+</div>

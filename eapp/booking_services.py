@@ -1,9 +1,8 @@
 from datetime import date, timedelta
 import json
-import uuid
+import re
 from eapp import db, dao
 from eapp.models import KhachHang, PhieuDatPhong, DatPhongChiTiet, DatDichVu, DichVu, LoaiPhong
-import re
 
 
 class BookingService:
@@ -16,7 +15,6 @@ class BookingService:
             if val
             and val.startswith(prefix)
             and val[len(prefix):].isdigit()
-            and len(val[len(prefix):]) <= 4
         ]
         return max(nums, default=0) + 1
 
@@ -74,7 +72,6 @@ class BookingService:
         d_out = date.fromisoformat(checkout_str)
         nights = max(1, (d_out - d_in).days)
 
-        # Hỗ trợ đọc danh sách phòng từ cả /addons (rooms_selection) và form báo lỗi (rooms_selection_json)
         if values.get("rooms_selection_json") and not values.get("rooms_selection"):
             room_source = dict(values)
             room_source["rooms_selection"] = values.get("rooms_selection_json")
@@ -82,7 +79,6 @@ class BookingService:
         else:
             selected_rooms = cls.resolve_selected_rooms(values, nights)
 
-        # Hỗ trợ đọc tiện ích từ cả /addons (addons_selection) và form báo lỗi (selected_addons_json)
         raw_addons = values.get("addons_selection") or values.get("selected_addons_json") or "[]"
         try:
             picked_addons = json.loads(raw_addons)
@@ -171,7 +167,6 @@ class BookingService:
         if not re.match(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", guest_email):
             return False, "Địa chỉ email không hợp lệ! Vui lòng nhập đúng định dạng (VD: ten@gmail.com)."
 
-        # Lấy SĐT từ form (hoặc từ hồ sơ khách nếu đã đăng nhập) và chuẩn hóa
         kh_existing = getattr(current_user, "khach_hang", None) if current_user.is_authenticated else None
         raw_phone = form.get("phone", "").strip() or (getattr(kh_existing, "soDienThoai", "") or "")
         guest_phone = cls._normalize_vn_phone(raw_phone)
@@ -198,27 +193,13 @@ class BookingService:
             selected_addons = []
 
         try:
-            # 1. Lấy hoặc tạo Khách hàng — Ràng buộc 1 người = 1 số điện thoại
-            kh_by_phone = KhachHang.query.filter_by(soDienThoai=guest_phone).first()
-
+            # 1. Lấy hoặc tạo Khách hàng linh hoạt (không chặn trùng SĐT / Email)
             is_customer_account = (
                 current_user.is_authenticated
                 and getattr(current_user, "vaiTro", "") == "KHACH_HANG"
             )
 
-            booking_for_self = False
-            if is_customer_account and kh_existing:
-                existing_name = (kh_existing.hoTen or "").strip().lower()
-                existing_email = (kh_existing.email or current_user.email or "").strip().lower()
-                same_name = (not existing_name) or (guest_name.lower() == existing_name)
-                same_email = (not existing_email) or (guest_email == existing_email)
-                booking_for_self = same_name and same_email
-
-            if is_customer_account and (not kh_existing or booking_for_self):
-                # Đặt cho chính chủ tài khoản hội viên
-                if kh_by_phone and (not kh_existing or kh_by_phone.maKhachHang != kh_existing.maKhachHang):
-                    return False, f"Số điện thoại {guest_phone} đã thuộc về khách hàng khác! Mỗi người chỉ sử dụng một số điện thoại."
-
+            if is_customer_account:
                 if not kh_existing:
                     kh_num = cls._next_id_number(KhachHang.maKhachHang, "KH")
                     kh = KhachHang(
@@ -234,27 +215,29 @@ class BookingService:
                     db.session.add(kh)
                 else:
                     kh = kh_existing
-                    kh.hoTen = kh.hoTen or guest_name
-                    kh.soDienThoai = guest_phone
+                    if not kh.hoTen:
+                        kh.hoTen = guest_name
+                    if guest_phone and not kh.soDienThoai:
+                        kh.soDienThoai = guest_phone
                     if guest_email and not kh.email:
                         kh.email = guest_email
                     if not kh.maLoaiKhach:
                         kh.maLoaiKhach = ma_loai_khach
             else:
-                # Khách vãng lai hoặc tài khoản đặt hộ người khác
-                if kh_by_phone:
-                    # Nếu trùng SĐT với một khách đã có trong hệ thống:
-                    # Chỉ cho phép dùng lại nếu đúng là người đó (cùng họ tên và chưa gắn tài khoản khác)
-                    same_person = (
-                        kh_by_phone.maTaiKhoan is None
-                        and (kh_by_phone.hoTen or "").strip().lower() == guest_name.lower()
-                    )
-                    if not same_person:
-                        return False, f"Số điện thoại {guest_phone} đã thuộc về khách hàng '{kh_by_phone.hoTen}'. Vui lòng nhập số điện thoại riêng của người nhận phòng!"
+                # Tìm khách vãng lai cũ nếu khớp cả SĐT và Họ tên để tránh tạo trùng hồ sơ
+                kh = KhachHang.query.filter(
+                    KhachHang.maTaiKhoan.is_(None),
+                    KhachHang.soDienThoai == guest_phone,
+                    db.func.lower(KhachHang.hoTen) == guest_name.lower()
+                ).first()
 
-                    kh = kh_by_phone
-                    kh.email = guest_email or kh.email
-                    kh.diaChi = guest_address or kh.diaChi
+                if kh:
+                    if guest_email:
+                        kh.email = guest_email
+                    if guest_address:
+                        kh.diaChi = guest_address
+                    if guest_cmnd:
+                        kh.cmnd = guest_cmnd
                     kh.maLoaiKhach = ma_loai_khach
                 else:
                     kh_num = cls._next_id_number(KhachHang.maKhachHang, "KH")
@@ -272,21 +255,23 @@ class BookingService:
 
             db.session.flush()
 
-            # 2. Tạo Phiếu đặt phòng (PD01, PD02, ...)
+            # 2. Tạo Phiếu đặt phòng (định dạng 6 chữ số PD0000XX đồng bộ với lễ tân)
             pd_num = cls._next_id_number(PhieuDatPhong.maPhieuDat, "PD")
             phieu_dat = PhieuDatPhong(
-                maPhieuDat=cls._format_id("PD", pd_num),
+                maPhieuDat=cls._format_id("PD", pd_num, width=6),
                 maKhachHang=kh.maKhachHang,
                 ngayDat=date.today(),
                 ngayNhan=d_in,
                 ngayTra=d_out,
+                nguon="Đặt trực tuyến (Website)",
+                loaiHinh="Tự động",
                 tongTien=total_amount,
                 trangThai=1
             )
             db.session.add(phieu_dat)
             db.session.flush()
 
-            # 3. Tạo Đặt phòng chi tiết (CTD01, CTD02, ...)
+            # 3. Tạo Đặt phòng chi tiết
             if not rooms_selection:
                 fallback_id = form.get("room_id", "")
                 lp = db.session.get(LoaiPhong, fallback_id) if fallback_id else LoaiPhong.query.first()
@@ -294,6 +279,8 @@ class BookingService:
                     rooms_selection = [{
                         "room_number": 1,
                         "maLoaiPhong": lp.maLoaiPhong,
+                        "adults": int(form.get("adults") or 2),
+                        "children": int(form.get("children") or 0),
                         "unit_price": float(lp.donGia or 0)
                     }]
 
@@ -309,7 +296,12 @@ class BookingService:
                     maPhieuDat=phieu_dat.maPhieuDat,
                     maLoaiPhong=lp.maLoaiPhong,
                     soLuong=1,
-                    donGia=float(r.get("unit_price") or lp.donGia or 0)
+                    donGia=float(r.get("unit_price") or lp.donGia or 0),
+                    nguoiLon=int(r.get("adults") or 2),
+                    treEm=int(r.get("children") or 0),
+                    ngayDen=d_in,
+                    ngayDi=d_out,
+                    tenKhachPhong=guest_name
                 )
                 db.session.add(ctd)
                 ctd_by_room[int(r.get("room_number", idx))] = ctd
@@ -318,7 +310,7 @@ class BookingService:
 
             db.session.flush()
 
-            # 4. Tạo Đặt dịch vụ đi kèm (DDV01, DDV02, ...)
+            # 4. Tạo Đặt dịch vụ đi kèm
             ddv_num = cls._next_id_number(DatDichVu.maDatDichVu, "DDV")
             for ad in selected_addons:
                 dv = db.session.get(DichVu, ad.get("id"))
@@ -345,5 +337,5 @@ class BookingService:
 
         except Exception as e:
             db.session.rollback()
-            print("LỖI LƯU ĐẶT PHÒNG:", e)
-            return False, "Có lỗi xảy ra khi lưu đơn đặt phòng. Vui lòng thử lại!"
+            print("LỖI LƯU ĐẶT PHÒNG:", repr(e))
+            return False, f"Có lỗi xảy ra khi lưu đơn đặt phòng: {str(e)}"

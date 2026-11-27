@@ -1,0 +1,600 @@
+.adm-wrap {
+    max-width: 1340px;
+    margin: 22px auto 50px;
+    padding: 0 18px;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.adm-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: linear-gradient(135deg, #0d3b66 0%, #1d4ed8 100%);
+    color: #fff;
+    padding: 18px 24px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 22px rgba(13, 59, 102, 0.16);
+}
+
+.adm-header-bar h1 {
+    margin: 0;
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.adm-header-bar p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #dbeafe;
+}
+
+.adm-header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.adm-tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.adm-tab-btn {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-bottom: none;
+    padding: 10px 18px;
+    border-radius: 8px 8px 0 0;
+    font-weight: 600;
+    font-size: 13.5px;
+    color: #475569;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.15s;
+}
+
+.adm-tab-btn.active {
+    background: #0284c7;
+    color: #fff;
+    border-color: #0284c7;
+}
+
+.adm-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.adm-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0d3b66;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.adm-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.adm-toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.adm-input,
+.adm-select {
+    padding: 7px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13.5px;
+    outline: none;
+}
+
+.adm-input:focus,
+.adm-select:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.12);
+}
+
+.btn-adm {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+}
+
+.btn-adm-sm {
+    padding: 4px 8px;
+}
+
+.btn-adm-primary { background: #0284c7; color: #fff; }
+.btn-adm-success { background: #16a34a; color: #fff; }
+.btn-adm-danger  { background: #dc2626; color: #fff; }
+.btn-adm-warning { background: #f59e0b; color: #fff; }
+.btn-adm-light   { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+/* BẢNG MẪU BÁO CÁO CHUẨN ĐỀ BÀI */
+.report-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+@media (max-width: 1024px) {
+    .report-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.official-report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 15px;
+    color: #000;
+    background: #fff;
+}
+
+.official-report-table th,
+.official-report-table td {
+    border: 1px solid #000;
+    padding: 7px 10px;
+}
+
+.official-report-table .rep-header-main {
+    text-align: center;
+    font-weight: 700;
+    font-size: 16.5px;
+    background: #f8fafc;
+    letter-spacing: 0.4px;
+}
+
+.official-report-table .rep-sub-month {
+    text-align: center;
+    font-weight: 600;
+}
+
+.chart-box {
+    position: relative;
+    height: 290px;
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* BẢNG QUẢN TRỊ DỮ LIỆU */
+.adm-table-scroll {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.data-table th {
+    background: #f1f5f9;
+    color: #0d3b66;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 2px solid #cbd5e1;
+}
+
+.data-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.data-table tr:hover td {
+    background: #f8fafc;
+}
+
+.st-pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.st-trong   { background: #dcfce7; color: #166534; }
+.st-cokhach { background: #fee2e2; color: #991b1b; }
+.st-ban     { background: #fef3c7; color: #92400e; }
+.st-sua     { background: #e2e8f0; color: #334155; }
+
+/* QUY ĐỊNH CHUNG GRID */
+.rules-general-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+/* MODAL */
+.adm-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.adm-modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+}
+
+.adm-modal-title {
+    margin: 0 0 14px;
+    color: #0d3b66;
+}
+
+.adm-modal-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.adm-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.adm-form-group {
+    margin-bottom: 12px;
+}
+
+.adm-form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: #334155;
+}
+
+.adm-form-group input,
+.adm-form-group select,
+.adm-form-group textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13.5px;
+    box-sizing: border-box;
+}
+
+/* =========================================================================
+   CHỌN LOẠI THỐNG KÊ (BƯỚC 1 TRƯỚC KHI XEM BÁO CÁO)
+========================================================================= */
+.rep-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 8px;
+}
+
+@media (max-width: 960px) {
+    .rep-selector-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.rep-type-card {
+    background: #fff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px 22px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.rep-type-card:hover {
+    border-color: #0284c7;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(2, 132, 199, 0.14);
+}
+
+.rep-type-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.rep-icon-blue   { background: #e0f2fe; color: #0284c7; }
+.rep-icon-green  { background: #dcfce7; color: #16a34a; }
+.rep-icon-amber  { background: #fef3c7; color: #d97706; }
+
+.rep-type-card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: #0d3b66;
+}
+
+.rep-type-card p {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.rep-type-cta {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0284c7;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* =========================================================================
+   KHU VỰC CHI TIẾT THỐNG KÊ HIỆN ĐẠI (WEB VIEW)
+========================================================================= */
+.rep-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 820px) {
+    .rep-kpi-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.rep-kpi-box {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 18px;
+}
+
+.rep-kpi-box span {
+    display: block;
+    font-size: 12.5px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.rep-kpi-box strong {
+    font-size: 20px;
+    color: #0d3b66;
+}
+
+.rep-modern-split {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .rep-modern-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+.rep-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.rep-progress-bar {
+    width: 72px;
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.rep-progress-fill {
+    height: 100%;
+    background: #0284c7;
+    border-radius: 999px;
+}
+
+.rep-progress-fill.is-green { background: #16a34a; }
+.rep-progress-fill.is-amber { background: #d97706; }
+
+.rep-table-footer-summary {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #0d3b66;
+}
+
+/* ẨN BIỂU MẪU IN TRÊN GIAO DIỆN WEB (CHỈ DÙNG KHI XUẤT / IN PHIẾU) */
+.print-template-hidden {
+    display: none;
+}
+
+/* =========================================================================
+   TINH CHỈNH HEADER & BANNER QUẢN TRỊ ĐỒNG BỘ MÀU THE MAJESTIC
+========================================================================= */
+.navbar-hotel .brand-logo {
+    margin-right: 28px;
+    flex-shrink: 0;
+}
+
+.navbar-hotel .nav-links {
+    gap: 18px;
+}
+
+.nav-role-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px !important;
+    border-radius: 999px;
+    background: rgba(230, 194, 53, 0.14);
+    border: 1px solid rgba(230, 194, 53, 0.45);
+    color: #f4d35e !important;
+    font-weight: 700 !important;
+    font-size: 13.5px;
+    transition: all 0.2s ease;
+}
+
+.nav-role-pill:hover,
+.nav-role-pill.active {
+    background: #e6c235;
+    color: #0b3948 !important;
+    border-color: #e6c235;
+}
+
+.admin-hero-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0b3948 0%, #114b5f 55%, #165b73 100%);
+    border: 1px solid rgba(230, 194, 53, 0.28);
+    border-radius: 16px;
+    padding: 26px 32px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 12px 28px rgba(11, 57, 72, 0.16);
+}
+
+.admin-hero-banner::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(230, 194, 53, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.admin-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #f4d35e;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(244, 211, 94, 0.3);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.admin-hero-left h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-hero-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(230, 194, 53, 0.18);
+    border: 1px solid rgba(230, 194, 53, 0.45);
+    color: #f4d35e;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.admin-hero-left p {
+    margin: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-switch-reception {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(230, 194, 53, 0.55);
+    color: #f4d35e;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-switch-reception:hover {
+    background: #e6c235;
+    color: #0b3948;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(230, 194, 53, 0.35);
+}
+
+@media (max-width: 820px) {
+    .admin-hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

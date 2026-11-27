@@ -9,9 +9,9 @@ class TaiKhoan(db.Model, UserMixin):
     __tablename__ = "TaiKhoan"
 
     maTaiKhoan = db.Column(db.String(20), primary_key=True)
-    tenDangNhap = db.Column(db.String(100))
+    tenDangNhap = db.Column(db.String(100), unique=True, nullable=False)
     matKhau = db.Column(db.String(255))
-    email = db.Column(db.String(100))
+    email = db.Column(db.String(100), unique=True, nullable=True)
     vaiTro = db.Column(db.String(50))
 
     nhan_vien = db.relationship("NhanVien", back_populates="tai_khoan", uselist=False)
@@ -93,11 +93,11 @@ class KhachHang(db.Model):
     __tablename__ = "KhachHang"
 
     maKhachHang = db.Column(db.String(20), primary_key=True)
-    maTaiKhoan = db.Column(db.String(20), db.ForeignKey("TaiKhoan.maTaiKhoan"), unique=True)
-    hoTen = db.Column(db.String(100))
-    cmnd = db.Column(db.String(20), unique = True)
-    soDienThoai = db.Column(db.String(20), unique = True)
-    email = db.Column(db.String(100))
+    maTaiKhoan = db.Column(db.String(20), db.ForeignKey("TaiKhoan.maTaiKhoan"), unique=True, nullable=True)
+    hoTen = db.Column(db.String(100), nullable=False)
+    cmnd = db.Column(db.String(20), nullable=True)
+    soDienThoai = db.Column(db.String(20), nullable=True)
+    email = db.Column(db.String(100), nullable=True)
     diaChi = db.Column(db.String(255))
     maLoaiKhach = db.Column(db.String(20), db.ForeignKey("LoaiKhach.maLoaiKhach"))
 
@@ -134,6 +134,12 @@ class PhieuDatPhong(db.Model):
     ngayDat = db.Column(db.Date)
     ngayNhan = db.Column(db.Date)
     ngayTra = db.Column(db.Date)
+    nguon = db.Column(db.String(100), default="Đặt trực tiếp")
+    loaiHinh = db.Column(db.String(50), default="Tự động")
+    datTruoc = db.Column(db.Numeric(15, 2), default=0)
+    chietKhau = db.Column(db.Numeric(15, 2), default=0)
+    chietKhauLoai = db.Column(db.String(10), default="VND")
+    ghiChu = db.Column(db.Text)
     tongTien = db.Column(db.Numeric(15, 2))
     trangThai = db.Column(db.BigInteger)
 
@@ -151,11 +157,18 @@ class DatPhongChiTiet(db.Model):
     maChiTietDat = db.Column(db.String(20), primary_key=True)
     maPhieuDat = db.Column(db.String(20), db.ForeignKey("PhieuDatPhong.maPhieuDat"))
     maLoaiPhong = db.Column(db.String(20), db.ForeignKey("LoaiPhong.maLoaiPhong"))
+    maPhong = db.Column(db.String(20), db.ForeignKey("Phong.maPhong"), nullable=True)
     soLuong = db.Column(db.Integer, default=1)
     donGia = db.Column(db.Numeric(15, 2))
+    nguoiLon = db.Column(db.Integer, default=1)
+    treEm = db.Column(db.Integer, default=0)
+    ngayDen = db.Column(db.Date, nullable=True)
+    ngayDi = db.Column(db.Date, nullable=True)
+    tenKhachPhong = db.Column(db.String(100), nullable=True)
 
     phieu_dat = db.relationship("PhieuDatPhong", back_populates="ds_dat_phong_chi_tiet")
     loai_phong = db.relationship("LoaiPhong", back_populates="ds_dat_phong_chi_tiet")
+    phong = db.relationship("Phong")
     ds_dat_dich_vu = db.relationship("DatDichVu", back_populates="chi_tiet_dat", cascade="all, delete-orphan")
 
 

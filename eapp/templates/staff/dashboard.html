@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lễ tân — Sơ đồ phòng &amp; Đặt phòng | The Majestic Hotel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/staff-dashboard.css') }}">
+</head>
+<body data-is-admin="{{ 'true' if current_user.vaiTro == 'ADMIN' else 'false' }}"
+      data-floors='{{ (floors | default([])) | tojson | forceescape }}'
+      data-all-rooms='{{ (all_rooms_json | default([])) | tojson | forceescape }}'
+      data-unassigned-bookings='{{ (unassigned_bookings | default([])) | tojson | forceescape }}'
+      data-bookings='{{ (bookings_json | default([])) | tojson | forceescape }}'
+      data-invoices='{{ (invoices_json | default([])) | tojson | forceescape }}'
+      data-loai-phongs='{{ (loai_phongs_json | default([])) | tojson | forceescape }}'
+      data-customers='{{ (customers_json | default([])) | tojson | forceescape }}'
+      data-timeline-events='{{ (timeline_events | default([])) | tojson | forceescape }}'
+      data-hotel-rules='{{ (hotel_rules | default({"tyLePhuThu": 25, "heSoNuocNgoai": 1.5, "soKhachToiDa": 4, "soKhachChuan": 2})) | tojson | forceescape }}'
+      data-today="{{ today_iso }}"
+      data-tomorrow="{{ tomorrow_iso }}">
+
+    <!-- TOPBAR LỄ TÂN ĐỒNG BỘ THE MAJESTIC -->
+    <header class="stf-topbar">
+        <div class="stf-topbar-left">
+            <a href="{{ url_for('home') }}" class="stf-brand">
+                <span class="stf-brand-crown"><i class="fa-solid fa-crown"></i></span>
+                <span class="stf-brand-name">THE MAJESTIC</span>
+            </a>
+            <span class="stf-divider"></span>
+            <div class="stf-module-tag">
+                <i class="fa-solid fa-bell-concierge"></i>
+                <span>Phân Hệ Lễ Tân</span>
+            </div>
+            <div class="stf-user-pill">
+                <span class="stf-online-dot"></span>
+                <span>{{ current_user.tenDangNhap }}</span>
+                <span class="stf-role-tag">{{ current_user.vaiTro }}</span>
+            </div>
+        </div>
+
+        <div class="stf-topbar-right">
+            <a href="{{ url_for('home') }}" class="stf-top-btn stf-btn-ghost">
+                <i class="fa-solid fa-house"></i> Trang chủ
+            </a>
+
+            <a href="#" onclick="openBookingModal(); return false;" class="stf-top-btn stf-btn-gold">
+                <i class="fa-solid fa-plus"></i> Đặt phòng mới
+            </a>
+
+            {% if current_user.vaiTro == 'ADMIN' %}
+                <a href="/admin" class="stf-top-btn stf-btn-outline-gold">
+                    <i class="fa-solid fa-shield-halved"></i> Quản trị
+                </a>
+            {% endif %}
+
+            <a href="/logout" class="stf-top-btn stf-btn-logout">
+                <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+            </a>
+        </div>
+    </header>
+
+    <!-- THANH ĐIỀU HƯỚNG NGHIỆP VỤ (GIỮ NGUYÊN CLASS .subnav-tab ĐỂ JS TƯƠNG THÍCH 100%) -->
+    <nav class="stf-subnav-wrap">
+        <div class="stf-subnav-inner">
+            <div class="subnav-tab stf-nav-tab active" data-tab="tab-map" onclick="switchTab('tab-map', this)">
+                <i class="fa-solid fa-table-cells"></i>
+                <span>Sơ đồ phòng</span>
+            </div>
+
+            <div class="subnav-tab stf-nav-tab" data-tab="tab-timeline" onclick="switchTab('tab-timeline', this)">
+                <i class="fa-solid fa-timeline"></i>
+                <span>Timeline</span>
+            </div>
+
+            <div class="subnav-tab stf-nav-tab" data-tab="tab-bookings" onclick="switchTab('tab-bookings', this)">
+                <i class="fa-regular fa-calendar-check"></i>
+                <span>Đặt phòng</span>
+                <span class="stf-nav-badge is-blue">{{ bookings_json|length }}</span>
+            </div>
+
+            <div class="subnav-tab stf-nav-tab" data-tab="tab-rentals" onclick="switchTab('tab-rentals', this)">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+                <span>Hóa đơn phòng</span>
+                <span class="stf-nav-badge is-red">{{ active_rentals|length }}</span>
+            </div>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}" style="display:flex; align-items:center; gap:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                <i class="fa-solid {{ 'fa-circle-check' if category == 'success' else 'fa-circle-exclamation' }}"></i>
+                <span>{{ message }}</span>
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    {% include "staff/partials/_tab_map.html" %}
+    {% include "staff/partials/_tab_timeline_bookings.html" %}
+
+    <div id="hoverCard" class="hover-card"></div>
+    <div id="roomContextMenu" class="ctx-menu"></div>
+    <div id="bookingRowMenu" class="ctx-menu"></div>
+    <div id="invoiceRowMenu" class="ctx-menu"></div>
+    <div id="tlBarContextMenu" class="ctx-menu"></div>
+
+    {% include "staff/partials/_modals_booking.html" %}
+    {% include "staff/partials/_modals_room.html" %}
+
+    <form id="quickActionForm" method="POST" style="display:none;"></form>
+
+    <script>
+        window.HOTEL_RULES = JSON.parse(document.body.dataset.hotelRules || '{}');
+    </script>
+    <script src="{{ url_for('static', filename='js/staff/core.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/staff/bookings-tab.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/staff/invoices-tab.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/staff/booking-modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/staff/room-map.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/staff/timeline.js') }}?v=2"></script>
+</body>
+
+</html>

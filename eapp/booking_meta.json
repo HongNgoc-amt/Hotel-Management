@@ -1,0 +1,430 @@
+{
+  "DP000001": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 2,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP01",
+        "maPhong": "P101",
+        "soLuong": 1,
+        "donGia": 500000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-11-24",
+        "ngayDi": "2026-11-25",
+        "tenKhachPhong": ""
+      },
+      {
+        "maLoaiPhong": "LP02",
+        "maPhong": "P201",
+        "soLuong": 1,
+        "donGia": 850000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-11-24",
+        "ngayDi": "2026-11-25",
+        "tenKhachPhong": ""
+      }
+    ]
+  },
+  "DP000002": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 1,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP01",
+        "maPhong": "P101",
+        "soLuong": 1,
+        "donGia": 500000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-11-25",
+        "ngayDi": "2026-11-26",
+        "tenKhachPhong": ""
+      }
+    ]
+  },
+  "DP000003": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 1,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP01",
+        "maPhong": "P102",
+        "soLuong": 1,
+        "donGia": 500000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-11-25",
+        "ngayDi": "2026-11-30",
+        "tenKhachPhong": ""
+      }
+    ]
+  },
+  "DP000004": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 1,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP04",
+        "maPhong": "P402",
+        "soLuong": 1,
+        "donGia": 1800000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-11-24",
+        "ngayDi": "2026-11-25",
+        "tenKhachPhong": ""
+      }
+    ]
+  },
+  "DP000005": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 1,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP01",
+        "maPhong": "P101",
+        "soLuong": 1,
+        "donGia": 500000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-11-27",
+        "ngayDi": "2026-12-07",
+        "tenKhachPhong": ""
+      }
+    ]
+  },
+  "DP000006": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 3,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP01",
+        "maPhong": "P102",
+        "soLuong": 1,
+        "donGia": 500000,
+        "nguoiLon": 2,
+        "treEm": 0,
+        "ngayDen": "2026-11-29",
+        "ngayDi": "2026-12-06",
+        "tenKhachPhong": "an"
+      },
+      {
+        "maLoaiPhong": "LP02",
+        "maPhong": "P201",
+        "soLuong": 1,
+        "donGia": 850000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-11-29",
+        "ngayDi": "2026-12-06",
+        "tenKhachPhong": "an"
+      }
+    ]
+  },
+  "DP000007": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 1,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP01",
+        "maPhong": "P102",
+        "soLuong": 1,
+        "donGia": 500000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-12-06",
+        "ngayDi": "2026-12-11",
+        "tenKhachPhong": "jiji"
+      }
+    ]
+  },
+  "DP000008": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 1,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP01",
+        "maPhong": "P103",
+        "soLuong": 1,
+        "donGia": 500000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-12-04",
+        "ngayDi": "2026-12-09",
+        "tenKhachPhong": "hghg"
+      }
+    ]
+  },
+  "DP000009": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 1,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP01",
+        "maPhong": "P104",
+        "soLuong": 1,
+        "donGia": 500000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-12-10",
+        "ngayDi": "2026-12-14",
+        "tenKhachPhong": ""
+      }
+    ]
+  },
+  "DP000010": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 1,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP04",
+        "maPhong": "P401",
+        "soLuong": 1,
+        "donGia": 1800000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-11-27",
+        "ngayDi": "2026-11-28",
+        "tenKhachPhong": ""
+      }
+    ]
+  },
+  "DP000011": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 1,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP01",
+        "maPhong": "P104",
+        "soLuong": 1,
+        "donGia": 500000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-12-02",
+        "ngayDi": "2026-12-04",
+        "tenKhachPhong": ""
+      }
+    ]
+  },
+  "DP000012": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 1,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP02",
+        "maPhong": "P201",
+        "soLuong": 1,
+        "donGia": 850000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-12-02",
+        "ngayDi": "2026-12-05",
+        "tenKhachPhong": ""
+      }
+    ]
+  },
+  "DP000013": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 1,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP02",
+        "maPhong": "P202",
+        "soLuong": 1,
+        "donGia": 850000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-12-05",
+        "ngayDi": "2026-12-10",
+        "tenKhachPhong": ""
+      }
+    ]
+  },
+  "DP000014": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 1,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP01",
+        "maPhong": "P104",
+        "soLuong": 1,
+        "donGia": 500000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-12-04",
+        "ngayDi": "2026-12-05",
+        "tenKhachPhong": ""
+      }
+    ]
+  },
+  "DP000015": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": false,
+    "nguoiLon": 1,
+    "treEm": 0,
+    "ghiChu": "",
+    "lines": [
+      {
+        "maLoaiPhong": "LP02",
+        "maPhong": "P203",
+        "soLuong": 1,
+        "donGia": 850000,
+        "nguoiLon": 1,
+        "treEm": 0,
+        "ngayDen": "2026-12-02",
+        "ngayDi": "2026-12-03",
+        "tenKhachPhong": ""
+      }
+    ]
+  },
+  "PD000005": {
+    "datTruoc": 0,
+    "phuongThucCoc": "Tiền mặt",
+    "nguon": "Đặt trực tiếp",
+    "loaiHinh": "Tự động",
+    "chietKhau": 0.0,
+    "chietKhauLoai": "VND",
+    "byRoomType": true,
+    "nguoiLon": 2,
+    "treEm": 0,
+    "ghiChu": "Đặt online chờ lễ tân phân phòng",
+    "lines": [
+      {
+        "donGia": 850000,
+        "maChiTietDat": "CTD05",
+        "maLoaiPhong": "LP02",
+        "maPhong": "",
+        "ngayDen": "2026-11-27",
+        "ngayDi": "2026-11-29",
+        "nguoiLon": 2,
+        "services": [],
+        "soLuong": 1,
+        "tenKhachPhong": "",
+        "treEm": 0
+      }
+    ]
+  },
+  "INV_HD03": {
+    "chietKhau": 0,
+    "ghiChu": "Đặt hộ gia đình anh Minh"
+  }
+}

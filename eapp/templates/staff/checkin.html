@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhận phòng - {{ phieu.maPhieuDat }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 32px 16px; }
+        .box { max-width: 680px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08); border: 1px solid #e2e8f0; overflow: hidden; }
+        .box-header { background: linear-gradient(135deg, #0d3b66, #1d4e89); color: #fff; padding: 20px 26px; display: flex; align-items: center; justify-content: space-between; }
+        .box-header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+        .box-badge { background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+        .box-body { padding: 24px 26px; }
+        .info-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; display: grid; gap: 8px; font-size: 14px; }
+        .info-row { display: flex; gap: 8px; }
+        .info-row strong { min-width: 120px; color: #475569; }
+        .section-title { margin: 0 0 12px; font-size: 14.5px; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+        .room-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: all .15s; background: #fff; }
+        .room-item:hover { border-color: #0284c7; background: #f0f9ff; }
+        .room-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: #16a34a; margin-right: 10px; cursor: pointer; }
+        .room-type-tag { font-size: 12px; background: #e2e8f0; color: #334155; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+        .actions { margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 10px; }
+        .btn { padding: 10px 18px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; font-size: 13.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: opacity .15s; }
+        .btn:hover { opacity: 0.92; }
+        .btn-green { background: #16a34a; color: #fff; box-shadow: 0 2px 6px rgba(22, 163, 74, 0.28); }
+        .btn-gray { background: #e2e8f0; color: #334155; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="box-header">
+            <h2><i class="fa-solid fa-key" style="margin-right:8px; color:#fbbf24;"></i>Lập Phiếu Thuê Phòng</h2>
+            <span class="box-badge">Phiếu Đặt: {{ phieu.maPhieuDat }}</span>
+        </div>
+        <div class="box-body">
+            <div class="info-card">
+                <div class="info-row">
+                    <strong><i class="fa-regular fa-user" style="width:18px;"></i>Khách hàng:</strong>
+                    <span>{{ phieu.khach_hang.hoTen if phieu.khach_hang else '' }} — <b>{{ phieu.khach_hang.soDienThoai if phieu.khach_hang else '' }}</b></span>
+                </div>
+                <div class="info-row">
+                    <strong><i class="fa-regular fa-calendar" style="width:18px;"></i>Thời gian:</strong>
+                    <span>{{ phieu.ngayNhan }} &rarr; {{ phieu.ngayTra }}</span>
+                </div>
+                <div class="info-row">
+                    <strong><i class="fa-solid fa-bed" style="width:18px;"></i>Yêu cầu đặt:</strong>
+                    <span>
+                        {% for ct in phieu.ds_dat_phong_chi_tiet %}
+                            <span class="room-type-tag">{{ ct.loai_phong.tenLoai if ct.loai_phong else ct.maLoaiPhong }} (x{{ ct.soLuong }})</span>
+                        {% endfor %}
+                    </span>
+                </div>
+            </div>
+
+            <form method="POST">
+                <h4 class="section-title"><i class="fa-solid fa-door-open" style="color:#0284c7;"></i> Chọn phòng trống để giao cho khách:</h4>
+                {% for r in empty_rooms %}
+                    <label class="room-item">
+                        <span style="display:flex; align-items:center;">
+                            <input type="checkbox" name="room_ids" value="{{ r.maPhong }}">
+                            <strong>{{ r.tenPhong or r.maPhong }}</strong>
+                        </span>
+                        <span class="room-type-tag">{{ r.loai_phong.tenLoai if r.loai_phong else r.maLoaiPhong }}</span>
+                    </label>
+                {% else %}
+                    <div style="background:#fef2f2; color:#dc2626; padding:12px; border-radius:8px; border:1px solid #fecaca; font-size:13.5px;">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Hiện không còn phòng trống phù hợp!
+                    </div>
+                {% endfor %}
+
+                <div class="actions">
+                    <a href="{{ url_for('staff_dashboard') }}" class="btn btn-gray"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+                    <button type="submit" class="btn btn-green"><i class="fa-solid fa-check"></i> Xác nhận Nhận phòng</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

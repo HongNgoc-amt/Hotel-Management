@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 from werkzeug.security import generate_password_hash
 from eapp import app, db
 from eapp.models import (
@@ -11,17 +11,23 @@ from eapp.models import (
 
 def seed_data():
     with app.app_context():
-        # Tránh chạy trùng nếu đã có dữ liệu
-        if TaiKhoan.query.first():
-            print("Du lieu mau da ton tai trong database!")
-            return
+        db.drop_all()
+        db.create_all()
 
-        # Mật khẩu chung cho tất cả tài khoản test là: 123456
+        today = date.today()
+        yesterday = today - timedelta(days=1)
+        two_days_ago = today - timedelta(days=2)
+        four_days_ago = today - timedelta(days=4)
+        tomorrow = today + timedelta(days=1)
+        in_two_days = today + timedelta(days=2)
+        in_four_days = today + timedelta(days=4)
+
+        # Mật khẩu chung cho tất cả tài khoản test: 123456
         mat_khau_mac_dinh = generate_password_hash("123456")
 
         # 1. TÀI KHOẢN
         ds_tai_khoan = [
-            TaiKhoan(maTaiKhoan="TK01", tenDangNhap="admin", matKhau=mat_khau_mac_dinh, email="admin@hotel.vn", vaiTro="QUAN_TRI"),
+            TaiKhoan(maTaiKhoan="TK01", tenDangNhap="admin", matKhau=mat_khau_mac_dinh, email="admin@hotel.vn", vaiTro="ADMIN"),
             TaiKhoan(maTaiKhoan="TK02", tenDangNhap="nhanvien1", matKhau=mat_khau_mac_dinh, email="nhanvien1@hotel.vn", vaiTro="NHAN_VIEN"),
             TaiKhoan(maTaiKhoan="TK03", tenDangNhap="khach1", matKhau=mat_khau_mac_dinh, email="an.nguyen@gmail.com", vaiTro="KHACH_HANG"),
             TaiKhoan(maTaiKhoan="TK04", tenDangNhap="khach2", matKhau=mat_khau_mac_dinh, email="john.smith@gmail.com", vaiTro="KHACH_HANG"),
@@ -105,7 +111,7 @@ def seed_data():
                 tenLoai="Suite Executive",
                 soLuong=2,
                 donGia=1800000,
-                moTa="Phòng VIP phòng khách riêng, bồn tắm nằm",
+                moTa="Phòng VIP hạng sang 2 giường King, phòng khách riêng",
                 hinhAnh="https://res.cloudinary.com/vlksypff/image/upload/v1795235857/p3_4.avif",
                 danhSachAnh=[
                     "https://res.cloudinary.com/vlksypff/image/upload/v1795235859/p3_1avif.avif",
@@ -132,21 +138,19 @@ def seed_data():
         db.session.add_all(ds_nhan_vien)
         db.session.flush()
 
-        admin = NguoiQuanTri(maNV="NV01")
-        db.session.add(admin)
+        db.session.add(NguoiQuanTri(maNV="NV01"))
         db.session.flush()
 
         # 5. QUY ĐỊNH KHÁCH SẠN
-        quy_dinh = QuyDinhKhachSan(
+        db.session.add(QuyDinhKhachSan(
             maQuyDinh="QD01",
             maNV="NV01",
             soNgayDatTruocToiDa=28,
-            soKhachToiDa=3,
+            soKhachToiDa=4,
             tyLePhuThu=0.25
-        )
-        db.session.add(quy_dinh)
+        ))
 
-        # 6. KHÁCH HÀNG (bao gồm khách có tài khoản và khách vãng lai maTaiKhoan=None)
+        # 6. KHÁCH HÀNG
         ds_khach_hang = [
             KhachHang(
                 maKhachHang="KH01", maTaiKhoan="TK03", hoTen="Nguyễn Văn An",
@@ -163,20 +167,30 @@ def seed_data():
                 cmnd="075199005678", soDienThoai="0987654321", email="binh.pham@gmail.com",
                 diaChi="Biên Hòa, Đồng Nai", maLoaiKhach="LK01"
             ),
+            KhachHang(
+                maKhachHang="KH04", maTaiKhoan=None, hoTen="Lê Hoàng Nam",
+                cmnd="079195008899", soDienThoai="0938112233", email="nam.le@gmail.com",
+                diaChi="Thủ Đức, TP.HCM", maLoaiKhach="LK03"
+            ),
+            KhachHang(
+                maKhachHang="KH05", maTaiKhoan=None, hoTen="Trần Thu Thảo",
+                cmnd=None, soDienThoai="0977445566", email="thao.tran@gmail.com",
+                diaChi="Đà Lạt, Lâm Đồng", maLoaiKhach="LK01"
+            ),
         ]
         db.session.add_all(ds_khach_hang)
         db.session.flush()
 
-        # 7. PHÒNG (11 phòng tương ứng tổng số lượng của 4 loại phòng)
+        # 7. PHÒNG
         ds_phong = [
-            Phong(maPhong="P101", tenPhong="Phòng 101", tinhTrang="Trống", ghiChu="Tầng 1", maLoaiPhong="LP01"),
-            Phong(maPhong="P102", tenPhong="Phòng 102", tinhTrang="Đang thuê", ghiChu="Tầng 1", maLoaiPhong="LP01"),
-            Phong(maPhong="P103", tenPhong="Phòng 103", tinhTrang="Trống", ghiChu="Tầng 1", maLoaiPhong="LP01"),
-            Phong(maPhong="P104", tenPhong="Phòng 104", tinhTrang="Bảo trì", ghiChu="Sửa máy lạnh", maLoaiPhong="LP01"),
+            Phong(maPhong="P101", tenPhong="Phòng 101", tinhTrang="Phòng đặt", ghiChu=f"Tầng 1 [DAT:PD000003:{today.isoformat()}:{in_two_days.isoformat()}]", maLoaiPhong="LP01"),
+            Phong(maPhong="P102", tenPhong="Phòng 102", tinhTrang="Trống", ghiChu="Tầng 1", maLoaiPhong="LP01"),
+            Phong(maPhong="P103", tenPhong="Phòng 103", tinhTrang="Phòng bẩn", ghiChu="Tầng 1 - Chờ dọn phòng", maLoaiPhong="LP01"),
+            Phong(maPhong="P104", tenPhong="Phòng 104", tinhTrang="Phòng sửa", ghiChu="Tầng 1 - Bảo trì máy lạnh", maLoaiPhong="LP01"),
             Phong(maPhong="P201", tenPhong="Phòng 201", tinhTrang="Trống", ghiChu="Tầng 2 - View phố", maLoaiPhong="LP02"),
-            Phong(maPhong="P202", tenPhong="Phòng 202", tinhTrang="Đang thuê", ghiChu="Tầng 2 - View phố", maLoaiPhong="LP02"),
+            Phong(maPhong="P202", tenPhong="Phòng 202", tinhTrang="Có khách", ghiChu="Tầng 2 - View phố", maLoaiPhong="LP02"),
             Phong(maPhong="P203", tenPhong="Phòng 203", tinhTrang="Trống", ghiChu="Tầng 2", maLoaiPhong="LP02"),
-            Phong(maPhong="P301", tenPhong="Phòng VIP 301", tinhTrang="Trống", ghiChu="Tầng 3 - Penthouse", maLoaiPhong="LP03"),
+            Phong(maPhong="P301", tenPhong="Phòng VIP 301", tinhTrang="Trống", ghiChu=f"Tầng 3 - Penthouse [DAT:PD000004:{tomorrow.isoformat()}:{in_four_days.isoformat()}]", maLoaiPhong="LP03"),
             Phong(maPhong="P302", tenPhong="Phòng VIP 302", tinhTrang="Trống", ghiChu="Tầng 3", maLoaiPhong="LP03"),
             Phong(maPhong="P401", tenPhong="Phòng VIP 401", tinhTrang="Trống", ghiChu="Tầng 4", maLoaiPhong="LP04"),
             Phong(maPhong="P402", tenPhong="Phòng VIP 402", tinhTrang="Trống", ghiChu="Tầng 4", maLoaiPhong="LP04"),
@@ -184,64 +198,46 @@ def seed_data():
         db.session.add_all(ds_phong)
         db.session.flush()
 
-        # 8. DỊCH VỤ / TIỆN ÍCH BỔ SUNG
+        # 8. DỊCH VỤ
         ds_dich_vu = [
             DichVu(
-                maDichVu="DV01",
-                tenDichVu="Rượu sâm panh",
-                danhMuc="Đồ ăn và Thức uống",
-                donGia=1850000,
-                donViTinh="lần",
+                maDichVu="DV01", tenDichVu="Rượu sâm panh", danhMuc="Đồ ăn và Thức uống",
+                donGia=1850000, donViTinh="lần",
                 moTa="Nuông chiều bản thân bằng một chai rượu sâm panh ướp lạnh trong phòng khi đến nơi hoặc khi yêu cầu.",
                 hinhAnh="https://images.unsplash.com/photo-1594372365401-3b5ff14eaaed?auto=format&fit=crop&w=900&q=80",
                 trangThai=True
             ),
             DichVu(
-                maDichVu="DV02",
-                tenDichVu="Giỏ trái cây tươi Đà Lạt",
-                danhMuc="Đồ ăn và Thức uống",
-                donGia=350000,
-                donViTinh="lần",
+                maDichVu="DV02", tenDichVu="Giỏ trái cây tươi Đà Lạt", danhMuc="Đồ ăn và Thức uống",
+                donGia=350000, donViTinh="lần",
                 moTa="Tuyển chọn dâu tây, hồng giòn và trái cây đặc sản Đà Lạt theo mùa chuẩn bị sẵn tại phòng.",
                 hinhAnh="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=80",
                 trangThai=True
             ),
             DichVu(
-                maDichVu="DV03",
-                tenDichVu="Rượu vang đỏ",
-                danhMuc="Đồ ăn và Thức uống",
-                donGia=950000,
-                donViTinh="lần",
+                maDichVu="DV03", tenDichVu="Rượu vang đỏ", danhMuc="Đồ ăn và Thức uống",
+                donGia=950000, donViTinh="lần",
                 moTa="Chai rượu vang đỏ cao cấp kèm ly pha lê phục vụ buổi tối lãng mạn.",
                 hinhAnh="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80",
                 trangThai=True
             ),
             DichVu(
-                maDichVu="DV04",
-                tenDichVu="Rượu vang trắng",
-                danhMuc="Đồ ăn và Thức uống",
-                donGia=890000,
-                donViTinh="lần",
+                maDichVu="DV04", tenDichVu="Rượu vang trắng", danhMuc="Đồ ăn và Thức uống",
+                donGia=890000, donViTinh="lần",
                 moTa="Vang trắng ướp lạnh hương trái cây thanh mát, lý tưởng cho bữa tối nhẹ.",
                 hinhAnh="https://images.unsplash.com/photo-1558001373-7b93ee48ffa0?auto=format&fit=crop&w=800&q=80",
                 trangThai=True
             ),
             DichVu(
-                maDichVu="DV05",
-                tenDichVu="Trang trí phòng kỷ niệm",
-                danhMuc="Tuỳ chọn về Phòng",
-                donGia=1200000,
-                donViTinh="lần",
+                maDichVu="DV05", tenDichVu="Trang trí phòng kỷ niệm", danhMuc="Tuỳ chọn về Phòng",
+                donGia=1200000, donViTinh="lần",
                 moTa="Trang trí hoa tươi, nến thơm và thiệp chúc mừng cho dịp sinh nhật hoặc kỷ niệm.",
                 hinhAnh="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
                 trangThai=True
             ),
             DichVu(
-                maDichVu="DV06",
-                tenDichVu="Giường phụ (Extra Bed)",
-                danhMuc="Tuỳ chọn về Phòng",
-                donGia=600000,
-                donViTinh="đêm",
+                maDichVu="DV06", tenDichVu="Giường phụ (Extra Bed)", danhMuc="Tuỳ chọn về Phòng",
+                donGia=600000, donViTinh="đêm",
                 moTa="Bổ sung giường phụ êm ái chuẩn 5 sao kèm bộ chăn ga cao cấp trong phòng.",
                 hinhAnh="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80",
                 trangThai=True
@@ -250,51 +246,100 @@ def seed_data():
         db.session.add_all(ds_dich_vu)
         db.session.flush()
 
-        # 9. DỮ LIỆU ĐẶT PHÒNG - DỊCH VỤ ĐẶT KÈM - THUÊ PHÒNG - HÓA ĐƠN MẪU
-        # Phiếu đặt 1: Đã hoàn tất thanh toán (1.000.000 tiền phòng + 350.000 dịch vụ)
+        # 9. PHIẾU ĐẶT PHÒNG (Mã PD000001..PD000005 đồng bộ toàn hệ thống)
         pdp1 = PhieuDatPhong(
-            maPhieuDat="PDP01", maKhachHang="KH01",
-            ngayDat=date(2026, 11, 10), ngayNhan=date(2026, 11, 12), ngayTra=date(2026, 11, 14),
-            tongTien=1350000, trangThai=2  # 2: Đã hoàn tất
+            maPhieuDat="PD000001", maKhachHang="KH01",
+            ngayDat=four_days_ago - timedelta(days=2), ngayNhan=four_days_ago, ngayTra=two_days_ago,
+            nguon="Đặt trực tiếp", loaiHinh="Tự động", datTruoc=500000,
+            chietKhau=0, chietKhauLoai="VND", ghiChu="Khách quen công tác",
+            tongTien=1000000, trangThai=2
         )
-        # Phiếu đặt 2: Khách đang thuê tại phòng P202 (2.550.000 tiền phòng + 1.200.000 dịch vụ)
         pdp2 = PhieuDatPhong(
-            maPhieuDat="PDP02", maKhachHang="KH02",
-            ngayDat=date(2026, 11, 15), ngayNhan=date(2026, 11, 18), ngayTra=date(2026, 11, 21),
-            tongTien=3750000, trangThai=1  # 1: Đã nhận phòng
+            maPhieuDat="PD000002", maKhachHang="KH02",
+            ngayDat=two_days_ago - timedelta(days=1), ngayNhan=two_days_ago, ngayTra=tomorrow,
+            nguon="Booking.com", loaiHinh="Tự động", datTruoc=1000000,
+            chietKhau=0, chietKhauLoai="VND", ghiChu="Khách yêu cầu phòng tầng cao",
+            tongTien=2550000, trangThai=2
         )
-        db.session.add_all([pdp1, pdp2])
+        pdp3 = PhieuDatPhong(
+            maPhieuDat="PD000003", maKhachHang="KH03",
+            ngayDat=yesterday, ngayNhan=today, ngayTra=in_two_days,
+            nguon="Đặt trực tiếp", loaiHinh="Tự động", datTruoc=500000,
+            chietKhau=0, chietKhauLoai="VND", ghiChu="Check-in hôm nay khoảng 14h",
+            tongTien=1000000, trangThai=1
+        )
+        pdp4 = PhieuDatPhong(
+            maPhieuDat="PD000004", maKhachHang="KH04",
+            ngayDat=yesterday, ngayNhan=tomorrow, ngayTra=in_four_days,
+            nguon="Khách quen", loaiHinh="Tự động", datTruoc=1500000,
+            chietKhau=10, chietKhauLoai="%", ghiChu="Đặt hộ gia đình anh Minh",
+            tongTien=4050000, trangThai=1
+        )
+        pdp5 = PhieuDatPhong(
+            maPhieuDat="PD000005", maKhachHang="KH05",
+            ngayDat=today, ngayNhan=today, ngayTra=in_two_days,
+            nguon="Website / Online", loaiHinh="Theo loại phòng", datTruoc=850000,
+            chietKhau=0, chietKhauLoai="VND", ghiChu="Đặt online chờ lễ tân phân phòng",
+            tongTien=1700000, trangThai=1
+        )
+        db.session.add_all([pdp1, pdp2, pdp3, pdp4, pdp5])
         db.session.flush()
 
-        ctd1 = DatPhongChiTiet(maChiTietDat="CTD01", maPhieuDat="PDP01", maLoaiPhong="LP01", soLuong=1, donGia=500000)
-        ctd2 = DatPhongChiTiet(maChiTietDat="CTD02", maPhieuDat="PDP02", maLoaiPhong="LP02", soLuong=1, donGia=850000)
-        db.session.add_all([ctd1, ctd2])
+        # 10. ĐẶT PHÒNG CHI TIẾT
+        ds_ctd = [
+            DatPhongChiTiet(
+                maChiTietDat="CTD01", maPhieuDat="PD000001", maLoaiPhong="LP01", maPhong="P102",
+                soLuong=1, donGia=500000, nguoiLon=1, treEm=0,
+                ngayDen=four_days_ago, ngayDi=two_days_ago, tenKhachPhong=None
+            ),
+            DatPhongChiTiet(
+                maChiTietDat="CTD02", maPhieuDat="PD000002", maLoaiPhong="LP02", maPhong="P202",
+                soLuong=1, donGia=850000, nguoiLon=2, treEm=0,
+                ngayDen=two_days_ago, ngayDi=tomorrow, tenKhachPhong=None
+            ),
+            DatPhongChiTiet(
+                maChiTietDat="CTD03", maPhieuDat="PD000003", maLoaiPhong="LP01", maPhong="P101",
+                soLuong=1, donGia=500000, nguoiLon=2, treEm=1,
+                ngayDen=today, ngayDi=in_two_days, tenKhachPhong=None
+            ),
+            DatPhongChiTiet(
+                maChiTietDat="CTD04", maPhieuDat="PD000004", maLoaiPhong="LP03", maPhong="P301",
+                soLuong=1, donGia=1500000, nguoiLon=2, treEm=2,
+                ngayDen=tomorrow, ngayDi=in_four_days, tenKhachPhong="Nguyễn Quang Minh"
+            ),
+            DatPhongChiTiet(
+                maChiTietDat="CTD05", maPhieuDat="PD000005", maLoaiPhong="LP02", maPhong=None,
+                soLuong=1, donGia=850000, nguoiLon=2, treEm=0,
+                ngayDen=today, ngayDi=in_two_days, tenKhachPhong=None
+            ),
+        ]
+        db.session.add_all(ds_ctd)
         db.session.flush()
 
-        # Dịch vụ đặt kèm gắn theo từng chi tiết đặt phòng (DatPhongChiTiet)
+        # 11. DỊCH VỤ ĐẶT KÈM
         db.session.add_all([
             DatDichVu(maDatDichVu="DDV01", maChiTietDat="CTD01", maDichVu="DV02", soLuong=1, donGia=350000, thanhTien=350000),
             DatDichVu(maDatDichVu="DDV02", maChiTietDat="CTD02", maDichVu="DV05", soLuong=1, donGia=1200000, thanhTien=1200000),
         ])
         db.session.flush()
 
-        # Phiếu thuê phòng
+        # 12. PHIẾU THUÊ PHÒNG
         ptp1 = PhieuThuePhong(
-            maPhieuThue="PTP01", maPhieuDat="PDP01", maNV="NV02",
-            ngayNhanPhong=date(2026, 11, 12), ngayTraPhong=date(2026, 11, 14),
-            trangThai="Đã thanh toán"
+            maPhieuThue="PT01", maPhieuDat="PD000001", maNV="NV02",
+            ngayNhanPhong=four_days_ago, ngayTraPhong=two_days_ago,
+            trangThai="Đã trả"
         )
         ptp2 = PhieuThuePhong(
-            maPhieuThue="PTP02", maPhieuDat="PDP02", maNV="NV02",
-            ngayNhanPhong=date(2026, 11, 18), ngayTraPhong=date(2026, 11, 21),
+            maPhieuThue="PT02", maPhieuDat="PD000002", maNV="NV02",
+            ngayNhanPhong=two_days_ago, ngayTraPhong=tomorrow,
             trangThai="Đang thuê"
         )
         db.session.add_all([ptp1, ptp2])
         db.session.flush()
 
-        # Chi tiết phiếu thuê, khách ở cùng phòng & dịch vụ sử dụng theo từng phòng thuê
-        ctpt1 = ChiTietPhieuThue(maChiTietPhieuThue="CTPT01", maPhieuThue="PTP01", maPhong="P101")
-        ctpt2 = ChiTietPhieuThue(maChiTietPhieuThue="CTPT02", maPhieuThue="PTP02", maPhong="P202")
+        # 13. CHI TIẾT PHIẾU THUÊ, KHÁCH Ở THỰC TẾ & SỬ DỤNG DỊCH VỤ
+        ctpt1 = ChiTietPhieuThue(maChiTietPhieuThue="CTPT01", maPhieuThue="PT01", maPhong="P102")
+        ctpt2 = ChiTietPhieuThue(maChiTietPhieuThue="CTPT02", maPhieuThue="PT02", maPhong="P202")
         db.session.add_all([ctpt1, ctpt2])
         db.session.flush()
 
@@ -305,22 +350,21 @@ def seed_data():
         ])
 
         db.session.add_all([
-            SuDungDichVu(maSuDungDV="SDV01", maChiTietPhieuThue="CTPT01", maDichVu="DV02", soLuong=1, donGia=350000, thanhTien=350000),
-            SuDungDichVu(maSuDungDV="SDV02", maChiTietPhieuThue="CTPT02", maDichVu="DV05", soLuong=1, donGia=1200000, thanhTien=1200000),
+            SuDungDichVu(maSuDungDV="SDDV01", maChiTietPhieuThue="CTPT01", maDichVu="DV02", soLuong=1, donGia=350000, thanhTien=350000),
+            SuDungDichVu(maSuDungDV="SDDV02", maChiTietPhieuThue="CTPT02", maDichVu="DV03", soLuong=1, donGia=950000, thanhTien=950000),
         ])
         db.session.flush()
 
-        # Hóa đơn cho phiếu thuê đã trả phòng (PTP01)
-        hd1 = HoaDon(
-            maHoaDon="HD01", maPhieuThue="PTP01", maNV="NV02",
-            ngayThanhToan=date(2026, 11, 14),
+        # 14. HÓA ĐƠN CHO PHIẾU ĐÃ TRẢ (PT01)
+        db.session.add(HoaDon(
+            maHoaDon="HD01", maPhieuThue="PT01", maNV="NV02",
+            ngayThanhToan=two_days_ago,
             tienPhong=1000000, tienDichVu=350000, tienPhuThu=0, tongTien=1350000,
             trangThai="Đã thanh toán"
-        )
-        db.session.add(hd1)
+        ))
 
         db.session.commit()
-        print("Them du lieu mau thanh cong!")
+        print("Da tao lai 18 bang va sinh du lieu mau thanh cong!")
 
 
 if __name__ == "__main__":
