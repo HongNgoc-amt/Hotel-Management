@@ -1,0 +1,73 @@
+<!-- TAB 2: QUẢN LÝ DANH SÁCH PHÒNG (THÊM / XÓA / SỬA / TÌM KIẾM) -->
+<div id="adm-tab-rooms" style="display:none;">
+    <div class="adm-card">
+        <div class="adm-toolbar">
+            <div class="adm-toolbar-group">
+                <input type="text" id="fltAdmRoomKw" class="adm-input" placeholder="Tìm mã phòng, tên phòng, loại phòng..." oninput="filterAdminRooms()" style="width:240px;">
+                <select id="fltAdmRoomType" class="adm-select" onchange="filterAdminRooms()">
+                    <option value="">-- Tất cả loại phòng --</option>
+                    {% for lp in loai_phongs %}
+                        <option value="{{ lp.maLoaiPhong }}">{{ lp.maLoaiPhong }} - {{ lp.tenLoai }}</option>
+                    {% endfor %}
+                </select>
+                <select id="fltAdmRoomStatus" class="adm-select" onchange="filterAdminRooms()">
+                    <option value="">-- Tất cả tình trạng --</option>
+                    <option value="Trống">Trống</option>
+                    <option value="Có khách">Có khách</option>
+                    <option value="Phòng đặt">Phòng đặt</option>
+                    <option value="Phòng bẩn">Phòng bẩn</option>
+                    <option value="Phòng sửa">Phòng sửa</option>
+                </select>
+            </div>
+
+            <div class="adm-toolbar-group">
+                <button type="button" class="btn-adm btn-adm-primary" onclick="openRoomModal()">
+                    <i class="fa-solid fa-plus"></i> Thêm phòng mới
+                </button>
+                <button type="button" class="btn-adm btn-adm-light" onclick="printAdminArea('printableRoomsArea', 'Danh sách phòng')">
+                    <i class="fa-solid fa-print"></i> In danh sách phòng
+                </button>
+            </div>
+        </div>
+
+        <div class="adm-table-scroll" style="margin-bottom:18px;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width:55px;">STT</th>
+                        <th>Mã phòng</th>
+                        <th>Tên phòng</th>
+                        <th>Loại phòng</th>
+                        <th style="text-align:right;">Đơn giá (VNĐ)</th>
+                        <th style="text-align:center;">Tình trạng</th>
+                        <th>Ghi chú</th>
+                        <th style="width:145px; text-align:center;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyAdminRooms"></tbody>
+            </table>
+        </div>
+
+        <!-- BIỂU MẪU IN DANH SÁCH PHÒNG CHUẨN -->
+        <div id="printableRoomsArea" style="display:none;">
+            <table class="official-report-table">
+                <thead>
+                    <tr>
+                        <th colspan="5" class="rep-header-main">DANH SÁCH PHÒNG</th>
+                    </tr>
+                    <tr>
+                        <td colspan="5" class="rep-sub-month">Tháng: {{ "%02d/%d"|format(selected_month, selected_year) }}</td>
+                    </tr>
+                    <tr>
+                        <th style="width:55px; text-align:center;">STT</th>
+                        <th>Phòng</th>
+                        <th>Loại phòng</th>
+                        <th style="text-align:right;">Đơn giá</th>
+                        <th style="text-align:center;">Tình trạng</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyPrintRooms"></tbody>
+            </table>
+        </div>
+    </div>
+</div>

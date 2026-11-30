@@ -113,12 +113,14 @@
     <script>
         window.HOTEL_RULES = JSON.parse(document.body.dataset.hotelRules || '{}');
     </script>
-    <script src="{{ url_for('static', filename='js/staff/core.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/staff/bookings-tab.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/staff/invoices-tab.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/staff/booking-modal.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/staff/room-map.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/staff/timeline.js') }}?v=2"></script>
+    <script src="/static/js/staff/core.js"></script>
+    <script src="/static/js/staff/print-forms.js"></script>
+    <script src="/static/js/staff/checkin-modal.js"></script>
+    <script src="/static/js/staff/room-map.js"></script>
+    <script src="/static/js/staff/booking-modal.js"></script>
+    <script src="/static/js/staff/bookings-tab.js"></script>
+    <script src="/static/js/staff/invoices-tab.js"></script>
+    <script src="/static/js/staff/timeline.js"></script>
 </body>
 
 </html>

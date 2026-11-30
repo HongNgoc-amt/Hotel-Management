@@ -9,7 +9,7 @@ from eapp.booking_services import BookingService
 from functools import wraps
 
 from eapp.services.admin_service import AdminService
-from eapp.staff_services import StaffService
+from eapp.services.staff_services import StaffService
 
 
 @login.user_loader

@@ -1,0 +1,199 @@
+<!-- TAB 3: THAY ĐỔI QUY ĐỊNH & DỊCH VỤ -->
+<div id="adm-tab-rules" style="display:none;">
+    <!-- 3.1 QUY ĐỊNH CHUNG -->
+    <div class="adm-card">
+        <div class="adm-card-title">
+            <span><i class="fa-solid fa-scale-balanced" style="color:#0284c7;"></i> Quy định chung của khách sạn</span>
+        </div>
+        <div class="rules-general-grid">
+            <div class="adm-form-group" style="margin:0;">
+                <label>Số lượng khách tối đa trong phòng (người)</label>
+                <input type="number" id="ruleMaxGuests" value="{{ quy_dinh.soKhachToiDa }}" min="1" max="20">
+            </div>
+            <div class="adm-form-group" style="margin:0;">
+                <label>Tỷ lệ phụ thu khách vượt chuẩn (%)</label>
+                <input type="number" id="ruleSurchargePct" value="{{ quy_dinh.tyLePhuThu }}" min="0" max="500" step="0.5">
+            </div>
+            <div class="adm-form-group" style="margin:0;">
+                <label>Số ngày đặt trước tối đa (ngày)</label>
+                <input type="number" id="ruleMaxAdvanceDays" value="{{ quy_dinh.soNgayDatTruocToiDa }}" min="1" max="365">
+            </div>
+            <div>
+                <button type="button" class="btn-adm btn-adm-success" onclick="saveGeneralRules()" style="width:100%; justify-content:center; padding:9px;">
+                    <i class="fa-regular fa-floppy-disk"></i> Lưu quy định chung
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3.2 QUY ĐỊNH SỐ LƯỢNG & ĐƠN GIÁ CÁC LOẠI PHÒNG -->
+    <div class="adm-card">
+        <div class="adm-card-title">
+            <span><i class="fa-solid fa-bed" style="color:#0284c7;"></i> Quy định các loại phòng (Số lượng &amp; Đơn giá)</span>
+            <button type="button" class="btn-adm btn-adm-primary" onclick="openRoomTypeModal()">
+                <i class="fa-solid fa-plus"></i> Thêm loại phòng
+            </button>
+        </div>
+        <div class="adm-table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mã loại</th>
+                        <th>Tên loại phòng</th>
+                        <th style="text-align:center;">Số lượng phòng hiện có</th>
+                        <th style="text-align:right;">Đơn giá (VNĐ/đêm)</th>
+                        <th style="text-align:center;">Sức chứa tối đa</th>
+                        <th>Loại giường</th>
+                        <th style="width:140px; text-align:center;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for lp in loai_phongs %}
+                    <tr>
+                        <td><strong>{{ lp.maLoaiPhong }}</strong></td>
+                        <td>{{ lp.tenLoai }}</td>
+                        <td style="text-align:center;"><span class="st-pill st-trong">{{ lp.soLuong or 0 }} phòng</span></td>
+                        <td style="text-align:right; font-weight:700; color:#0d3b66;">{{ "{:,.0f}".format(lp.donGia or 0) }}đ</td>
+                        <td style="text-align:center;">{{ lp.sucChuaToiDa or quy_dinh.soKhachToiDa }} người</td>
+                        <td>{{ lp.loaiGiuong or '-' }}</td>
+                        <td style="text-align:center;">
+                            <button type="button" class="btn-adm btn-adm-light btn-adm-sm"
+                                data-id="{{ lp.maLoaiPhong }}"
+                                data-name="{{ lp.tenLoai }}"
+                                data-price="{{ lp.donGia|float }}"
+                                data-cap="{{ lp.sucChuaToiDa or quy_dinh.soKhachToiDa }}"
+                                data-area="{{ lp.dienTich or 25 }}"
+                                data-bed="{{ lp.loaiGiuong or '' }}"
+                                onclick="openRoomTypeModalFromBtn(this)">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button type="button" class="btn-adm btn-adm-danger btn-adm-sm"
+                                onclick="deleteRoomType('{{ lp.maLoaiPhong }}')">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 3.3 QUY ĐỊNH SỐ LƯỢNG & HỆ SỐ CÁC LOẠI KHÁCH -->
+    <div class="adm-card">
+        <div class="adm-card-title">
+            <span><i class="fa-solid fa-users-gear" style="color:#0284c7;"></i> Quy định các loại khách &amp; Hệ số tính giá</span>
+            <button type="button" class="btn-adm btn-adm-primary" onclick="openCustomerTypeModal()">
+                <i class="fa-solid fa-plus"></i> Thêm loại khách
+            </button>
+        </div>
+        <div class="adm-table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mã loại khách</th>
+                        <th>Tên loại khách</th>
+                        <th style="text-align:center;">Hệ số đơn giá</th>
+                        <th style="text-align:center;">Tỷ lệ phụ thu riêng (%)</th>
+                        <th style="text-align:center;">Số khách trong hệ thống</th>
+                        <th style="width:140px; text-align:center;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for lk in loai_khachs %}
+                    <tr>
+                        <td><strong>{{ lk.maLoaiKhach }}</strong></td>
+                        <td>{{ lk.tenLoaiKhach }}</td>
+                        <td style="text-align:center; font-weight:700; color:#dc2626;">× {{ lk.heSo or 1.0 }}</td>
+                        <td style="text-align:center;">{{ lk.tyLePhuThu or 0 }}%</td>
+                        <td style="text-align:center;">{{ lk.ds_khach_hang|length }}</td>
+                        <td style="text-align:center;">
+                            <button type="button" class="btn-adm btn-adm-light btn-adm-sm"
+                                data-id="{{ lk.maLoaiKhach }}"
+                                data-name="{{ lk.tenLoaiKhach }}"
+                                data-coeff="{{ lk.heSo|float }}"
+                                data-surcharge="{{ (lk.tyLePhuThu or 0)|float }}"
+                                onclick="openCustomerTypeModalFromBtn(this)">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button type="button" class="btn-adm btn-adm-danger btn-adm-sm"
+                                onclick="deleteCustomerType('{{ lk.maLoaiKhach }}')">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 3.4 DANH MỤC DỊCH VỤ & TIỆN ÍCH BỔ SUNG (THÊM / SỬA / XÓA) -->
+    <div class="adm-card">
+        <div class="adm-card-title">
+            <span><i class="fa-solid fa-bell-concierge" style="color:#d97706;"></i> Danh mục Dịch vụ &amp; Tiện ích bổ sung</span>
+            <button type="button" class="btn-adm btn-adm-primary" onclick="openServiceModal()">
+                <i class="fa-solid fa-plus"></i> Thêm dịch vụ
+            </button>
+        </div>
+        <div class="adm-table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width:90px;">Mã DV</th>
+                        <th>Tên dịch vụ</th>
+                        <th>Danh mục</th>
+                        <th style="text-align:right;">Đơn giá</th>
+                        <th style="text-align:center;">Đơn vị tính</th>
+                        <th style="text-align:center;">Trạng thái</th>
+                        <th style="width:140px; text-align:center;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for dv in dich_vus %}
+                    <tr>
+                        <td><strong>{{ dv.maDichVu }}</strong></td>
+                        <td>
+                            <strong>{{ dv.tenDichVu }}</strong>
+                            {% if dv.moTa %}
+                                <div style="font-size:12px; color:#64748b;">{{ dv.moTa }}</div>
+                            {% endif %}
+                        </td>
+                        <td>{{ dv.danhMuc or 'Tiện ích' }}</td>
+                        <td style="text-align:right; font-weight:700; color:#0d3b66;">{{ "{:,.0f}".format(dv.donGia or 0) }}đ</td>
+                        <td style="text-align:center;">{{ dv.donViTinh or 'Lượt' }}</td>
+                        <td style="text-align:center;">
+                            {% if dv.trangThai %}
+                                <span class="st-pill st-trong">Đang cung cấp</span>
+                            {% else %}
+                                <span class="st-pill st-baotri">Ngừng cung cấp</span>
+                            {% endif %}
+                        </td>
+                        <td style="text-align:center;">
+                            <button type="button" class="btn-adm btn-adm-light btn-adm-sm"
+                                data-id="{{ dv.maDichVu }}"
+                                data-name="{{ dv.tenDichVu }}"
+                                data-cat="{{ dv.danhMuc or 'Đồ ăn và Thức uống' }}"
+                                data-price="{{ dv.donGia|float }}"
+                                data-unit="{{ dv.donViTinh or 'Lượt' }}"
+                                data-desc="{{ dv.moTa or '' }}"
+                                data-active="{{ '1' if dv.trangThai else '0' }}"
+                                onclick="openServiceModalFromBtn(this)">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button type="button" class="btn-adm btn-adm-danger btn-adm-sm"
+                                onclick="deleteAdminService('{{ dv.maDichVu }}')">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" style="text-align:center; padding:18px; color:#64748b;">Chưa có dịch vụ nào trong hệ thống.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

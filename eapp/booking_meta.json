@@ -7,7 +7,7 @@
     "chietKhau": 0.0,
     "chietKhauLoai": "VND",
     "byRoomType": false,
-    "nguoiLon": 2,
+    "nguoiLon": 1,
     "treEm": 0,
     "ghiChu": "",
     "lines": [
@@ -18,19 +18,8 @@
         "donGia": 500000,
         "nguoiLon": 1,
         "treEm": 0,
-        "ngayDen": "2026-11-24",
-        "ngayDi": "2026-11-25",
-        "tenKhachPhong": ""
-      },
-      {
-        "maLoaiPhong": "LP02",
-        "maPhong": "P201",
-        "soLuong": 1,
-        "donGia": 850000,
-        "nguoiLon": 1,
-        "treEm": 0,
-        "ngayDen": "2026-11-24",
-        "ngayDi": "2026-11-25",
+        "ngayDen": "2026-12-01",
+        "ngayDi": "2026-12-08",
         "tenKhachPhong": ""
       }
     ]
@@ -49,13 +38,13 @@
     "lines": [
       {
         "maLoaiPhong": "LP01",
-        "maPhong": "P101",
+        "maPhong": "P102",
         "soLuong": 1,
         "donGia": 500000,
         "nguoiLon": 1,
         "treEm": 0,
-        "ngayDen": "2026-11-25",
-        "ngayDi": "2026-11-26",
+        "ngayDen": "2026-12-01",
+        "ngayDi": "2026-12-04",
         "tenKhachPhong": ""
       }
     ]
@@ -74,13 +63,13 @@
     "lines": [
       {
         "maLoaiPhong": "LP01",
-        "maPhong": "P102",
+        "maPhong": "P103",
         "soLuong": 1,
         "donGia": 500000,
         "nguoiLon": 1,
         "treEm": 0,
-        "ngayDen": "2026-11-25",
-        "ngayDi": "2026-11-30",
+        "ngayDen": "2026-11-30",
+        "ngayDi": "2026-12-02",
         "tenKhachPhong": ""
       }
     ]

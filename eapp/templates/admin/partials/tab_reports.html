@@ -1,0 +1,124 @@
+<!-- TAB 1: THỐNG KÊ, BÁO CÁO (CHỌN LOẠI -> BẢNG HIỆN ĐẠI + CHART.JS -> IN PHIẾU) -->
+<div id="adm-tab-reports">
+    <!-- BƯỚC 1: CHỌN LOẠI THỐNG KÊ TRƯỚC -->
+    <div id="repSelectorView" class="adm-card">
+        <div class="adm-card-title">
+            <span><i class="fa-solid fa-chart-pie" style="color:#0284c7;"></i> Chọn loại thống kê báo cáo</span>
+            <span style="font-size:13px; font-weight:500; color:#64748b;">Vui lòng chọn một nghiệp vụ thống kê bên dưới</span>
+        </div>
+
+        <div class="rep-selector-grid">
+            <div class="rep-type-card" onclick="openReportCategory('revenue')">
+                <div>
+                    <div class="rep-type-icon rep-icon-blue">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                    </div>
+                    <h3>1. Doanh thu theo loại phòng</h3>
+                    <p>Thống kê doanh thu, số lượt thuê và tỷ trọng đóng góp của từng hạng phòng theo tháng hoặc theo quý.</p>
+                </div>
+                <span class="rep-type-cta">Xem thống kê doanh thu <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div class="rep-type-card" onclick="openReportCategory('occupancy')">
+                <div>
+                    <div class="rep-type-icon rep-icon-green">
+                        <i class="fa-solid fa-bed"></i>
+                    </div>
+                    <h3>2. Mật độ sử dụng phòng</h3>
+                    <p>Thống kê số ngày thuê thực tế, tỷ lệ lấp đầy của từng phòng và tần suất sử dụng các hạng phòng.</p>
+                </div>
+                <span class="rep-type-cta" style="color:#16a34a;">Xem mật độ sử dụng <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div class="rep-type-card" onclick="openReportCategory('service')">
+                <div>
+                    <div class="rep-type-icon rep-icon-amber">
+                        <i class="fa-solid fa-bell-concierge"></i>
+                    </div>
+                    <h3>3. Thống kê dịch vụ</h3>
+                    <p>Thống kê số lượt sử dụng, doanh thu và tỷ lệ đóng góp của từng dịch vụ (Spa, Ăn uống, Giặt ủi...).</p>
+                </div>
+                <span class="rep-type-cta" style="color:#d97706;">Xem thống kê dịch vụ <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- BƯỚC 2: MÀN HÌNH CHI TIẾT CỦA LOẠI THỐNG KÊ ĐÃ CHỌN -->
+    <div id="repDetailView" style="display:none;">
+        <div class="adm-card">
+            <div class="adm-toolbar">
+                <div class="adm-toolbar-group">
+                    <button type="button" class="btn-adm btn-adm-light" onclick="backToReportSelector()">
+                        <i class="fa-solid fa-arrow-left"></i> Chọn loại thống kê khác
+                    </button>
+                    <strong id="repCurrentCategoryTitle" style="font-size:16px; color:#0d3b66; margin-left:4px;"></strong>
+                </div>
+
+                <div class="adm-toolbar-group">
+                    <button type="button" class="btn-adm btn-adm-success" onclick="saveMonthlyReportSnapshot()">
+                        <i class="fa-regular fa-floppy-disk"></i> Lưu báo cáo vào CSDL
+                    </button>
+                    <button type="button" class="btn-adm btn-adm-primary" onclick="exportOfficialReportForm()">
+                        <i class="fa-solid fa-file-export"></i> Xuất / In biểu mẫu báo cáo
+                    </button>
+                </div>
+            </div>
+
+            <!-- BỘ LỌC KỲ BÁO CÁO: THÁNG HOẶC QUÝ -->
+            <div class="adm-toolbar" style="background:#f8fafc; padding:12px 14px; border-radius:8px; border:1px solid #e2e8f0;">
+                <div class="adm-toolbar-group">
+                    <strong style="color:#334155;"><i class="fa-regular fa-calendar-days"></i> Kỳ thống kê:</strong>
+                    <select id="repPeriodType" class="adm-select" onchange="togglePeriodInputs()">
+                        <option value="month" {{ 'selected' if selected_period_type == 'month' else '' }}>Theo Tháng</option>
+                        <option value="quarter" {{ 'selected' if selected_period_type == 'quarter' else '' }}>Theo Quý</option>
+                    </select>
+
+                    <select id="repMonth" class="adm-select">
+                        {% for m in range(1, 13) %}
+                            <option value="{{ m }}" {{ 'selected' if m == selected_month else '' }}>Tháng {{ "%02d"|format(m) }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <select id="repQuarter" class="adm-select" hidden>
+                        {% for q in range(1, 5) %}
+                            <option value="{{ q }}" {{ 'selected' if q == selected_quarter else '' }}>Quý {{ q }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <input type="number" id="repYear" class="adm-input" value="{{ selected_year }}" min="2020" max="2100" style="width:92px;">
+
+                    <button type="button" class="btn-adm btn-adm-primary" onclick="loadReportData()">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> Lọc dữ liệu
+                    </button>
+                </div>
+                <span id="repPeriodBadge" style="font-size:13px; font-weight:600; color:#0284c7;"></span>
+            </div>
+
+            <!-- 3 THẺ KPI TÓM TẮT -->
+            <div class="rep-kpi-row" id="repKpiContainer"></div>
+
+            <!-- BẢNG GIAO DIỆN WEB ĐẸP + BIỂU ĐỒ CHART.JS -->
+            <div class="rep-modern-split">
+                <div class="adm-table-scroll">
+                    <table class="data-table" id="modernReportTable">
+                        <thead id="modernReportThead"></thead>
+                        <tbody id="modernReportTbody"></tbody>
+                        <tfoot id="modernReportTfoot"></tfoot>
+                    </table>
+                </div>
+
+                <div class="adm-card" style="margin:0; box-shadow:none; background:#fcfdff;">
+                    <div class="adm-card-title" style="font-size:14.5px;">
+                        <span id="repChartTitle"><i class="fa-solid fa-chart-column"></i> Biểu đồ trực quan</span>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="activeReportChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BIỂU MẪU IN CHUẨN ĐỀ BÀI (ẨN TRÊN WEB, CHỈ DÙNG KHI BẤM "XUẤT / IN BIỂU MẪU") -->
+    <div id="officialPrintTemplateWrap" class="print-template-hidden"></div>
+</div>

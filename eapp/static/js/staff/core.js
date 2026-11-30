@@ -11,7 +11,8 @@ const CUSTOMERS = JSON.parse(document.body.dataset.customers || '[]');
 const TODAY_ISO = document.body.dataset.today || new Date().toISOString().slice(0, 10);
 const TOMORROW_ISO = document.body.dataset.tomorrow || addDaysISO(TODAY_ISO, 1);
 
-const ALL_ROOMS = FLOORS_DATA.flatMap(fl => fl.rooms || []);
+const ALL_ROOMS_RAW = JSON.parse(document.body.dataset.allRooms || '[]');
+const ALL_ROOMS = ALL_ROOMS_RAW.length ? ALL_ROOMS_RAW : FLOORS_DATA.flatMap(fl => fl.rooms || []);
 const ROOMS_MAP = Object.fromEntries(ALL_ROOMS.map(r => [r.maPhong, r]));
 
 function addDaysISO(isoStr, days) {

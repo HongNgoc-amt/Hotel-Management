@@ -1,0 +1,153 @@
+<!-- MODAL THÊM / SỬA PHÒNG -->
+<div id="modalAdmRoom" class="adm-modal-backdrop" onclick="closeAdmModals()">
+    <div class="adm-modal-box" onclick="event.stopPropagation()">
+        <h3 id="modalAdmRoomTitle" class="adm-modal-title">Thêm phòng mới</h3>
+        <input type="hidden" id="admRoomIsEdit" value="0">
+        <div class="adm-form-group">
+            <label>Mã phòng (để trống để tự sinh P001...)</label>
+            <input type="text" id="admRoomId" placeholder="VD: P101">
+        </div>
+        <div class="adm-form-group">
+            <label>* Tên phòng</label>
+            <input type="text" id="admRoomName" placeholder="VD: Phòng 101">
+        </div>
+        <div class="adm-form-group">
+            <label>* Loại phòng</label>
+            <select id="admRoomType">
+                {% for lp in loai_phongs %}
+                    <option value="{{ lp.maLoaiPhong }}">{{ lp.maLoaiPhong }} - {{ lp.tenLoai }} ({{ "{:,.0f}".format(lp.donGia or 0) }}đ)</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="adm-form-group">
+            <label>Tình trạng</label>
+            <select id="admRoomStatus">
+                <option value="Trống">Trống</option>
+                <option value="Phòng bẩn">Phòng bẩn</option>
+                <option value="Phòng sửa">Phòng sửa</option>
+            </select>
+        </div>
+        <div class="adm-form-group">
+            <label>Ghi chú (VD: Tầng 1, Khóa từ...)</label>
+            <input type="text" id="admRoomNote" placeholder="Tầng 1">
+        </div>
+        <div class="adm-modal-footer">
+            <button type="button" class="btn-adm btn-adm-light" onclick="closeAdmModals()">Hủy</button>
+            <button type="button" class="btn-adm btn-adm-primary" onclick="saveAdmRoom()">Lưu phòng</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL THÊM / SỬA LOẠI PHÒNG -->
+<div id="modalAdmRoomType" class="adm-modal-backdrop" onclick="closeAdmModals()">
+    <div class="adm-modal-box" onclick="event.stopPropagation()">
+        <h3 id="modalAdmRtTitle" class="adm-modal-title">Cập nhật loại phòng</h3>
+        <div class="adm-form-group">
+            <label>Mã loại phòng (để trống để tự sinh LP01...)</label>
+            <input type="text" id="admRtId" placeholder="VD: LP01">
+        </div>
+        <div class="adm-form-group">
+            <label>* Tên loại phòng</label>
+            <input type="text" id="admRtName" placeholder="VD: Deluxe Double">
+        </div>
+        <div class="adm-form-group">
+            <label>* Đơn giá (VNĐ / đêm)</label>
+            <input type="number" id="admRtPrice" min="0" step="10000">
+        </div>
+        <div class="adm-modal-grid-2">
+            <div class="adm-form-group">
+                <label>Sức chứa tối đa (người)</label>
+                <input type="number" id="admRtCap" min="1" max="20" value="{{ quy_dinh.soKhachToiDa }}">
+            </div>
+            <div class="adm-form-group">
+                <label>Diện tích (m²)</label>
+                <input type="number" id="admRtArea" min="10" value="28">
+            </div>
+        </div>
+        <div class="adm-form-group">
+            <label>Loại giường</label>
+            <input type="text" id="admRtBed" value="1 giường đôi">
+        </div>
+        <div class="adm-modal-footer">
+            <button type="button" class="btn-adm btn-adm-light" onclick="closeAdmModals()">Hủy</button>
+            <button type="button" class="btn-adm btn-adm-primary" onclick="saveAdmRoomType()">Lưu loại phòng</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL THÊM / SỬA LOẠI KHÁCH -->
+<div id="modalAdmCustType" class="adm-modal-backdrop" onclick="closeAdmModals()">
+    <div class="adm-modal-box" onclick="event.stopPropagation()">
+        <h3 id="modalAdmCtTitle" class="adm-modal-title">Cập nhật loại khách</h3>
+        <div class="adm-form-group">
+            <label>Mã loại khách (để trống để tự sinh LK01...)</label>
+            <input type="text" id="admCtId" placeholder="VD: LK02">
+        </div>
+        <div class="adm-form-group">
+            <label>* Tên loại khách</label>
+            <input type="text" id="admCtName" placeholder="VD: Khách nước ngoài">
+        </div>
+        <div class="adm-form-group">
+            <label>* Hệ số tính đơn giá (VD: 1.0 cho Nội địa, 1.5 cho Nước ngoài)</label>
+            <input type="number" id="admCtCoeff" step="0.1" min="0.1" value="1.0">
+        </div>
+        <div class="adm-form-group">
+            <label>Tỷ lệ phụ thu riêng (%)</label>
+            <input type="number" id="admCtSurcharge" step="0.5" min="0" value="0">
+        </div>
+        <div class="adm-modal-footer">
+            <button type="button" class="btn-adm btn-adm-light" onclick="closeAdmModals()">Hủy</button>
+            <button type="button" class="btn-adm btn-adm-primary" onclick="saveAdmCustomerType()">Lưu loại khách</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL THÊM / SỬA DỊCH VỤ -->
+<div id="admServiceModal" class="adm-modal-backdrop" onclick="closeAdmModals()">
+    <div class="adm-modal-box" onclick="event.stopPropagation()">
+        <h3 id="admSvcModalTitle" class="adm-modal-title">Thêm dịch vụ mới</h3>
+        <div class="adm-form-group">
+            <label>Mã dịch vụ (để trống để tự sinh DV01...)</label>
+            <input type="text" id="admSvcId" placeholder="VD: DV01">
+        </div>
+        <div class="adm-form-group">
+            <label>* Tên dịch vụ</label>
+            <input type="text" id="admSvcName" placeholder="VD: Buffet sáng, Spa thư giãn...">
+        </div>
+        <div class="adm-form-group">
+            <label>Danh mục</label>
+            <select id="admSvcCategory">
+                <option value="Đồ ăn và Thức uống">Đồ ăn và Thức uống</option>
+                <option value="Spa & Chăm sóc sức khỏe">Spa &amp; Chăm sóc sức khỏe</option>
+                <option value="Di chuyển & Đưa đón">Di chuyển &amp; Đưa đón</option>
+                <option value="Giặt ủi & Tiện ích phòng">Giặt ủi &amp; Tiện ích phòng</option>
+                <option value="Giải trí & Tour">Giải trí &amp; Tour</option>
+            </select>
+        </div>
+        <div class="adm-modal-grid-2">
+            <div class="adm-form-group">
+                <label>* Đơn giá (VNĐ)</label>
+                <input type="number" id="admSvcPrice" min="0" step="1000" value="100000">
+            </div>
+            <div class="adm-form-group">
+                <label>Đơn vị tính</label>
+                <input type="text" id="admSvcUnit" value="Lượt" placeholder="VD: Lượt, Đêm, Suất...">
+            </div>
+        </div>
+        <div class="adm-form-group">
+            <label>Trạng thái kinh doanh</label>
+            <select id="admSvcActive">
+                <option value="1">Đang cung cấp</option>
+                <option value="0">Ngừng cung cấp</option>
+            </select>
+        </div>
+        <div class="adm-form-group">
+            <label>Mô tả ngắn</label>
+            <input type="text" id="admSvcDesc" placeholder="Ghi chú chi tiết về dịch vụ...">
+        </div>
+        <div class="adm-modal-footer">
+            <button type="button" class="btn-adm btn-adm-light" onclick="closeAdmModals()">Hủy</button>
+            <button type="button" class="btn-adm btn-adm-primary" onclick="saveAdminService()">Lưu dịch vụ</button>
+        </div>
+    </div>
+</div>

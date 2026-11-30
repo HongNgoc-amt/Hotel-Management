@@ -1,69 +1,3 @@
-let revenueChartInstance = null;
-let frequencyChartInstance = null;
-let admRoomsData = [];
-
-function escAdm(str) {
-    return String(str ?? '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-    }[m]));
-}
-
-function switchAdminTab(tabId, btnEl) {
-    ['adm-tab-reports', 'adm-tab-rooms', 'adm-tab-rules'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = (id === tabId) ? 'block' : 'none';
-    });
-    document.querySelectorAll('.adm-tab-btn').forEach(b => b.classList.remove('active'));
-    btnEl?.classList.add('active');
-    localStorage.setItem('adminActiveTab', tabId);
-}
-
-function closeAdmModals() {
-    document.querySelectorAll('.adm-modal-backdrop').forEach(m => {
-        m.style.display = 'none';
-    });
-}
-
-function printAdminArea(areaId, titleText) {
-    const el = document.getElementById(areaId);
-    if (!el) return window.print();
-    const w = window.open('', '_blank', 'width=900,height=680');
-    w.document.write(`
-        <!DOCTYPE html>
-        <html lang="vi">
-        <head>
-            <meta charset="UTF-8">
-            <title>${escAdm(titleText)}</title>
-            <style>
-                body { font-family: "Times New Roman", Times, serif; padding: 20px; color: #000; }
-                table { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 24px; }
-                th, td { border: 1px solid #000; padding: 7px 10px; }
-                .rep-header-main { text-align: center; font-weight: bold; font-size: 17px; }
-                .rep-sub-month { text-align: center; font-weight: bold; }
-            </style>
-        </head>
-        <body>${el.innerHTML}</body>
-        </html>
-    `);
-    w.document.close();
-    w.focus();
-    setTimeout(() => {
-        w.print();
-        w.close();
-    }, 200);
-}
-
-// =========================================================================
-// YÊU CẦU 4: RENDER BẢNG & BIỂU ĐỒ CHART.JS
-// =========================================================================
-let activeChartInstance = null;
-let currentReportData = null;
-let currentReportCategory = null; // 'revenue' | 'occupancy' | 'service'
-
 const REPORT_CATEGORY_META = {
     revenue: {
         title: 'Thống kê Doanh thu theo loại phòng',
@@ -89,7 +23,7 @@ function togglePeriodInputs() {
 }
 
 function openReportCategory(category) {
-    currentReportCategory = category;
+    AdminState.currentReportCategory = category;
     document.getElementById('repSelectorView').style.display = 'none';
     document.getElementById('repDetailView').style.display = 'block';
     localStorage.setItem('adminReportCategory', category);
@@ -97,7 +31,7 @@ function openReportCategory(category) {
 }
 
 function backToReportSelector() {
-    currentReportCategory = null;
+    AdminState.currentReportCategory = null;
     localStorage.removeItem('adminReportCategory');
     document.getElementById('repDetailView').style.display = 'none';
     document.getElementById('repSelectorView').style.display = 'block';
@@ -118,16 +52,17 @@ async function loadReportData() {
     const res = await fetch(`/admin/api/reports?${params.toString()}`);
     const json = await res.json();
     if (json.ok) {
-        currentReportData = json.data;
+        AdminState.currentReportData = json.data;
         renderActiveReportView();
     }
 }
 
 function renderActiveReportView() {
-    if (!currentReportData || !currentReportCategory) return;
+    const data = AdminState.currentReportData;
+    const category = AdminState.currentReportCategory;
+    if (!data || !category) return;
 
-    const data = currentReportData;
-    const meta = REPORT_CATEGORY_META[currentReportCategory];
+    const meta = REPORT_CATEGORY_META[category];
     document.getElementById('repCurrentCategoryTitle').innerText = meta.title;
     document.getElementById('repChartTitle').innerHTML = `<i class="fa-solid fa-chart-column" style="color:#0284c7;"></i> ${meta.chartTitle}`;
     document.getElementById('repPeriodBadge').innerText = `Kỳ báo cáo: ${data.periodLabel} (${data.totalDays} ngày)`;
@@ -141,7 +76,7 @@ function renderActiveReportView() {
     let chartValues = [];
     let chartDatasetLabel = '';
 
-    if (currentReportCategory === 'revenue') {
+    if (category === 'revenue') {
         const rows = data.revenueRows || [];
         kpiEl.innerHTML = `
             <div class="rep-kpi-box">
@@ -196,7 +131,7 @@ function renderActiveReportView() {
         chartValues = rows.map(x => x.doanhThu);
         chartDatasetLabel = 'Doanh thu (VNĐ)';
 
-    } else if (currentReportCategory === 'occupancy') {
+    } else if (category === 'occupancy') {
         const rows = data.occupancyRows || [];
         const usageList = data.typeUsageSummary || [];
         kpiEl.innerHTML = `
@@ -251,7 +186,7 @@ function renderActiveReportView() {
         chartValues = usageList.map(x => x.tyLe);
         chartDatasetLabel = 'Tỷ lệ sử dụng (%)';
 
-    } else if (currentReportCategory === 'service') {
+    } else if (category === 'service') {
         const rows = data.serviceRows || [];
         kpiEl.innerHTML = `
             <div class="rep-kpi-box">
@@ -309,10 +244,9 @@ function renderActiveReportView() {
         chartDatasetLabel = 'Doanh thu dịch vụ (VNĐ)';
     }
 
-    // Vẽ biểu đồ Chart.js tương ứng
     const canvas = document.getElementById('activeReportChart');
-    if (activeChartInstance) activeChartInstance.destroy();
-    activeChartInstance = new Chart(canvas, {
+    if (AdminState.activeChartInstance) AdminState.activeChartInstance.destroy();
+    AdminState.activeChartInstance = new Chart(canvas, {
         type: meta.chartType,
         data: {
             labels: chartLabels,
@@ -337,15 +271,14 @@ function renderActiveReportView() {
     });
 }
 
-// =========================================================================
-// XUẤT / IN PHIẾU THEO ĐÚNG BIỂU MẪU CHUẨN ĐỀ BÀI
-// =========================================================================
 function exportOfficialReportForm() {
-    if (!currentReportData || !currentReportCategory) return;
-    const d = currentReportData;
+    const d = AdminState.currentReportData;
+    const category = AdminState.currentReportCategory;
+    if (!d || !category) return;
+
     const wrap = document.getElementById('officialPrintTemplateWrap');
 
-    if (currentReportCategory === 'revenue') {
+    if (category === 'revenue') {
         const rowsHtml = (d.revenueRows || []).map(r => `
             <tr>
                 <td style="text-align:center;">${r.stt}</td>
@@ -378,7 +311,7 @@ function exportOfficialReportForm() {
         `;
         printAdminArea('officialPrintTemplateWrap', `Báo cáo doanh thu ${d.shortPeriodLabel}`);
 
-    } else if (currentReportCategory === 'occupancy') {
+    } else if (category === 'occupancy') {
         const rowsHtml = (d.occupancyRows || []).map(r => `
             <tr>
                 <td style="text-align:center;">${r.stt}</td>
@@ -404,7 +337,7 @@ function exportOfficialReportForm() {
         `;
         printAdminArea('officialPrintTemplateWrap', `Báo cáo mật độ sử dụng phòng ${d.shortPeriodLabel}`);
 
-    } else if (currentReportCategory === 'service') {
+    } else if (category === 'service') {
         const rowsHtml = (d.serviceRows || []).map(r => `
             <tr>
                 <td style="text-align:center;">${r.stt}</td>
@@ -440,8 +373,9 @@ function exportOfficialReportForm() {
 }
 
 async function saveMonthlyReportSnapshot() {
-    if (!currentReportCategory) return;
-    const meta = REPORT_CATEGORY_META[currentReportCategory];
+    const category = AdminState.currentReportCategory;
+    if (!category) return;
+    const meta = REPORT_CATEGORY_META[category];
     const res = await fetch('/admin/api/reports/save', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -455,296 +389,4 @@ async function saveMonthlyReportSnapshot() {
     });
     const json = await res.json();
     alert(json.message);
-}
-// =========================================================================
-// YÊU CẦU 5B: QUẢN LÝ DANH SÁCH PHÒNG (TÌM KIẾM / THÊM / SỬA / XÓA)
-// =========================================================================
-function filterAdminRooms() {
-    const kw = document.getElementById('fltAdmRoomKw').value.trim().toLowerCase();
-    const lp = document.getElementById('fltAdmRoomType').value;
-    const st = document.getElementById('fltAdmRoomStatus').value;
-
-    const filtered = admRoomsData.filter(r => {
-        if (lp && r.maLoaiPhong !== lp) return false;
-        if (st && r.tinhTrang !== st) return false;
-        if (kw && !`${r.maPhong} ${r.tenPhong} ${r.tenLoaiPhong} ${r.ghiChu}`.toLowerCase().includes(kw)) return false;
-        return true;
-    });
-
-    document.getElementById('tbodyAdminRooms').innerHTML = filtered.length
-        ? filtered.map((r, idx) => {
-            const stCls = r.tinhTrang === 'Trống' ? 'st-trong'
-                : (r.tinhTrang === 'Có khách' ? 'st-cokhach'
-                    : (r.tinhTrang === 'Phòng bẩn' ? 'st-ban' : 'st-sua'));
-            return `
-                <tr>
-                    <td>${idx + 1}</td>
-                    <td><strong>${escAdm(r.maPhong)}</strong></td>
-                    <td>${escAdm(r.tenPhong)}</td>
-                    <td>${escAdm(r.tenLoaiPhong)}</td>
-                    <td style="text-align:right; font-weight:600;">${Number(r.donGia || 0).toLocaleString('vi-VN')}đ</td>
-                    <td style="text-align:center;"><span class="st-pill ${stCls}">${escAdm(r.tinhTrang)}</span></td>
-                    <td>${escAdm(r.ghiChu || '-')}</td>
-                    <td style="text-align:center;">
-                        <button type="button" class="btn-adm btn-adm-light btn-adm-sm" onclick='openRoomModal(${JSON.stringify(r)})' title="Sửa phòng">
-                            <i class="fa-solid fa-pen"></i>
-                        </button>
-                        <button type="button" class="btn-adm btn-adm-danger btn-adm-sm" onclick="deleteAdmRoom('${escAdm(r.maPhong)}')" title="Xóa phòng">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </td>
-                </tr>`;
-        }).join('')
-        : '<tr><td colspan="8" style="text-align:center; color:#64748b; padding:18px;">Không tìm thấy phòng phù hợp.</td></tr>';
-
-    document.getElementById('tbodyPrintRooms').innerHTML = filtered.map((r, idx) => `
-        <tr>
-            <td style="text-align:center;">${idx + 1}</td>
-            <td>${escAdm(r.tenPhong)}</td>
-            <td>${escAdm(r.tenLoaiPhong)}</td>
-            <td style="text-align:right;">${Number(r.donGia || 0).toLocaleString('vi-VN')} VNĐ</td>
-            <td style="text-align:center;">${escAdm(r.tinhTrang)}</td>
-        </tr>
-    `).join('');
-}
-
-function openRoomModal(room = null) {
-    document.getElementById('modalAdmRoomTitle').innerText = room
-        ? `Sửa thông tin phòng — ${room.tenPhong}`
-        : 'Thêm phòng mới';
-    document.getElementById('admRoomIsEdit').value = room ? '1' : '0';
-    const idInput = document.getElementById('admRoomId');
-    idInput.value = room ? room.maPhong : '';
-    idInput.disabled = Boolean(room);
-    document.getElementById('admRoomName').value = room ? room.tenPhong : '';
-    if (room?.maLoaiPhong) document.getElementById('admRoomType').value = room.maLoaiPhong;
-    document.getElementById('admRoomStatus').value = room ? room.tinhTrang : 'Trống';
-    document.getElementById('admRoomNote').value = room ? (room.ghiChu || '') : '';
-    document.getElementById('modalAdmRoom').style.display = 'flex';
-}
-
-async function saveAdmRoom() {
-    const payload = {
-        isEdit: document.getElementById('admRoomIsEdit').value === '1',
-        maPhong: document.getElementById('admRoomId').value,
-        tenPhong: document.getElementById('admRoomName').value,
-        maLoaiPhong: document.getElementById('admRoomType').value,
-        tinhTrang: document.getElementById('admRoomStatus').value,
-        ghiChu: document.getElementById('admRoomNote').value
-    };
-    const res = await fetch('/admin/api/rooms/save', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-    });
-    const json = await res.json();
-    alert(json.message);
-    if (json.ok) window.location.reload();
-}
-
-async function deleteAdmRoom(maPhong) {
-    if (!confirm(`Xác nhận xóa phòng ${maPhong}?`)) return;
-    const res = await fetch(`/admin/api/rooms/${maPhong}/delete`, { method: 'POST' });
-    const json = await res.json();
-    alert(json.message);
-    if (json.ok) window.location.reload();
-}
-
-// =========================================================================
-// YÊU CẦU 5A: QUY ĐỊNH CHUNG, LOẠI PHÒNG, LOẠI KHÁCH
-// =========================================================================
-async function saveGeneralRules() {
-    const payload = {
-        soKhachToiDa: document.getElementById('ruleMaxGuests').value,
-        tyLePhuThu: document.getElementById('ruleSurchargePct').value,
-        soNgayDatTruocToiDa: document.getElementById('ruleMaxAdvanceDays').value
-    };
-    const res = await fetch('/admin/api/rules/general', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-    });
-    const json = await res.json();
-    alert(json.message);
-    if (json.ok) window.location.reload();
-}
-
-function openRoomTypeModal(lp = null) {
-    document.getElementById('modalAdmRtTitle').innerText = lp
-        ? `Sửa loại phòng — ${lp.tenLoai}`
-        : 'Thêm loại phòng mới';
-    const idInp = document.getElementById('admRtId');
-    idInp.value = lp ? lp.maLoaiPhong : '';
-    idInp.disabled = Boolean(lp);
-    document.getElementById('admRtName').value = lp ? lp.tenLoai : '';
-    document.getElementById('admRtPrice').value = lp ? lp.donGia : 500000;
-    document.getElementById('admRtCap').value = lp ? lp.sucChuaToiDa : document.getElementById('ruleMaxGuests').value;
-    document.getElementById('admRtArea').value = lp ? lp.dienTich : 28;
-    document.getElementById('admRtBed').value = lp ? lp.loaiGiuong : '1 giường đôi';
-    document.getElementById('modalAdmRoomType').style.display = 'flex';
-}
-
-async function saveAdmRoomType() {
-    const payload = {
-        maLoaiPhong: document.getElementById('admRtId').value,
-        tenLoai: document.getElementById('admRtName').value,
-        donGia: document.getElementById('admRtPrice').value,
-        sucChuaToiDa: document.getElementById('admRtCap').value,
-        dienTich: document.getElementById('admRtArea').value,
-        loaiGiuong: document.getElementById('admRtBed').value
-    };
-    const res = await fetch('/admin/api/room-types/save', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-    });
-    const json = await res.json();
-    alert(json.message);
-    if (json.ok) window.location.reload();
-}
-
-async function deleteRoomType(maLp) {
-    if (!confirm(`Xác nhận xóa loại phòng ${maLp}?`)) return;
-    const res = await fetch(`/admin/api/room-types/${maLp}/delete`, { method: 'POST' });
-    const json = await res.json();
-    alert(json.message);
-    if (json.ok) window.location.reload();
-}
-
-function openCustomerTypeModal(lk = null) {
-    document.getElementById('modalAdmCtTitle').innerText = lk
-        ? `Sửa loại khách — ${lk.tenLoaiKhach}`
-        : 'Thêm loại khách mới';
-    const idInp = document.getElementById('admCtId');
-    idInp.value = lk ? lk.maLoaiKhach : '';
-    idInp.disabled = Boolean(lk);
-    document.getElementById('admCtName').value = lk ? lk.tenLoaiKhach : '';
-    document.getElementById('admCtCoeff').value = lk ? lk.heSo : 1.0;
-    document.getElementById('admCtSurcharge').value = lk ? lk.tyLePhuThu : 0;
-    document.getElementById('modalAdmCustType').style.display = 'flex';
-}
-
-async function saveAdmCustomerType() {
-    const payload = {
-        maLoaiKhach: document.getElementById('admCtId').value,
-        tenLoaiKhach: document.getElementById('admCtName').value,
-        heSo: document.getElementById('admCtCoeff').value,
-        tyLePhuThu: document.getElementById('admCtSurcharge').value
-    };
-    const res = await fetch('/admin/api/customer-types/save', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-    });
-    const json = await res.json();
-    alert(json.message);
-    if (json.ok) window.location.reload();
-}
-
-async function deleteCustomerType(maLk) {
-    if (!confirm(`Xác nhận xóa loại khách ${maLk}?`)) return;
-    const res = await fetch(`/admin/api/customer-types/${maLk}/delete`, { method: 'POST' });
-    const json = await res.json();
-    alert(json.message);
-    if (json.ok) window.location.reload();
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    const bootEl = document.getElementById('adminBootData');
-    currentReportData = bootEl?.dataset.report ? JSON.parse(bootEl.dataset.report) : null;
-    admRoomsData = bootEl?.dataset.rooms ? JSON.parse(bootEl.dataset.rooms) : [];
-
-    togglePeriodInputs();
-    filterAdminRooms();
-
-    const savedAdmTab = localStorage.getItem('adminActiveTab');
-    if (savedAdmTab && document.getElementById(savedAdmTab)) {
-        switchAdminTab(savedAdmTab, document.querySelector(`.adm-tab-btn[data-tab="${savedAdmTab}"]`));
-    }
-
-    const savedCat = localStorage.getItem('adminReportCategory');
-    if (savedCat && REPORT_CATEGORY_META[savedCat]) {
-        openReportCategory(savedCat);
-    }
-});
-
-function openRoomTypeModalFromBtn(btn) {
-    openRoomTypeModal({
-        maLoaiPhong: btn.dataset.id,
-        tenLoai: btn.dataset.name,
-        donGia: Number(btn.dataset.price || 0),
-        sucChuaToiDa: Number(btn.dataset.cap || 4),
-        dienTich: Number(btn.dataset.area || 25),
-        loaiGiuong: btn.dataset.bed || ''
-    });
-}
-
-function openCustomerTypeModalFromBtn(btn) {
-    openCustomerTypeModal({
-        maLoaiKhach: btn.dataset.id,
-        tenLoaiKhach: btn.dataset.name,
-        heSo: Number(btn.dataset.coeff || 1.0),
-        tyLePhuThu: Number(btn.dataset.surcharge || 0)
-    });
-}
-
-// =========================================================================
-// QUẢN LÝ DANH MỤC DỊCH VỤ (THÊM / SỬA / XÓA)
-// =========================================================================
-function openServiceModal(data = null) {
-    document.getElementById('admSvcModalTitle').innerText = data
-        ? `Cập nhật dịch vụ (${data.maDichVu})`
-        : 'Thêm dịch vụ mới';
-    document.getElementById('admSvcId').value = data ? data.maDichVu : '';
-    document.getElementById('admSvcName').value = data ? data.tenDichVu : '';
-    document.getElementById('admSvcCategory').value = data ? data.danhMuc : 'Đồ ăn và Thức uống';
-    document.getElementById('admSvcPrice').value = data ? data.donGia : 100000;
-    document.getElementById('admSvcUnit').value = data ? data.donViTinh : 'Lượt';
-    document.getElementById('admSvcActive').value = data ? (data.trangThai ? '1' : '0') : '1';
-    document.getElementById('admSvcDesc').value = data ? (data.moTa || '') : '';
-    document.getElementById('admServiceModal').classList.add('open');
-}
-
-function openServiceModalFromBtn(btn) {
-    openServiceModal({
-        maDichVu: btn.dataset.id,
-        tenDichVu: btn.dataset.name,
-        danhMuc: btn.dataset.cat,
-        donGia: Number(btn.dataset.price || 0),
-        donViTinh: btn.dataset.unit || 'Lượt',
-        moTa: btn.dataset.desc || '',
-        trangThai: btn.dataset.active === '1'
-    });
-}
-
-async function saveAdminService() {
-    const payload = {
-        maDichVu: document.getElementById('admSvcId').value,
-        tenDichVu: document.getElementById('admSvcName').value,
-        danhMuc: document.getElementById('admSvcCategory').value,
-        donGia: document.getElementById('admSvcPrice').value,
-        donViTinh: document.getElementById('admSvcUnit').value,
-        trangThai: document.getElementById('admSvcActive').value === '1',
-        moTa: document.getElementById('admSvcDesc').value
-    };
-    const res = await fetch('/admin/api/services/save', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-    });
-    const json = await res.json();
-    alert(json.message);
-    if (json.ok) location.reload();
-}
-
-async function deleteAdminService(maDichVu) {
-    if (!confirm(`Bạn chắc chắn muốn xóa dịch vụ ${maDichVu}?`)) return;
-    const res = await fetch('/admin/api/services/delete', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ maDichVu })
-    });
-    const json = await res.json();
-    alert(json.message);
-    if (json.ok) location.reload();
 }
