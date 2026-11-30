@@ -9,7 +9,7 @@ app.secret_key = "hotel_management_secret_key"
 connection_url = URL.create(
     "mysql+pymysql",
     username="root",
-    password="ngoc2805",   
+    password="",   
     host="localhost",
     port=3306,
     database="quan_ly_khach_san",
