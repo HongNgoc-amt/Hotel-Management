@@ -1,4 +1,4 @@
-/* ================= TRANG DỊCH VỤ & TIỆN NGHI (/SERVICES) ================= */
+
 .sv-page {
     background-color: #EFEFEF;
     color: #0F172A;
@@ -11,7 +11,6 @@
     padding: 0 24px;
 }
 
-/* ================= PHẦN 1: HERO ================= */
 .sv-hero-section {
     background-color: #FFFFFF;
     padding: 18px 0 32px;
@@ -152,7 +151,6 @@
     margin: 0;
 }
 
-/* ================= PHẦN 2: TỔNG QUAN & DỊCH VỤ NỔI BẬT ================= */
 .sv-overview-banner {
     background: #FFFFFF;
     border-top: 1px solid #E2E8F0;
@@ -275,7 +273,6 @@
     margin: 0;
 }
 
-/* ================= PHẦN 3: DANH MỤC 10 NHÓM DỊCH VỤ ================= */
 .sv-directory-section {
     padding-top: 12px;
 }
@@ -356,7 +353,6 @@
     text-decoration: underline;
 }
 
-/* THÔNG TIN LIÊN HỆ CHUNG */
 .sv-contact-card {
     background: #FFFFFF;
     border-radius: 8px;
@@ -401,7 +397,7 @@
     text-decoration: underline;
 }
 
-/* ================= MODALS ================= */
+
 .sv-modal-overlay {
     position: fixed;
     inset: 0;

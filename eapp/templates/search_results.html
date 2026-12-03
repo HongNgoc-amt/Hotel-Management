@@ -47,7 +47,6 @@
 
 {% block content %}
 <section class="search-results-page">
-    <!-- THANH TÌM KIẾM TRỰC TIẾP -->
     <form class="search-top-filter-bar" action="/search" method="GET" onsubmit="guestManagers.search.sync()">
         <div class="filter-bar-item" onclick="openDatePicker()">
             <i class="fa-regular fa-calendar filter-bar-icon"></i>
@@ -82,7 +81,6 @@
         <button type="submit" class="btn-search-inline" id="btnSearchInline">TÌM KIẾM</button>
     </form>
 
-    <!-- POPUP LỊCH 2 THÁNG -->
     <div class="date-picker-overlay top-picker-overlay" id="datePickerOverlay" onclick="closeDatePicker()">
         <div class="date-picker-popup" onclick="event.stopPropagation()">
             <div class="calendar-months-grid">
@@ -96,7 +94,6 @@
         </div>
     </div>
 
-    <!-- THANH CHUYỂN TAB TỪNG PHÒNG -->
     <div class="multi-room-nav-bar">
         <div id="multiRoomTabs" class="multi-room-tabs" style="display: none;"></div>
         <button type="button" id="btnProceedAllBookings" class="btn-select-booking" style="display: none;" onclick="goToBookingPage()">
@@ -104,7 +101,6 @@
         </button>
     </div>
 
-    <!-- BANNER TIÊU CHÍ & DANH SÁCH PHÒNG -->
     <div id="activeRoomBanner" class="active-room-banner"></div>
     <div id="roomListContainer"
          class="search-room-list"
@@ -114,12 +110,13 @@
          data-checkout="{{ checkout }}"
          data-nights="{{ nights }}"
          data-preferred-room-id="{{ preferred_room_id or '' }}"
-         data-preferred-room-name="{{ preferred_room_name or '' }}">
+         data-preferred-room-name="{{ preferred_room_name or '' }}"
+         data-max-advance-days="{{ max_advance_days if max_advance_days is not none else '' }}">
     </div>
 </section>
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/booking-core.js') }}"></script>
-<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+<script src="{{ url_for('static', filename='js/booking-core.js') }} ?v=2"></script>
+<script src="{{ url_for('static', filename='js/search.js') }} ?v=2"></script>
 {% endblock %}

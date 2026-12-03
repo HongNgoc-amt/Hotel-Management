@@ -12,7 +12,6 @@ from eapp.services.staff.timeline import TimelineMixin
 class RoomMapMixin(StaffBaseService, StaffSerializerMixin, TimelineMixin):
     @classmethod
     def _release_expired_bookings(cls):
-        """Tự động hủy & giải phóng phòng đối với các phiếu đặt quá ngày nhận mà khách không đến (No-show)."""
         today = date.today()
         expired_bookings = PhieuDatPhong.query.filter(
             PhieuDatPhong.trangThai == 1,
@@ -66,7 +65,6 @@ class RoomMapMixin(StaffBaseService, StaffSerializerMixin, TimelineMixin):
             don_gia = float(r.loai_phong.donGia or 0) if r.loai_phong else 0.0
             max_cap = int(getattr(r.loai_phong, "sucChuaToiDa", None) or hotel_rules["soKhachToiDa"] or 4)
 
-            # 1. Sự kiện Đặt phòng chưa nhận
             for a in assignments:
                 b = pending_map.get(a["maPhieuDat"])
                 if not b:
@@ -97,7 +95,6 @@ class RoomMapMixin(StaffBaseService, StaffSerializerMixin, TimelineMixin):
 
             counts[state_code] += 1
 
-            # 2. Sự kiện Phòng sửa
             if state_code == "DANG_SUA":
                 timeline_events.append(cls._build_maint_timeline_event(r, today, clean_note))
 
@@ -166,7 +163,6 @@ class RoomMapMixin(StaffBaseService, StaffSerializerMixin, TimelineMixin):
                         "thanhTien": tt
                     })
 
-                # 3. Sự kiện Phòng đang ở
                 timeline_events.append(
                     cls._build_stay_timeline_event(
                         pt, r, guest_name, n_den, n_di,
@@ -238,7 +234,6 @@ class RoomMapMixin(StaffBaseService, StaffSerializerMixin, TimelineMixin):
                 "assigned_booking": assigned_booking_info
             })
 
-        # 4. Sự kiện Phòng đã trả
         timeline_events.extend(cls._get_checked_out_timeline_events(today))
 
         unassigned_bookings = [

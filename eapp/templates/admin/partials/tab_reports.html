@@ -1,6 +1,5 @@
-<!-- TAB 1: THỐNG KÊ, BÁO CÁO (CHỌN LOẠI -> BẢNG HIỆN ĐẠI + CHART.JS -> IN PHIẾU) -->
+
 <div id="adm-tab-reports">
-    <!-- BƯỚC 1: CHỌN LOẠI THỐNG KÊ TRƯỚC -->
     <div id="repSelectorView" class="adm-card">
         <div class="adm-card-title">
             <span><i class="fa-solid fa-chart-pie" style="color:#0284c7;"></i> Chọn loại thống kê báo cáo</span>
@@ -43,7 +42,6 @@
         </div>
     </div>
 
-    <!-- BƯỚC 2: MÀN HÌNH CHI TIẾT CỦA LOẠI THỐNG KÊ ĐÃ CHỌN -->
     <div id="repDetailView" style="display:none;">
         <div class="adm-card">
             <div class="adm-toolbar">
@@ -64,7 +62,6 @@
                 </div>
             </div>
 
-            <!-- BỘ LỌC KỲ BÁO CÁO: THÁNG HOẶC QUÝ -->
             <div class="adm-toolbar" style="background:#f8fafc; padding:12px 14px; border-radius:8px; border:1px solid #e2e8f0;">
                 <div class="adm-toolbar-group">
                     <strong style="color:#334155;"><i class="fa-regular fa-calendar-days"></i> Kỳ thống kê:</strong>
@@ -94,10 +91,8 @@
                 <span id="repPeriodBadge" style="font-size:13px; font-weight:600; color:#0284c7;"></span>
             </div>
 
-            <!-- 3 THẺ KPI TÓM TẮT -->
             <div class="rep-kpi-row" id="repKpiContainer"></div>
 
-            <!-- BẢNG GIAO DIỆN WEB ĐẸP + BIỂU ĐỒ CHART.JS -->
             <div class="rep-modern-split">
                 <div class="adm-table-scroll">
                     <table class="data-table" id="modernReportTable">
@@ -119,6 +114,5 @@
         </div>
     </div>
 
-    <!-- BIỂU MẪU IN CHUẨN ĐỀ BÀI (ẨN TRÊN WEB, CHỈ DÙNG KHI BẤM "XUẤT / IN BIỂU MẪU") -->
     <div id="officialPrintTemplateWrap" class="print-template-hidden"></div>
 </div>

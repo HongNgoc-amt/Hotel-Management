@@ -1,4 +1,4 @@
-/* ================= TRANG CHỌN TIỆN ÍCH BỔ SUNG (ADD-ONS) ================= */
+
 .addons-page {
     background-color: #F5F5F5;
     padding: 28px 0 64px;
@@ -10,7 +10,6 @@
     padding: 0 24px;
 }
 
-/* Thanh tiến trình 3 bước */
 .booking-stepper {
     display: flex;
     justify-content: flex-end;
@@ -52,7 +51,6 @@
     margin: 0 0 20px;
 }
 
-/* Chọn Phòng 1, Phòng 2... */
 .addons-room-pills {
     display: flex;
     gap: 10px;
@@ -76,7 +74,6 @@
     color: #FFFFFF;
 }
 
-/* Tabs danh mục */
 .addons-cat-tabs {
     display: flex;
     gap: 24px;
@@ -107,7 +104,6 @@
     margin: 0 0 16px;
 }
 
-/* Thẻ dịch vụ nổi bật ngang */
 .featured-addon-card {
     display: grid;
     grid-template-columns: 1fr 1.25fr;
@@ -142,7 +138,6 @@
     margin: 0 0 12px;
 }
 
-/* Lưới 3 cột dịch vụ bên dưới */
 .addons-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -223,7 +218,6 @@
     color: #FFFFFF;
 }
 
-/* Cột phải: Tóm tắt đặt phòng */
 .addons-summary-card {
     background: #FFFFFF;
     border-radius: 14px;
@@ -355,7 +349,6 @@
     background: #A50D26;
 }
 
-/* Modal chi tiết dịch vụ */
 .addon-detail-overlay {
     position: fixed;
     inset: 0;

@@ -6,7 +6,6 @@
 
 {% block content %}
 <div class="sv-page" id="svPage" data-gallery='{{ gallery_images | tojson }}'>
-    <!-- PHẦN 1: HERO COLLAGE 3 KHUNG ẢNH + GIỚI THIỆU -->
     <section class="sv-hero-section">
         <div class="sv-container">
             <nav class="sv-breadcrumb" aria-label="Breadcrumb">
@@ -52,7 +51,6 @@
         </div>
     </section>
 
-    <!-- PHẦN 2: BĂNG TỔNG QUAN 2 CỘT & DỊCH VỤ NỔI BẬT -->
     <section class="sv-overview-banner">
         <div class="sv-container sv-overview-grid">
             <h2>{{ overview.heading }}</h2>
@@ -90,7 +88,6 @@
         </div>
     </section>
 
-    <!-- PHẦN 3: DANH MỤC TẤT CẢ DỊCH VỤ & TIỆN NGHI -->
     <section class="sv-directory-section">
         <div class="sv-container">
             <h2 class="sv-directory-main-title">Dịch vụ</h2>
@@ -124,7 +121,6 @@
             </div>
             {% endfor %}
 
-            <!-- THÔNG TIN LIÊN HỆ CHUNG -->
             <div class="sv-contact-card">
                 <h3>Thông tin liên hệ chung</h3>
                 {% for icon, scheme, value in [
@@ -140,7 +136,6 @@
         </div>
     </section>
 
-    <!-- MODAL CHI TIẾT KHI BẤM "ĐỌC THÊM ->" -->
     <div class="sv-modal-overlay" id="svDetailOverlay" onclick="closeServiceDetailModal()">
         <div class="sv-detail-box" onclick="event.stopPropagation()">
             <button type="button" class="sv-modal-close" onclick="closeServiceDetailModal()">&times;</button>
@@ -149,7 +144,6 @@
         </div>
     </div>
 
-    <!-- MODAL THƯ VIỆN HÌNH ẢNH -->
     <div class="sv-modal-overlay" id="svGalleryOverlay" onclick="closeSvGallery()">
         <div class="sv-lightbox-box" onclick="event.stopPropagation()">
             <button type="button" class="sv-modal-close" onclick="closeSvGallery()">&times;</button>

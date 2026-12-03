@@ -78,7 +78,6 @@
 {% set rdata = room_page_data or default_room_page %}
 
 <div class="rm-intro-wrapper" id="rmIntroPage" data-gallery='{{ rdata.gallery_images | tojson }}'>
-    <!-- PHẦN 1: HERO COLLAGE 3 KHUNG ẢNH + GIỜ NHẬN/TRẢ PHÒNG -->
     <section class="rm-hero-section">
         <div class="rm-container">
             <nav class="rm-breadcrumb" aria-label="Breadcrumb">
@@ -125,7 +124,6 @@
         </div>
     </section>
 
-    <!-- PHẦN 2: GIỚI THIỆU PHÒNG & TIỆN ÍCH DÀNH CHO NGƯỜI KHUYẾT TẬT -->
     <section class="rm-overview-section">
         <div class="rm-container rm-overview-grid">
             <h2>{{ rdata.overview.heading }}</h2>
@@ -146,7 +144,6 @@
         </div>
     </section>
 
-    <!-- MODAL THƯ VIỆN HÌNH ẢNH -->
     <div class="rm-modal-overlay" id="rmGalleryOverlay" onclick="closeRmGallery()">
         <div class="rm-lightbox-box" onclick="event.stopPropagation()">
             <button type="button" class="rm-modal-close" onclick="closeRmGallery()">&times;</button>
@@ -164,11 +161,11 @@
     </div>
 </div>
 
-<!-- PHẦN 3: DANH SÁCH CHỌN & CHI TIẾT TỪNG HẠNG PHÒNG -->
 <section class="room-showcase-page"
          id="roomShowcasePage"
          data-checkin="{{ checkin or '' }}"
-         data-checkout="{{ checkout or '' }}">
+         data-checkout="{{ checkout or '' }}"
+         data-max-advance-days="{{ max_advance_days if max_advance_days is not none else '' }}">
     <div class="showcase-header">
         <h2>The Majestic Hotel – Loại phòng</h2>
         <div class="showcase-nav-arrows">
@@ -233,7 +230,6 @@
     </div>
 </section>
 
-<!-- POPUP CHỌN NGÀY & TIÊU CHÍ PHÒNG KHI BẤM "ĐẶT NGAY" -->
 <div class="quick-room-modal-overlay" id="quickRoomModalOverlay" onclick="closeQuickRoomModal()">
     <div class="quick-room-modal-box" onclick="event.stopPropagation()">
         <div class="qm-header">
@@ -321,6 +317,6 @@
 ]
 </script>
 
-<script src="{{ url_for('static', filename='js/booking-core.js') }}"></script>
-<script src="{{ url_for('static', filename='js/rooms_intro.js') }}"></script>
+<script src="{{ url_for('static', filename='js/booking-core.js') }} ?v=2"></script>
+<script src="{{ url_for('static', filename='js/rooms_intro.js') }} ?v=2"></script>
 {% endblock %}

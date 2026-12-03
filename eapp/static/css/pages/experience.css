@@ -1,4 +1,4 @@
-/* ================= TRANG TRẢI NGHIỆM (/EXPERIENCE) ================= */
+
 .exp-page {
     background-color: #EFEFEF;
     color: #0F172A;
@@ -11,7 +11,6 @@
     padding: 0 24px;
 }
 
-/* ================= PHẦN 1: HERO ================= */
 .exp-hero-section {
     background-color: #FFFFFF;
     padding: 18px 0 32px;
@@ -152,7 +151,6 @@
     margin: 0;
 }
 
-/* ================= PHẦN 2: TỔNG QUAN & LIÊN HỆ ================= */
 .exp-overview-banner {
     background: #FFFFFF;
     border-top: 1px solid #E2E8F0;
@@ -226,7 +224,6 @@
     text-decoration: underline;
 }
 
-/* ================= PHẦN 3: THẺ HOẠT ĐỘNG XEN KẼ ================= */
 .exp-activity-card {
     background: #FFFFFF;
     border-radius: 8px;
@@ -299,7 +296,6 @@
     display: block;
 }
 
-/* ================= LIGHTBOX MODAL ================= */
 .exp-modal-overlay {
     position: fixed;
     inset: 0;

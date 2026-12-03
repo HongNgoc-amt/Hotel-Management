@@ -1,4 +1,4 @@
-/* ================= PROFILE PAGE ================= */
+
 .profile-page {
     background-color: #fbf9f2;
     min-height: 85vh;
@@ -268,7 +268,6 @@
     margin-bottom: 20px;
 }
 
-/* ================= RESPONSIVE PROFILE PAGE ================= */
 @media (max-width: 768px) {
     .profile-grid-2 {
         grid-template-columns: 1fr;

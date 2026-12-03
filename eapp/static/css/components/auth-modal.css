@@ -1,4 +1,4 @@
-/* ================= MODAL LOGIN & SIGN UP ================= */
+
 .auth-modal-overlay {
     display: none;
     position: fixed;
@@ -37,7 +37,6 @@
     z-index: 5;
 }
 
-/* Login Modal */
 .login-modal-size {
     max-width: 880px;
     padding: 36px 44px 42px;
@@ -476,7 +475,6 @@
     gap: 14px;
 }
 
-/* ================= THÔNG BÁO TOAST ================= */
 .auth-toast-container {
     position: fixed;
     top: 88px;
@@ -514,7 +512,6 @@
     cursor: pointer;
 }
 
-/* ================= RESPONSIVE AUTH MODALS ================= */
 @media (max-width: 768px) {
     .login-split-grid,
     .signup-split-grid {

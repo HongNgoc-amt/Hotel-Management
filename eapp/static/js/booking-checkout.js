@@ -21,7 +21,6 @@ function toggleEl(id, displayType = "block") {
     return isHidden;
 }
 
-/* ================= 1. ĐỒNG HỒ ĐẾM NGƯỢC GIỮ PHÒNG 15 PHÚT ================= */
 let holdSeconds = 14 * 60 + 59;
 const countdownEl = $("bkCountdownText");
 
@@ -33,7 +32,6 @@ if (countdownEl) {
     }, 1000);
 }
 
-/* ================= 2. TÍNH GIÁ PHÒNG, TIỆN ÍCH & THUẾ REAL-TIME ================= */
 function recalculateBookingTotal() {
     const baseTotal = BASE_ROOM_PRICE * NIGHTS_COUNT * ROOMS_COUNT;
     const selectedAddons = Array.from(document.querySelectorAll(".bk-addon-card.selected")).map(card => ({
@@ -71,7 +69,6 @@ function recalculateBookingTotal() {
     if ($("bkTotalAmountInput")) $("bkTotalAmountInput").value = grandTotal;
 }
 
-/* ================= 3. TIỆN ÍCH BỔ SUNG & PHÂN TRANG < 1/2 > ================= */
 function setAddonState(card, selected) {
     if (!card) return;
     card.classList.toggle("selected", selected);
@@ -112,7 +109,6 @@ function toggleShowAllAddons() {
     renderAddonCarousel();
 }
 
-/* ================= 4. CÁC TƯƠNG TÁC MỞ RỘNG TRÊN FORM ================= */
 const toggleMoreGuestFields = () => toggleEl("bkExtraGuestFields", "grid");
 const togglePromoBox = () => toggleEl("bkPromoBox", "flex");
 const toggleBedSelect = () => toggleEl("bkBedDrawer");
@@ -143,7 +139,6 @@ function togglePriceDetail() {
     if (arrow) arrow.className = `fa-solid fa-chevron-${isOpen ? "up" : "down"}`;
 }
 
-/* ================= 5. KIỂM TRA HỢP LỆ EMAIL & SĐT TRƯỚC KHI GỬI ================= */
 function initBookingFormValidation() {
     const bookingForm = bkRoot?.querySelector('form[action="/booking/confirm"]');
     if (!bookingForm) return;
@@ -153,7 +148,6 @@ function initBookingFormValidation() {
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     const phoneRegex = /^(0|\+84)[35789][0-9]{8}$/;
 
-    // Xóa thông báo lỗi ngay khi người dùng bắt đầu sửa lại
     emailInput?.addEventListener("input", () => emailInput.setCustomValidity(""));
     phoneInput?.addEventListener("input", () => phoneInput.setCustomValidity(""));
 
@@ -175,7 +169,7 @@ function initBookingFormValidation() {
             const phoneVal = phoneInput.value.replace(/\s+/g, "");
             if (!phoneRegex.test(phoneVal)) {
                 e.preventDefault();
-                // Nếu ô SĐT đang nằm trong khối ẩn thì tự mở ra trước khi báo lỗi
+
                 const extraBox = $("bkExtraGuestFields");
                 if (extraBox && extraBox.style.display === "none") {
                     extraBox.style.display = "grid";

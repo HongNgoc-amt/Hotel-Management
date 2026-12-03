@@ -1,6 +1,7 @@
 var $ = id => document.getElementById(id);
+const rawMaxDays = $("booking-bar")?.dataset.maxAdvanceDays || "";
+const MAX_CHECKIN_DATE = rawMaxDays !== "" ? addDays(today, Number(rawMaxDays)) : null;
 
-/* ================= 1. HERO SLIDER (2 CỘT: ẢNH + GIỚI THIỆU) ================= */
 const slides = [
     {
         img: "https://res.cloudinary.com/vlksypff/image/upload/v1795235858/16256-124035-f84181029_4K.webp",
@@ -62,7 +63,6 @@ function changeSlide(index) {
 const stepHeroSlide = delta => changeSlide(currentSlide + delta);
 if ($("heroSlideImg")) changeSlide(0);
 
-/* ================= 2. KHỞI TẠO BỘ CHỌN KHÁCH ================= */
 const initGuestPicker = (key, prefix = "") => {
     const id = name => prefix ? `${prefix}${name[0].toUpperCase()}${name.slice(1)}` : name;
     return createGuestManager({
@@ -80,7 +80,6 @@ const initGuestPicker = (key, prefix = "") => {
 initGuestPicker("main");
 initGuestPicker("qm", "qm");
 
-/* ================= 3. LỊCH THANH ĐẶT PHÒNG CHÍNH ================= */
 let checkinDate = parseYMD($("checkinInput")?.value, 0);
 let checkoutDate = parseYMD($("checkoutInput")?.value, 1);
 if (checkoutDate <= checkinDate) checkoutDate = addDays(checkinDate, 1);
@@ -99,7 +98,13 @@ const mainCal = {
     },
     render() {
         const next = new Date(this.year, this.month + 1, 1);
-        const common = { checkin: checkinDate, checkout: checkoutDate, step: this.step, onSelect: handleMainDateSelect };
+        const common = {
+            checkin: checkinDate,
+            checkout: checkoutDate,
+            step: this.step,
+            maxCheckinDate: MAX_CHECKIN_DATE,
+            onSelect: handleMainDateSelect
+        };
         renderMonthGrid({ ...common, year: this.year, month: this.month, titleId: "calTitleLeft", gridId: "calDaysLeft" });
         renderMonthGrid({ ...common, year: next.getFullYear(), month: next.getMonth(), titleId: "calTitleRight", gridId: "calDaysRight" });
     }
@@ -109,6 +114,7 @@ mainCal.sync();
 
 function handleMainDateSelect(pickedDate) {
     if (mainCal.step === 0 || pickedDate <= checkinDate) {
+        if (MAX_CHECKIN_DATE && pickedDate > MAX_CHECKIN_DATE) return;
         checkinDate = pickedDate;
         checkoutDate = null;
         mainCal.step = 1;
@@ -143,7 +149,6 @@ function closeDatePicker() {
     $("datePickerOverlay").classList.remove("open");
 }
 
-/* ================= 4. MODAL ĐẶT NHANH TỪ THẺ LOẠI PHÒNG ================= */
 const qmCal = {
     checkin: addDays(today, 0),
     checkout: addDays(today, 1),
@@ -162,7 +167,13 @@ const qmCal = {
     },
     render() {
         const next = new Date(this.year, this.month + 1, 1);
-        const common = { checkin: this.checkin, checkout: this.checkout, step: this.step, onSelect: handleQmDateSelect };
+        const common = {
+            checkin: this.checkin,
+            checkout: this.checkout,
+            step: this.step,
+            maxCheckinDate: MAX_CHECKIN_DATE,
+            onSelect: handleQmDateSelect
+        };
         renderMonthGrid({ ...common, year: this.year, month: this.month, titleId: "qmCalTitleLeft", gridId: "qmCalDaysLeft" });
         renderMonthGrid({ ...common, year: next.getFullYear(), month: next.getMonth(), titleId: "qmCalTitleRight", gridId: "qmCalDaysRight" });
     }
@@ -171,6 +182,7 @@ calendars.qm = qmCal;
 
 function handleQmDateSelect(pickedDate) {
     if (qmCal.step === 0 || pickedDate <= qmCal.checkin) {
+        if (MAX_CHECKIN_DATE && pickedDate > MAX_CHECKIN_DATE) return;
         qmCal.checkin = pickedDate;
         qmCal.checkout = null;
         qmCal.step = 1;
@@ -215,7 +227,6 @@ function prepareQuickModalSubmit() {
     guestManagers.qm.sync();
 }
 
-/* ================= 5. CAROUSEL LOẠI PHÒNG & CHUYỂN ẢNH TRÊN THẺ ================= */
 function scrollRoomShowcase(direction) {
     const track = $("roomShowcaseTrack");
     if (!track) return;
@@ -238,7 +249,6 @@ function setCardPhoto(e, card, index) {
 
 const cycleCardPhoto = card => card && setCardPhoto(null, card, Number(card.dataset.imgIndex || 0) + 1);
 
-/* ================= 6. POPUP CHI TIẾT HẠNG PHÒNG (BẤM DẤU +) ================= */
 let detailModalState = { images: [], index: 0 };
 
 function renderDetailModalPhoto() {

@@ -22,7 +22,6 @@ function parseYMD(str, fallbackOffset = 0) {
     return addDays(today, fallbackOffset);
 }
 
-/* ================= BỘ CHỌN SỐ PHÒNG & KHÁCH ================= */
 const guestManagers = {};
 const createDefaultRoom = () => ({ adults: 2, children: 0 });
 
@@ -107,10 +106,9 @@ function createGuestManager({ key, dropdownId, countId, listId, summaryId, adult
     return manager;
 }
 
-/* ================= LỊCH 2 THÁNG ================= */
 const calendars = {};
 
-function renderMonthGrid({ year, month, titleId, gridId, checkin, checkout, step, lang = "en", onSelect }) {
+function renderMonthGrid({ year, month, titleId, gridId, checkin, checkout, step, lang = "en", maxCheckinDate = null, onSelect }) {
     $(titleId).innerText = lang === "vi" ? `Tháng ${month + 1} ${year}` : `${MONTH_NAMES_EN[month]} ${year}`;
     const grid = $(gridId);
 
@@ -125,7 +123,9 @@ function renderMonthGrid({ year, month, titleId, gridId, checkin, checkout, step
         const cellDate = new Date(year, month, d);
         const tCell = cellDate.getTime();
 
-        if (cellDate < today) {
+        const isDisabledCheckin = (step === 0 && maxCheckinDate && cellDate > maxCheckinDate && tCell !== tOut);
+
+        if (cellDate < today || isDisabledCheckin) {
             cellsHtml.push(`<div class="day-cell disabled"><span>${d}</span></div>`);
             continue;
         }
@@ -168,7 +168,6 @@ function changeCalMonth(target, delta) {
     cal.render();
 }
 
-/* ================= MENU TÀI KHOẢN & ĐÓNG POPUP KHI CLICK NGOÀI ================= */
 function toggleBookingUserMenu(e) {
     e.stopPropagation();
     $("guestDropdown")?.classList.remove("active");

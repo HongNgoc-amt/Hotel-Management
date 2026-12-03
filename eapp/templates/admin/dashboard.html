@@ -8,7 +8,6 @@
 
 {% block content %}
 <div class="adm-wrap">
-    <!-- HEADER QUẢN TRỊ + LỐI TẮT SANG QUẦY LỄ TÂN -->
     <div class="admin-hero-banner">
         <div class="admin-hero-left">
             <div class="admin-hero-badge">
@@ -30,7 +29,6 @@
         </div>
     </div>
 
-    <!-- THANH CHUYỂN TAB -->
     <div class="adm-tabs">
         <button type="button" class="adm-tab-btn active" data-tab="adm-tab-reports" onclick="switchAdminTab('adm-tab-reports', this)">
             <i class="fa-solid fa-chart-column"></i> 1. Thống kê &amp; Báo cáo
@@ -43,13 +41,11 @@
         </button>
     </div>
 
-    <!-- NỘI DUNG CÁC TAB -->
     {% include "admin/partials/tab_reports.html" %}
     {% include "admin/partials/tab_rooms.html" %}
     {% include "admin/partials/tab_rules.html" %}
 </div>
 
-<!-- CÁC MODAL THÊM / SỬA -->
 {% include "admin/partials/modals.html" %}
 {% endblock %}
 

@@ -2,9 +2,6 @@ from flask_login import UserMixin
 from eapp import db, app
 
 
-# ==============================
-# 1. TÀI KHOẢN
-# ==============================
 class TaiKhoan(db.Model, UserMixin):
     __tablename__ = "TaiKhoan"
 
@@ -20,10 +17,6 @@ class TaiKhoan(db.Model, UserMixin):
     def get_id(self):
         return self.maTaiKhoan
 
-
-# ==============================
-# 2. LOẠI KHÁCH
-# ==============================
 class LoaiKhach(db.Model):
     __tablename__ = "LoaiKhach"
 
@@ -35,9 +28,6 @@ class LoaiKhach(db.Model):
     ds_khach_hang = db.relationship("KhachHang", back_populates="loai_khach")
 
 
-# ==============================
-# 3. LOẠI PHÒNG
-# ==============================
 class LoaiPhong(db.Model):
     __tablename__ = "LoaiPhong"
 
@@ -57,9 +47,6 @@ class LoaiPhong(db.Model):
     ds_dat_phong_chi_tiet = db.relationship("DatPhongChiTiet", back_populates="loai_phong")
 
 
-# ==============================
-# 4. NHÂN VIÊN
-# ==============================
 class NhanVien(db.Model):
     __tablename__ = "NhanVien"
 
@@ -73,9 +60,6 @@ class NhanVien(db.Model):
     ds_hoa_don = db.relationship("HoaDon", back_populates="nhan_vien")
 
 
-# ==============================
-# 5. NGƯỜI QUẢN TRỊ
-# ==============================
 class NguoiQuanTri(db.Model):
     __tablename__ = "NguoiQuanTri"
 
@@ -86,9 +70,6 @@ class NguoiQuanTri(db.Model):
     ds_quy_dinh = db.relationship("QuyDinhKhachSan", back_populates="nguoi_quan_tri")
 
 
-# ==============================
-# 6. KHÁCH HÀNG
-# ==============================
 class KhachHang(db.Model):
     __tablename__ = "KhachHang"
 
@@ -107,9 +88,6 @@ class KhachHang(db.Model):
     ds_khach_thue_chi_tiet = db.relationship("KhachThueChiTiet", back_populates="khach_hang")
 
 
-# ==============================
-# 7. PHÒNG
-# ==============================
 class Phong(db.Model):
     __tablename__ = "Phong"
 
@@ -123,9 +101,6 @@ class Phong(db.Model):
     ds_chi_tiet_phieu_thue = db.relationship("ChiTietPhieuThue", back_populates="phong")
 
 
-# ==============================
-# 8. PHIẾU ĐẶT PHÒNG
-# ==============================
 class PhieuDatPhong(db.Model):
     __tablename__ = "PhieuDatPhong"
 
@@ -148,9 +123,6 @@ class PhieuDatPhong(db.Model):
     phieu_thue = db.relationship("PhieuThuePhong", back_populates="phieu_dat", uselist=False)
 
 
-# ==============================
-# 9. ĐẶT PHÒNG CHI TIẾT
-# ==============================
 class DatPhongChiTiet(db.Model):
     __tablename__ = "DatPhongChiTiet"
 
@@ -172,9 +144,6 @@ class DatPhongChiTiet(db.Model):
     ds_dat_dich_vu = db.relationship("DatDichVu", back_populates="chi_tiet_dat", cascade="all, delete-orphan")
 
 
-# ==============================
-# 10. PHIẾU THUÊ PHÒNG
-# ==============================
 class PhieuThuePhong(db.Model):
     __tablename__ = "PhieuThuePhong"
 
@@ -191,9 +160,6 @@ class PhieuThuePhong(db.Model):
     hoa_don = db.relationship("HoaDon", back_populates="phieu_thue", uselist=False)
 
 
-# ==============================
-# 11. CHI TIẾT PHIẾU THUÊ
-# ==============================
 class ChiTietPhieuThue(db.Model):
     __tablename__ = "ChiTietPhieuThue"
 
@@ -207,9 +173,6 @@ class ChiTietPhieuThue(db.Model):
     ds_su_dung_dich_vu = db.relationship("SuDungDichVu", back_populates="chi_tiet_phieu_thue", cascade="all, delete-orphan")
 
 
-# ==============================
-# 12. KHÁCH THUÊ CHI TIẾT
-# ==============================
 class KhachThueChiTiet(db.Model):
     __tablename__ = "KhachThueChiTiet"
 
@@ -219,10 +182,6 @@ class KhachThueChiTiet(db.Model):
     chi_tiet_phieu_thue = db.relationship("ChiTietPhieuThue", back_populates="ds_khach_thue_chi_tiet")
     khach_hang = db.relationship("KhachHang", back_populates="ds_khach_thue_chi_tiet")
 
-
-# ==============================
-# 13. HÓA ĐƠN
-# ==============================
 class HoaDon(db.Model):
     __tablename__ = "HoaDon"
 
@@ -240,9 +199,6 @@ class HoaDon(db.Model):
     nhan_vien = db.relationship("NhanVien", back_populates="ds_hoa_don")
 
 
-# ==============================
-# 14. BÁO CÁO
-# ==============================
 class BaoCao(db.Model):
     __tablename__ = "BaoCao"
 
@@ -257,9 +213,6 @@ class BaoCao(db.Model):
     nguoi_quan_tri = db.relationship("NguoiQuanTri", back_populates="ds_bao_cao")
 
 
-# ==============================
-# 15. QUY ĐỊNH KHÁCH SẠN
-# ==============================
 class QuyDinhKhachSan(db.Model):
     __tablename__ = "QuyDinhKhachSan"
 
@@ -272,9 +225,6 @@ class QuyDinhKhachSan(db.Model):
     nguoi_quan_tri = db.relationship("NguoiQuanTri", back_populates="ds_quy_dinh")
 
 
-# ==============================
-# 16. DỊCH VỤ / TIỆN ÍCH BỔ SUNG
-# ==============================
 class DichVu(db.Model):
     __tablename__ = "DichVu"
 
@@ -291,9 +241,6 @@ class DichVu(db.Model):
     ds_su_dung_dich_vu = db.relationship("SuDungDichVu", back_populates="dich_vu")
 
 
-# ==============================
-# 17. CHI TIẾT DỊCH VỤ ĐẶT KÈM (THEO TỪNG PHÒNG ĐẶT)
-# ==============================
 class DatDichVu(db.Model):
     __tablename__ = "DatDichVu"
 
@@ -308,9 +255,6 @@ class DatDichVu(db.Model):
     dich_vu = db.relationship("DichVu", back_populates="ds_dat_dich_vu")
 
 
-# ==============================
-# 18. CHI TIẾT SỬ DỤNG DỊCH VỤ (THEO TỪNG PHÒNG THUÊ)
-# ==============================
 class SuDungDichVu(db.Model):
     __tablename__ = "SuDungDichVu"
 

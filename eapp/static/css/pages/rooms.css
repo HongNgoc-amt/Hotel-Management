@@ -1,4 +1,4 @@
-/* ================= TRANG PHÒNG: HERO & TIỆN ÍCH NGƯỜI KHUYẾT TẬT ================= */
+
 .rm-intro-wrapper {
     background-color: #EFEFEF;
     color: #0F172A;
@@ -10,7 +10,6 @@
     padding: 0 24px;
 }
 
-/* ================= PHẦN 1: HERO ================= */
 .rm-hero-section {
     background-color: #FFFFFF;
     padding: 18px 0 32px;
@@ -162,7 +161,6 @@
     border-radius: 999px;
 }
 
-/* ================= PHẦN 2: GIỚI THIỆU & TIỆN ÍCH NGƯỜI KHUYẾT TẬT ================= */
 .rm-overview-section {
     background: #FFFFFF;
     border-top: 1px solid #E2E8F0;
@@ -210,7 +208,7 @@
     color: #334155;
 }
 
-/* ================= PHẦN 3: DẢI CHỌN NHANH LOẠI PHÒNG ================= */
+
 .rm-quick-strip-section {
     padding: 32px 0 24px;
 }
@@ -341,7 +339,6 @@
     color: #CBD5E1;
 }
 
-/* ================= LIGHTBOX MODAL ================= */
 .rm-modal-overlay {
     position: fixed;
     inset: 0;
@@ -426,7 +423,6 @@
     .rm-quick-track { grid-auto-columns: 82%; }
 }
 
-/* ================= TRANG CHI TIẾT LOẠI PHÒNG (/ROOMS) ================= */
 .room-showcase-page {
     background-color: #F4F5F7;
     padding: 38px 6% 64px;
@@ -698,7 +694,6 @@
     background-color: var(--primary-teal-dark);
 }
 
-/* ================= RESPONSIVE CHI TIẾT PHÒNG ================= */
 @media (max-width: 992px) {
     .room-detail-container {
         grid-template-columns: 1fr;

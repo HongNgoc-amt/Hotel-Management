@@ -8,14 +8,15 @@ const {
     checkout: CHECKOUT = "",
     nights,
     preferredRoomId: PREFERRED_ROOM_ID = "",
-    preferredRoomName: PREFERRED_ROOM_NAME = ""
+    preferredRoomName: PREFERRED_ROOM_NAME = "",
+    maxAdvanceDays = ""
 } = listEl?.dataset || {};
+const MAX_CHECKIN_DATE = maxAdvanceDays !== "" ? addDays(today, Number(maxAdvanceDays)) : null;
 
 const ROOM_TYPES = JSON.parse(roomTypes || "[]");
 const ROOMS_CRITERIA = JSON.parse(roomsCriteria || "[]");
 const NIGHTS = Math.max(1, Number(nights || 1));
 
-/* ================= 1. BỘ CHỌN KHÁCH & LỊCH THANH TÌM KIẾM ================= */
 createGuestManager({
     key: "search",
     dropdownId: "topGuestDropdown",
@@ -45,7 +46,14 @@ const searchCal = {
     },
     render() {
         const next = new Date(this.year, this.month + 1, 1);
-        const common = { checkin: checkinDate, checkout: checkoutDate, step: this.step, lang: "vi", onSelect: handleSearchDateSelect };
+        const common = {
+            checkin: checkinDate,
+            checkout: checkoutDate,
+            step: this.step,
+            lang: "vi",
+            maxCheckinDate: MAX_CHECKIN_DATE, 
+            onSelect: handleSearchDateSelect
+        };
         renderMonthGrid({ ...common, year: this.year, month: this.month, titleId: "calTitleLeft", gridId: "calDaysLeft" });
         renderMonthGrid({ ...common, year: next.getFullYear(), month: next.getMonth(), titleId: "calTitleRight", gridId: "calDaysRight" });
     }
@@ -85,7 +93,6 @@ function closeDatePicker() {
     $("datePickerOverlay").classList.remove("open");
 }
 
-/* ================= 2. TRÌNH XEM NHIỀU ẢNH PHÒNG (LIGHTBOX GALLERY) ================= */
 let galleryState = { images: [], index: 0, title: "" };
 
 function ensureGalleryModal() {
@@ -166,7 +173,6 @@ document.addEventListener("keydown", e => {
     if (e.key === "ArrowRight") stepRoomGallery(1);
 });
 
-/* ================= 3. CHỌN PHÒNG TỪNG BƯỚC ================= */
 let currentStep = 0;
 const selections = new Array(ROOMS_CRITERIA.length).fill(null);
 const formatMoney = amount => `${Math.round(amount).toLocaleString("vi-VN")} VNĐ`;

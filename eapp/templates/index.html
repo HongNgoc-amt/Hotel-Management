@@ -46,7 +46,6 @@
 {% endmacro %}
 
 {% block content %}
-<!-- GIỚI THIỆU KHÁCH SẠN (2 CỘT: TRÁI CHẠY ẢNH - PHẢI GIỚI THIỆU) -->
 <section class="hero-split-section" id="heroBanner">
     <div class="hero-split-container">
         <div class="hero-hotel-topbar">
@@ -59,7 +58,6 @@
         </div>
 
         <div class="hero-split-grid">
-            <!-- CỘT TRÁI: CHẠY ẢNH -->
             <div class="hero-media-col">
                 <img id="heroSlideImg"
                      src="https://res.cloudinary.com/vlksypff/image/upload/v1795235858/16256-124035-f84181029_4K.webp"
@@ -82,7 +80,6 @@
                 </div>
             </div>
 
-            <!-- CỘT PHẢI: CHẠY GIỚI THIỆU -->
             <div class="hero-intro-col">
                 <div class="hero-intro-content">
                     <h2 class="hero-intro-title" id="heroTitle">
@@ -131,7 +128,6 @@
     </div>
 </section>
 
-<!-- POPUP LỊCH 2 THÁNG -->
 <div class="date-picker-overlay" id="datePickerOverlay" onclick="closeDatePicker()">
     <div class="date-picker-popup" onclick="event.stopPropagation()">
         <div class="calendar-months-grid">
@@ -145,8 +141,7 @@
     </div>
 </div>
 
-<!-- THANH ĐẶT PHÒNG -->
-<section class="booking-bar" id="booking-bar">
+<section class="booking-bar" id="booking-bar" data-max-advance-days="{{ max_advance_days if max_advance_days is not none else '' }}">
     <form class="booking-form" action="/search" method="GET" onsubmit="guestManagers.main.sync()">
         <div class="booking-title">
             <h3>BOOK ONLINE</h3>
@@ -187,7 +182,6 @@
     </form>
 </section>
 
-<!-- 1. GIỚI THIỆU KHU NGHỈ DƯỠNG & DỊCH VỤ NỔI BẬT -->
 {% if home_data %}
 <section class="home-resort-overview">
     <div class="home-container">
@@ -228,7 +222,6 @@
 </section>
 {% endif %}
 
-<!-- 2. DANH SÁCH LOẠI PHÒNG -->
 <section class="rt-showcase-section" id="rooms-section">
     <div class="rt-showcase-container">
         <div class="rt-showcase-header">
@@ -308,7 +301,6 @@
     </div>
 </section>
 
-<!-- 3. CÁC KHỐI GIỚI THIỆU XEN KẼ (DINING & EXPERIENCE) -->
 {% if home_data %}
 <section class="home-editorial-section">
     <div class="home-container">
@@ -335,7 +327,6 @@
     </div>
 </section>
 
-<!-- 4. NHỮNG HOẠT ĐỘNG NÊN LÀM Ở ĐÀ LẠT -->
 <section class="home-attractions-section">
     <div class="home-container">
         <h2 class="attractions-heading">{{ home_data.attractions_heading }}</h2>
@@ -356,7 +347,6 @@
 </section>
 {% endif %}
 
-<!-- POPUP XEM CHI TIẾT HẠNG PHÒNG KHI BẤM DẤU + -->
 <div class="rd-modal-overlay" id="roomDetailModalOverlay" onclick="closeRoomDetailModal()">
     <div class="rd-modal-box" onclick="event.stopPropagation()">
         <div class="rd-modal-left">
@@ -396,7 +386,6 @@
     </div>
 </div>
 
-<!-- POPUP CHỌN NGÀY & TIÊU CHÍ PHÒNG KHI BẤM "ĐẶT PHÒNG" -->
 <div class="quick-room-modal-overlay" id="quickRoomModalOverlay" onclick="closeQuickRoomModal()">
     <div class="quick-room-modal-box" onclick="event.stopPropagation()">
         <div class="qm-header">
@@ -461,6 +450,6 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/booking-core.js') }}"></script>
-<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+<script src="{{ url_for('static', filename='js/booking-core.js') }}?v=2"></script>
+<script src="{{ url_for('static', filename='js/home.js') }}?v=2"></script>
 {% endblock %}

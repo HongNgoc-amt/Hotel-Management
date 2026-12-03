@@ -28,14 +28,20 @@ class StaffBaseService:
         raw_pt = float(qd.tyLePhuThu) if (qd and qd.tyLePhuThu is not None) else 25.0
         ty_le_phu_thu_pct = raw_pt * 100.0 if 0 < raw_pt <= 1 else raw_pt
         he_so_nn = float(lk_nn.heSo) if (lk_nn and lk_nn.heSo is not None) else 1.5
-        so_khach_toi_da = int(qd.soKhachToiDa) if (qd and qd.soKhachToiDa) else 4
+        so_khach_toi_da = int(qd.soKhachToiDa) if (qd and qd.soKhachToiDa) else 3
+
+        raw_max_advance = getattr(qd, "soNgayDatTruoc", None) if qd else None
+        if raw_max_advance is None and qd:
+            raw_max_advance = getattr(qd, "soNgayDatTruocToiDa", None)
+        so_ngay_dat_truoc = int(raw_max_advance) if raw_max_advance is not None else None
 
         return {
             "tyLePhuThu": round(ty_le_phu_thu_pct, 2),
             "tyLePhuThuRatio": round(ty_le_phu_thu_pct / 100.0, 4),
             "heSoNuocNgoai": round(he_so_nn, 2),
             "soKhachToiDa": so_khach_toi_da,
-            "soKhachChuan": 2
+            "soKhachChuan": 2,
+            "soNgayDatTruoc": so_ngay_dat_truoc
         }
 
     @classmethod

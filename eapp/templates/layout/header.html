@@ -6,15 +6,12 @@
 
     <div class="nav-right">
         <ul class="nav-links">
-            <!-- 1. Chức năng chung (Tất cả vai trò đều thấy) -->
             <li><a href="{{ url_for('home') }}" class="{{ 'active' if request.path == '/' else '' }}">Home</a></li>
             <li><a href="/rooms" class="{{ 'active' if request.path == '/rooms' else '' }}">Rooms</a></li>
             <li><a href="{{ url_for('dining_page') }}" class="{{ 'active' if request.path == '/dining' else '' }}">Dining</a></li>
             <li><a href="{{ url_for('services_page') }}" class="{{ 'active' if request.path == '/services' else '' }}">Services</a></li>
             <li><a href="{{ url_for('experience_page') }}" class="{{ 'active' if request.path == '/experience' else '' }}">Experience</a></li>
-            <li><a href="#offers">Offers</a></li>
 
-            <!-- 2. Chức năng mở rộng cho Nhân viên & Quản lý -->
             {% if current_user.is_authenticated and current_user.vaiTro in ['NHAN_VIEN', 'ADMIN'] %}
                 <li>
                     <a href="{{ url_for('staff_dashboard') }}"
@@ -25,7 +22,6 @@
                 </li>
             {% endif %}
 
-            <!-- 3. Chức năng mở rộng riêng cho Quản lý -->
             {% if current_user.is_authenticated and current_user.vaiTro == 'ADMIN' %}
                 <li>
                     <a href="/admin"

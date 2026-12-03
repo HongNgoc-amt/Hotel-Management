@@ -14,7 +14,6 @@ async function saveGeneralRules() {
     if (json.ok) window.location.reload();
 }
 
-// --- LOẠI PHÒNG ---
 function openRoomTypeModal(lp = null) {
     document.getElementById('modalAdmRtTitle').innerText = lp
         ? `Sửa loại phòng — ${lp.tenLoai}`
@@ -68,7 +67,6 @@ async function deleteRoomType(maLp) {
     if (json.ok) window.location.reload();
 }
 
-// --- LOẠI KHÁCH ---
 function openCustomerTypeModal(lk = null) {
     document.getElementById('modalAdmCtTitle').innerText = lk
         ? `Sửa loại khách — ${lk.tenLoaiKhach}`

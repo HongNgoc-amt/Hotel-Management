@@ -11,7 +11,6 @@ from eapp.models import (
 )
 
 
-# ================= 1. TÀI KHOẢN & XÁC THỰC =================
 def get_user_by_id(user_id):
     return TaiKhoan.query.get(user_id)
 
@@ -68,7 +67,6 @@ def register_user(first_name, last_name, phone, email, password):
     if not re.match(EMAIL_REGEX, email):
         return None, "Địa chỉ email không hợp lệ! Vui lòng nhập đúng định dạng (VD: ten@gmail.com)."
 
-    # Chuẩn hóa SĐT về dạng 10 số bắt đầu bằng 0 (VD: 901342635 hoặc +84901342635 -> 0901342635)
     raw_phone = re.sub(r"[\s.\-]+", "", phone or "")
     if raw_phone.startswith("+84"):
         raw_phone = "0" + raw_phone[3:]
@@ -86,7 +84,6 @@ def register_user(first_name, last_name, phone, email, password):
     if TaiKhoan.query.filter((TaiKhoan.email == email) | (TaiKhoan.tenDangNhap == email)).first():
         return None, "Email này đã được đăng ký tài khoản!"
 
-    # Ràng buộc 1 người = 1 số điện thoại (chặn cả trùng với hội viên lẫn khách vãng lai khác người)
     kh_by_phone = KhachHang.query.filter_by(soDienThoai=raw_phone).first()
     if kh_by_phone:
         if kh_by_phone.maTaiKhoan is not None:
@@ -109,7 +106,6 @@ def register_user(first_name, last_name, phone, email, password):
         db.session.add(user)
         db.session.flush()
 
-        # Chỉ gộp hồ sơ khách vãng lai nếu khớp SĐT (đã xác thực cùng người ở trên) hoặc khớp email + họ tên
         existing_walkin = kh_by_phone
         if not existing_walkin:
             walkin_by_email = KhachHang.query.filter_by(email=email, maTaiKhoan=None).first()
@@ -155,7 +151,6 @@ def update_user_profile(user, form_data):
     if not re.match(EMAIL_REGEX, email):
         return False, "Địa chỉ email không hợp lệ! Vui lòng nhập đúng định dạng (VD: ten@gmail.com)."
 
-    # Chuẩn hóa SĐT về dạng 10 số bắt đầu bằng 0 (route /profile sẽ tự cắt số 0 đầu khi hiển thị)
     raw_phone = re.sub(r"[\s.\-]+", "", form_data.get("phone", ""))
     if raw_phone.startswith("+84"):
         raw_phone = "0" + raw_phone[3:]
@@ -170,7 +165,6 @@ def update_user_profile(user, form_data):
     country = form_data.get("country", "").strip() or "Vietnam"
     ma_loai_khach = "LK01" if country in ("Vietnam", "Việt Nam") else "LK02"
 
-    # Kiểm tra trùng email với tài khoản khác
     if email != (user.email or "").lower():
         existed_email = TaiKhoan.query.filter(
             (TaiKhoan.email == email) | (TaiKhoan.tenDangNhap == email),
@@ -185,7 +179,6 @@ def update_user_profile(user, form_data):
 
     kh = getattr(user, "khach_hang", None)
 
-    # Ràng buộc 1 người = 1 số điện thoại trên toàn bộ bảng KhachHang (kể cả khách vãng lai)
     existed_phone = KhachHang.query.filter(
         KhachHang.soDienThoai == raw_phone,
         KhachHang.maKhachHang != (kh.maKhachHang if kh else "")
@@ -195,7 +188,6 @@ def update_user_profile(user, form_data):
         if kh is not None or existed_phone.maTaiKhoan is not None:
             return False, f"Số điện thoại {raw_phone} đã thuộc về khách hàng '{existed_phone.hoTen}' trong hệ thống!"
 
-        # Trường hợp tài khoản chưa có hồ sơ KhachHang và trùng SĐT với khách vãng lai cùng người
         same_email = (existed_phone.email or "").strip().lower() == email
         same_name = (existed_phone.hoTen or "").strip().lower() == full_name.lower()
         if not (same_email or same_name):
@@ -248,7 +240,6 @@ def update_user_password(user, new_password, confirm_password):
         return False, f"Lỗi đổi mật khẩu: {str(ex)}"
 
 
-# ================= 2. LOẠI PHÒNG & PHÒNG =================
 def load_loai_phong():
     return LoaiPhong.query.all()
 
@@ -258,14 +249,12 @@ def get_loai_phong_by_id(ma_loai_phong):
 
 
 def cap_nhat_anh_loai_phong(ma_loai_phong, hinh_anh_chinh=None, danh_sach_anh=None):
-    """Cập nhật ảnh đại diện và danh sách ảnh Cloudinary cho một hạng phòng."""
     lp = LoaiPhong.query.get(ma_loai_phong)
     if not lp:
         return None
 
     if danh_sach_anh is not None:
         lp.danhSachAnh = danh_sach_anh
-        # Nếu chưa truyền ảnh bìa riêng thì lấy ảnh đầu tiên trong danh sách
         if not hinh_anh_chinh and len(danh_sach_anh) > 0:
             lp.hinhAnh = danh_sach_anh[0]
 
@@ -315,13 +304,12 @@ def count_booked_rooms(ma_loai_phong, checkin, checkout):
             DatPhongChiTiet.maLoaiPhong == ma_loai_phong,
             PhieuDatPhong.ngayNhan < checkout,
             PhieuDatPhong.ngayTra > checkin,
-            db.or_(PhieuDatPhong.trangThai != 0, PhieuDatPhong.trangThai.is_(None))
+            db.or_(PhieuDatPhong.trangThai != 0, PhieuDatPhong.trangThai.is_(None)) 
         )
         .scalar() or 0
     )
 
 
-# ================= 3. ĐẶT PHÒNG =================
 def dem_so_phong_da_dat(ma_loai_phong, checkin, checkout):
     so_luong = db.session.query(
         func.coalesce(func.sum(DatPhongChiTiet.soLuong), 0)
@@ -329,7 +317,7 @@ def dem_so_phong_da_dat(ma_loai_phong, checkin, checkout):
         PhieuDatPhong, DatPhongChiTiet.maPhieuDat == PhieuDatPhong.maPhieuDat
     ).filter(
         DatPhongChiTiet.maLoaiPhong == ma_loai_phong,
-        PhieuDatPhong.trangThai.in_([0, 1]),  # 0: Đã đặt, 1: Đang thuê
+        PhieuDatPhong.trangThai.in_([0, 1]), 
         PhieuDatPhong.ngayNhan < checkout,
         PhieuDatPhong.ngayTra > checkin
     ).scalar()
@@ -339,7 +327,7 @@ def dem_so_phong_da_dat(ma_loai_phong, checkin, checkout):
 def luu_phieu_dat_phong(phieu_dat, ds_chi_tiet):
     try:
         db.session.add(phieu_dat)
-        db.session.flush()  # Lấy maPhieuDat vừa sinh ra trước khi commit
+        db.session.flush()  
 
         for ct in ds_chi_tiet:
             ct.maPhieuDat = phieu_dat.maPhieuDat
@@ -352,7 +340,6 @@ def luu_phieu_dat_phong(phieu_dat, ds_chi_tiet):
         raise ex
 
 
-# ================= 4. QUY ĐỊNH KHÁCH SẠN =================
 def get_quy_dinh():
     return QuyDinhKhachSan.query.first()
 

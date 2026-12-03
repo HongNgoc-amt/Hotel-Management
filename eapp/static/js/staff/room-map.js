@@ -93,9 +93,6 @@ function openRoomMenu(e, cardEl, fromDotsBtn) {
     positionMenu(ctxMenu, rect ? rect.left : e.clientX, rect ? rect.bottom + 4 : e.clientY, 235);
 }
 
-// =========================================================================
-// CÁC THAO TÁC NGHIỆP VỤ TRÊN PHÒNG
-// =========================================================================
 function actCheckin(r) {
     initCheckinModalData([r.maPhong], r.assigned_booking || null);
 }

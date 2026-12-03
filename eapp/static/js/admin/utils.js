@@ -1,8 +1,8 @@
-// Trạng thái dùng chung giữa các file
+
 window.AdminState = {
     admRoomsData: [],
     currentReportData: null,
-    currentReportCategory: null, // 'revenue' | 'occupancy' | 'service'
+    currentReportCategory: null, 
     activeChartInstance: null
 };
 

@@ -10,9 +10,7 @@
 * { box-sizing: border-box; }
 body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f6; margin: 0; color: var(--text); font-size: 13px; }
 
-/* =========================================================================
-   TOPBAR & THANH TAB LỄ TÂN (THE MAJESTIC LUXURY THEME)
-========================================================================= */
+
 .stf-topbar {
     position: sticky;
     top: 0;
@@ -172,7 +170,6 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f6; margin:
     color: #fff;
 }
 
-/* Thanh Subnav Pill */
 .stf-subnav-wrap {
     background: #ffffff;
     border-bottom: 1px solid #e2e8f0;
@@ -243,12 +240,10 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f6; margin:
     color: #dc2626;
 }
 
-/* Giữ fallback class cũ phòng trường hợp partial dùng */
 .topbar { background: var(--primary); color: #fff; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; }
 .topbar a { color: #f4d35e; text-decoration: none; margin-left: 16px; font-weight: 600; }
 .subnav { background: #fff; border-bottom: 1px solid #dbe2ea; padding: 0 24px; display: flex; gap: 24px; }
 
-/* Toolbar & Pills */
 .toolbar { background: #fff; margin: 12px 16px; padding: 12px 16px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
 .filter-left, .bk-list-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .filter-left select, .filter-left input, .bk-list-filters select, .bk-list-filters input[type="text"] { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff; }
@@ -257,7 +252,6 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f6; margin:
 .pill.active { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 
-/* Room Board */
 .board { padding: 0 16px 32px; }
 .floor-section { background: #fff; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
 .floor-header { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; font-weight: 700; font-size: 14px; color: #0f172a; }
@@ -285,7 +279,6 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f6; margin:
 .room-price { color: #475569; font-size: 12px; margin-top: 2px; }
 .room-guest { color: #0f172a; font-weight: 600; font-size: 12px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* Hover Card & Context Menus */
 .hover-card { position: fixed; z-index: 9998; background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.16); width: 270px; padding: 12px 14px; pointer-events: none; display: none; }
 .hover-card h4 { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #0f172a; }
 .hover-row { display: flex; justify-content: space-between; padding: 3px 0; font-size: 12px; }
@@ -299,7 +292,6 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f6; margin:
 .ctx-item i { width: 16px; text-align: center; color: #475569; }
 .ctx-divider { height: 1px; background: #e2e8f0; margin: 4px 0; }
 
-/* Modals, Buttons & Forms */
 .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 10000; display: none; align-items: center; justify-content: center; }
 .modal-box { background: #fff; border-radius: 10px; width: 100%; max-width: 520px; padding: 20px 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; }
 .modal-xl { max-width: 1060px; width: 96%; }
@@ -321,7 +313,6 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f6; margin:
 table { width: 100%; border-collapse: collapse; background: #fff; }
 th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
 
-/* Timeline */
 .tl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; user-select: none; }
 .tl-table { min-width: 1150px; }
 .tl-table th, .tl-table td { border: 1px solid #e2e8f0; padding: 0; height: 38px; }
@@ -334,7 +325,6 @@ th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left;
 .tl-bar.BOOKING { background: #eab308; color: var(--text); }
 .tl-bar.STAY { background: #e11d48; }
 
-/* Booking Modal & Table */
 .bk-top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 12px; }
 .bk-panel { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; background: #fff; }
 .bk-panel-head { font-weight: 700; font-size: 14px; color: #0f172a; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
@@ -383,7 +373,6 @@ th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left;
 .dot.DANG_SUA { background: #d97706; }
 .dot.DA_DAT { background: #eab308; }
 
-/* ================= TIMELINE GRID (EHOTEL) ================= */
 .tl-toolbar {
     display: flex; justify-content: space-between; align-items: center;
     flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
@@ -466,7 +455,6 @@ tr.tl-room-row.drop-target td.tl-cell { background: #dbeafe !important; }
 .tl-resize-l { left: 0; }
 .tl-resize-r { right: 0; }
 
-/* Ngăn Khách đến & đi trong ngày */
 .tl-drawer {
     position: absolute; top: 0; right: -360px; bottom: 0; width: 350px;
     background: #fff; border-left: 1px solid #cbd5e1;

@@ -87,14 +87,14 @@
     "ghiChu": "",
     "lines": [
       {
-        "maLoaiPhong": "LP04",
-        "maPhong": "P402",
+        "maLoaiPhong": "LP01",
+        "maPhong": "P101",
         "soLuong": 1,
-        "donGia": 1800000,
+        "donGia": 500000,
         "nguoiLon": 1,
         "treEm": 0,
-        "ngayDen": "2026-11-24",
-        "ngayDi": "2026-11-25",
+        "ngayDen": "2026-12-03",
+        "ngayDi": "2026-12-07",
         "tenKhachPhong": ""
       }
     ]

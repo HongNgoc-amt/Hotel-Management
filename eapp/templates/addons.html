@@ -14,7 +14,6 @@
          data-services="{{ dich_vus_json }}">
 
     <div class="addons-container">
-        <!-- Thanh tiến trình 3 bước -->
         <div class="booking-stepper">
             <a href="{{ url_for('search_rooms', checkin=checkin, checkout=checkout) }}" class="step-item done">
                 1. Chọn phòng của bạn
@@ -26,7 +25,6 @@
         </div>
 
         <div class="addons-layout">
-            <!-- CỘT TRÁI: CHỌN TIỆN ÍCH THEO PHÒNG -->
             <div class="addons-main">
                 <h1 class="addons-heading">Nâng cấp trải nghiệm lưu trú của quý khách</h1>
 
@@ -49,7 +47,6 @@
                 <div class="addons-grid" id="addonsGridWrap"></div>
             </div>
 
-            <!-- CỘT PHẢI: TÓM TẮT ĐẶT PHÒNG -->
             <aside class="addons-summary-card">
                 <h3 class="summary-title">Tóm tắt đặt phòng</h3>
 
@@ -92,7 +89,6 @@
         </div>
     </div>
 
-    <!-- Popup Xem chi tiết dịch vụ -->
     <div class="addon-detail-overlay" id="addonDetailOverlay" onclick="closeAddonDetail()">
         <div class="addon-detail-box" onclick="event.stopPropagation()">
             <button type="button" class="addon-detail-close" onclick="closeAddonDetail()">&times;</button>

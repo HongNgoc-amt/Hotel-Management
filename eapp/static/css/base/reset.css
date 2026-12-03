@@ -1,4 +1,4 @@
-/* ================= RESET & BASE ================= */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -10,11 +10,10 @@ body {
     color: var(--text-dark);
     background-color: var(--white);
     overflow-x: hidden;
-    padding-top: 74px;    /* Chiều cao Navbar */
-    padding-bottom: 92px; /* Chiều cao Booking Bar */
+    padding-top: 74px;   
+    padding-bottom: 92px; 
 }
 
-/* Nhóm thuộc tính dùng chung */
 .hero-overlay-card h1,
 .booking-title h3,
 .section-header h2,
@@ -62,7 +61,6 @@ body {
     background-color: var(--accent-gold-hover);
 }
 
-/* Nút Đặt Ngay dùng chung */
 .btn-book-now,
 .btn-book-now:visited {
     display: inline-flex;

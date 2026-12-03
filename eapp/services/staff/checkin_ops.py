@@ -18,9 +18,12 @@ class CheckinOpsMixin(StaffBaseService):
         ngay_nhan_str = (data.get("ngayNhan") or "").strip()
         ngay_tra_str = (data.get("ngayTra") or "").strip()
         ngay_nhan = date.fromisoformat(ngay_nhan_str) if ngay_nhan_str else date.today()
-        ngay_tra = date.fromisoformat(ngay_tra_str) if ngay_tra_str else (ngay_nhan + timedelta(days=1))
-        if ngay_tra <= ngay_nhan:
+        if not ngay_tra_str:
             ngay_tra = ngay_nhan + timedelta(days=1)
+        else:
+            ngay_tra = date.fromisoformat(ngay_tra_str)
+            if ngay_tra <= ngay_nhan:
+                return False, "Ngày trả phòng phải sau ngày nhận phòng ít nhất 1 ngày!", None
 
         ho_ten_rep = (rep.get("hoTen") or "").strip()
         cmnd_rep = (rep.get("cmnd") or "").strip()
@@ -195,8 +198,8 @@ class CheckinOpsMixin(StaffBaseService):
             if ngay_tra_raw:
                 try:
                     new_ngay_tra = date.fromisoformat(ngay_tra_raw)
-                    if pt.ngayNhanPhong and new_ngay_tra < pt.ngayNhanPhong:
-                        return False, "Ngày trả phòng không được nhỏ hơn ngày nhận phòng!"
+                    if pt.ngayNhanPhong and new_ngay_tra <= pt.ngayNhanPhong:
+                        return False, "Ngày trả phòng phải sau ngày nhận phòng ít nhất 1 ngày!"
                     pt.ngayTraPhong = new_ngay_tra
                 except ValueError:
                     pass
@@ -306,8 +309,12 @@ class CheckinOpsMixin(StaffBaseService):
 
         ma_nv = staff_user.nhan_vien.maNV if getattr(staff_user, "nhan_vien", None) else None
         ma_phieu_dat = (data.get("maPhieuDat") or "").strip()
+        ngay_nhan = date.today()
         ngay_tra_str = (data.get("ngayTra") or "").strip()
-        ngay_tra = date.fromisoformat(ngay_tra_str) if ngay_tra_str else (date.today() + timedelta(days=1))
+        ngay_tra = date.fromisoformat(ngay_tra_str) if ngay_tra_str else (ngay_nhan + timedelta(days=1))
+        if ngay_tra <= ngay_nhan:
+            return False, "Ngày trả phòng phải sau ngày nhận phòng ít nhất 1 ngày!"
+
         so_khach = max(1, int(data.get("soKhach") or 1))
 
         ok, msg, sdt_clean, _ = cls._validate_contact(data.get("soDienThoai"), "", not ma_phieu_dat, False)
@@ -322,6 +329,8 @@ class CheckinOpsMixin(StaffBaseService):
                     khach_hang.soDienThoai = sdt_clean
                 if not ngay_tra_str and phieu_dat.ngayTra:
                     ngay_tra = phieu_dat.ngayTra
+                if ngay_tra <= ngay_nhan:
+                    ngay_tra = ngay_nhan + timedelta(days=1)
                 phieu_dat.trangThai = 2
             else:
                 ho_ten = (data.get("hoTen") or "").strip()
@@ -341,7 +350,7 @@ class CheckinOpsMixin(StaffBaseService):
                 maPhieuThue=pt_id,
                 maPhieuDat=phieu_dat.maPhieuDat if phieu_dat else None,
                 maNV=ma_nv,
-                ngayNhanPhong=date.today(),
+                ngayNhanPhong=ngay_nhan,
                 ngayTraPhong=ngay_tra,
                 trangThai="Đang thuê"
             ))

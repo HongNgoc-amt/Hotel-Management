@@ -1,6 +1,7 @@
 var $ = id => document.getElementById(id);
+const rawMaxDays = $("roomShowcasePage")?.dataset.maxAdvanceDays || "";
+const MAX_CHECKIN_DATE = rawMaxDays !== "" ? addDays(today, Number(rawMaxDays)) : null;
 
-/* ================= 1. LIGHTBOX THƯ VIỆN HÌNH ẢNH HERO ================= */
 const RM_GALLERY = JSON.parse($("rmIntroPage")?.dataset.gallery || "[]");
 let rmGalleryIndex = 0;
 
@@ -15,7 +16,6 @@ function openRmGallery(startIndex = 0) {
 const stepRmGallery = delta => openRmGallery(rmGalleryIndex + delta);
 const closeRmGallery = () => $("rmGalleryOverlay")?.classList.remove("open");
 
-/* ================= 2. CHUYỂN TAB & THƯ VIỆN ẢNH TỪNG HẠNG PHÒNG ================= */
 const roomsData = JSON.parse($("roomsDataJson")?.textContent || "[]");
 const pageEl = $("roomShowcasePage");
 const defaultCheckin = parseYMD(pageEl?.dataset.checkin, 0);
@@ -100,7 +100,6 @@ const stepRoom = delta => selectRoomTab(activeRoomIndex + delta);
 
 selectRoomTab(activeRoomIndex, Boolean(idParam));
 
-/* ================= 3. POPUP ĐẶT PHÒNG GIỐNG TRANG CHỦ ================= */
 createGuestManager({
     key: "qm",
     dropdownId: "qmGuestDropdown",
@@ -130,7 +129,13 @@ const qmCal = {
     },
     render() {
         const next = new Date(this.year, this.month + 1, 1);
-        const common = { checkin: this.checkin, checkout: this.checkout, step: this.step, onSelect: handleQmDateSelect };
+        const common = {
+            checkin: this.checkin,
+            checkout: this.checkout,
+            step: this.step,
+            maxCheckinDate: MAX_CHECKIN_DATE,
+            onSelect: handleQmDateSelect
+        };
         renderMonthGrid({ ...common, year: this.year, month: this.month, titleId: "qmCalTitleLeft", gridId: "qmCalDaysLeft" });
         renderMonthGrid({ ...common, year: next.getFullYear(), month: next.getMonth(), titleId: "qmCalTitleRight", gridId: "qmCalDaysRight" });
     }
@@ -139,6 +144,7 @@ calendars.qm = qmCal;
 
 function handleQmDateSelect(pickedDate) {
     if (qmCal.step === 0 || pickedDate <= qmCal.checkin) {
+        if (MAX_CHECKIN_DATE && pickedDate > MAX_CHECKIN_DATE) return;
         qmCal.checkin = pickedDate;
         qmCal.checkout = null;
         qmCal.step = 1;
@@ -183,7 +189,6 @@ function prepareQuickModalSubmit() {
     guestManagers.qm.sync();
 }
 
-/* ================= 4. PHÍM TẮT ĐÓNG POPUP & CHUYỂN ẢNH ================= */
 document.addEventListener("keydown", e => {
     if ($("rmGalleryOverlay")?.classList.contains("open")) {
         if (e.key === "Escape") closeRmGallery();

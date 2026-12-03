@@ -194,7 +194,6 @@
     margin-top: 12px;
 }
 
-/* BẢNG QUẢN TRỊ DỮ LIỆU */
 .adm-table-scroll {
     overflow-x: auto;
 }
@@ -236,7 +235,6 @@
 .st-ban     { background: #fef3c7; color: #92400e; }
 .st-sua     { background: #e2e8f0; color: #334155; }
 
-/* QUY ĐỊNH CHUNG GRID */
 .rules-general-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -244,7 +242,6 @@
     align-items: end;
 }
 
-/* MODAL */
 .adm-modal-backdrop {
     display: none;
     position: fixed;
@@ -306,9 +303,6 @@
     box-sizing: border-box;
 }
 
-/* =========================================================================
-   CHỌN LOẠI THỐNG KÊ (BƯỚC 1 TRƯỚC KHI XEM BÁO CÁO)
-========================================================================= */
 .rep-selector-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -378,9 +372,6 @@
     gap: 6px;
 }
 
-/* =========================================================================
-   KHU VỰC CHI TIẾT THỐNG KÊ HIỆN ĐẠI (WEB VIEW)
-========================================================================= */
 .rep-kpi-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -457,14 +448,11 @@
     color: #0d3b66;
 }
 
-/* ẨN BIỂU MẪU IN TRÊN GIAO DIỆN WEB (CHỈ DÙNG KHI XUẤT / IN PHIẾU) */
+
 .print-template-hidden {
     display: none;
 }
 
-/* =========================================================================
-   TINH CHỈNH HEADER & BANNER QUẢN TRỊ ĐỒNG BỘ MÀU THE MAJESTIC
-========================================================================= */
 .navbar-hotel .brand-logo {
     margin-right: 28px;
     flex-shrink: 0;

@@ -46,8 +46,8 @@ class RoomService:
         rooms_criteria = cls.parse_rooms_criteria(rooms_json, adults, children)
 
         rule = QuyDinhKhachSan.query.first()
-        default_max_capacity = rule.soKhachToiDa if (rule and rule.soKhachToiDa) else 4
-
+        default_max_capacity = rule.soKhachToiDa if (rule and rule.soKhachToiDa) else 3
+        max_advance_days = rule.soNgayDatTruocToiDa if (rule and rule.soNgayDatTruocToiDa is not None) else None
         preferred_room_id = (preferred_room or "").strip()
         preferred_room_name = ""
         if preferred_room_id:
@@ -60,7 +60,7 @@ class RoomService:
 
         for rt in room_types:
             total_rooms = dao.dem_tong_phong_kha_dung(rt.maLoaiPhong)
-            booked_rooms = dao.count_booked_rooms(rt.maLoaiPhong, checkin_date, checkout_date)
+            booked_rooms = dao.dem_so_phong_da_dat(rt.maLoaiPhong, checkin_date, checkout_date)
             available_count = max(0, total_rooms - booked_rooms)
 
             if available_count > 0:
@@ -95,5 +95,6 @@ class RoomService:
             "checkout": checkout_date.strftime("%Y-%m-%d"),
             "nights": nights,
             "preferred_room_id": preferred_room_id,
-            "preferred_room_name": preferred_room_name
+            "preferred_room_name": preferred_room_name,
+            "max_advance_days": max_advance_days
         }

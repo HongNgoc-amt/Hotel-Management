@@ -1,4 +1,4 @@
-/* ================= DUAL-MONTH DATE PICKER ================= */
+
 .date-picker-overlay {
     display: none;
     position: fixed;
@@ -144,7 +144,6 @@
     margin-top: 4px;
 }
 
-/* ================= RESPONSIVE DATE PICKER ================= */
 @media (max-width: 768px) {
     .calendar-months-grid {
         grid-template-columns: 1fr;

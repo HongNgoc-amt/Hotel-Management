@@ -1,4 +1,4 @@
-/* ================= TRANG ẨM THỰC (/DINING) ================= */
+
 .dining-page {
     background-color: #EFEFEF;
     color: #0F172A;
@@ -11,7 +11,6 @@
     padding: 0 24px;
 }
 
-/* ================= PHẦN 1: HERO ================= */
 .dining-hero-section {
     background-color: #FFFFFF;
     padding: 18px 0 36px;
@@ -152,7 +151,6 @@
     margin: 0;
 }
 
-/* ================= PHẦN 2: PILLS, OVERVIEW & F&D FEATURES ================= */
 .dining-overview-section {
     padding-top: 28px;
 }
@@ -249,7 +247,6 @@
     text-align: center;
 }
 
-/* ================= PHẦN 3: THẺ NHÀ HÀNG & QUÁN BAR ================= */
 .dining-venues-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -417,7 +414,6 @@
     color: #FFFFFF;
 }
 
-/* ================= MODALS ================= */
 .dining-modal-overlay {
     position: fixed;
     inset: 0;

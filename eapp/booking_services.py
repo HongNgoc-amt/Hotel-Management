@@ -2,7 +2,7 @@ from datetime import date, timedelta
 import json
 import re
 from eapp import db, dao
-from eapp.models import KhachHang, PhieuDatPhong, DatPhongChiTiet, DatDichVu, DichVu, LoaiPhong
+from eapp.models import KhachHang, PhieuDatPhong, DatPhongChiTiet, DatDichVu, DichVu, LoaiPhong, QuyDinhKhachSan
 
 
 class BookingService:
@@ -173,14 +173,24 @@ class BookingService:
         if not re.match(r"^0[35789][0-9]{8}$", guest_phone):
             return False, "Số điện thoại không hợp lệ! Vui lòng nhập đúng 10 số (VD: 0901234567)."
 
-        guest_cmnd = form.get("cmnd", "").strip() or None
+        guest_cmnd = form.get("cmnd", "").strip() or None 
         country = form.get("country", "Việt Nam").strip()
         guest_address = (form.get("address") or country).strip() or None
-        ma_loai_khach = "LK01" if country in ("Vietnam", "Việt Nam") else "LK02"
+        ma_loai_khach = "LK01" if country in ("Vietnam", "Việt Nam") else "LK02" 
 
         d_in = date.fromisoformat(form.get("checkin") or date.today().isoformat())
         d_out = date.fromisoformat(form.get("checkout") or (date.today() + timedelta(days=1)).isoformat())
         total_amount = float(form.get("total_amount", 0))
+
+        today_date = date.today()
+        if d_in < today_date:
+            return False, "Ngày nhận phòng không được nhỏ hơn ngày hiện tại."
+
+        rule = QuyDinhKhachSan.query.first()
+        if rule and rule.soNgayDatTruocToiDa is not None:
+            days_in_advance = (d_in - today_date).days
+            if days_in_advance > rule.soNgayDatTruocToiDa:
+                return False, f"Theo quy định khách sạn, chỉ được đặt phòng trước tối đa {rule.soNgayDatTruocToiDa} ngày."
 
         try:
             rooms_selection = json.loads(form.get("rooms_selection_json", "[]"))
@@ -193,7 +203,6 @@ class BookingService:
             selected_addons = []
 
         try:
-            # 1. Lấy hoặc tạo Khách hàng linh hoạt (không chặn trùng SĐT / Email)
             is_customer_account = (
                 current_user.is_authenticated
                 and getattr(current_user, "vaiTro", "") == "KHACH_HANG"
@@ -224,7 +233,6 @@ class BookingService:
                     if not kh.maLoaiKhach:
                         kh.maLoaiKhach = ma_loai_khach
             else:
-                # Tìm khách vãng lai cũ nếu khớp cả SĐT và Họ tên để tránh tạo trùng hồ sơ
                 kh = KhachHang.query.filter(
                     KhachHang.maTaiKhoan.is_(None),
                     KhachHang.soDienThoai == guest_phone,
@@ -236,7 +244,7 @@ class BookingService:
                         kh.email = guest_email
                     if guest_address:
                         kh.diaChi = guest_address
-                    if guest_cmnd:
+                    if guest_cmnd: # Bỏ
                         kh.cmnd = guest_cmnd
                     kh.maLoaiKhach = ma_loai_khach
                 else:
@@ -255,7 +263,6 @@ class BookingService:
 
             db.session.flush()
 
-            # 2. Tạo Phiếu đặt phòng (định dạng 6 chữ số PD0000XX đồng bộ với lễ tân)
             pd_num = cls._next_id_number(PhieuDatPhong.maPhieuDat, "PD")
             phieu_dat = PhieuDatPhong(
                 maPhieuDat=cls._format_id("PD", pd_num, width=6),
@@ -271,7 +278,6 @@ class BookingService:
             db.session.add(phieu_dat)
             db.session.flush()
 
-            # 3. Tạo Đặt phòng chi tiết
             if not rooms_selection:
                 fallback_id = form.get("room_id", "")
                 lp = db.session.get(LoaiPhong, fallback_id) if fallback_id else LoaiPhong.query.first()
@@ -304,13 +310,12 @@ class BookingService:
                     tenKhachPhong=guest_name
                 )
                 db.session.add(ctd)
-                ctd_by_room[int(r.get("room_number", idx))] = ctd
+                 
                 first_ctd = first_ctd or ctd
                 ctd_num += 1
 
             db.session.flush()
 
-            # 4. Tạo Đặt dịch vụ đi kèm
             ddv_num = cls._next_id_number(DatDichVu.maDatDichVu, "DDV")
             for ad in selected_addons:
                 dv = db.session.get(DichVu, ad.get("id"))

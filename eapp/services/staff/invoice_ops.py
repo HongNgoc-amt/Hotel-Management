@@ -97,7 +97,6 @@ class InvoiceOpsMixin(StaffBaseService):
 
     @classmethod
     def reopen_invoice_stay(cls, ma_hoa_don):
-        """Ở lại: mở lại hóa đơn khi khách trả nhầm hoặc muốn ở tiếp."""
         hd = db.session.get(HoaDon, ma_hoa_don)
         if not hd:
             return False, "Không tìm thấy hóa đơn!"
@@ -131,7 +130,6 @@ class InvoiceOpsMixin(StaffBaseService):
 
     @classmethod
     def delete_invoices(cls, invoice_ids):
-        """Xóa các hóa đơn đã trả (khôi phục phiếu thuê về Đang thuê để lễ tân xử lý lại)."""
         if not invoice_ids:
             return False, "Vui lòng tích chọn ít nhất một hóa đơn đã trả để xóa!"
         try:

@@ -3,7 +3,6 @@ var $ = id => document.getElementById(id);
 const SV_GALLERY = JSON.parse($("svPage")?.dataset.gallery || "[]");
 let svGalleryIndex = 0;
 
-/* 1. TRƯỢT DỊCH VỤ NỔI BẬT (< >) */
 function scrollFeaturedServices(direction) {
     const track = $("svFeaturedTrack");
     if (!track) return;
@@ -11,7 +10,6 @@ function scrollFeaturedServices(direction) {
     track.scrollBy({ left: direction * (card ? card.offsetWidth + 18 : 320), behavior: "smooth" });
 }
 
-/* 2. POPUP "ĐỌC THÊM ->" */
 function openServiceDetailModal(btn) {
     if (!btn) return;
     $("svDetailTitle").innerText = btn.dataset.title || "";
@@ -21,7 +19,6 @@ function openServiceDetailModal(btn) {
 
 const closeServiceDetailModal = () => $("svDetailOverlay")?.classList.remove("open");
 
-/* 3. LIGHTBOX THƯ VIỆN HÌNH ẢNH */
 function openSvGallery(startIndex = 0) {
     if (!SV_GALLERY.length) return;
     svGalleryIndex = (startIndex + SV_GALLERY.length) % SV_GALLERY.length;

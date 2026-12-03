@@ -2,7 +2,6 @@ var $ = id => document.getElementById(id);
 const GALLERY_IMAGES = JSON.parse($("diningPage")?.dataset.gallery || "[]");
 let galleryIndex = 0;
 
-/* ================= 1. LỌC NHÀ HÀNG & QUÁN BAR ================= */
 function filterVenues(filterKey) {
     document.querySelectorAll(".dining-pill").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.filter === filterKey);
@@ -12,7 +11,6 @@ function filterVenues(filterKey) {
     });
 }
 
-/* ================= 2. POPUP XEM NHANH / XEM THÊM NHÀ HÀNG ================= */
 function openVenueModal(cardEl) {
     if (!cardEl) return;
     const { image = "", tags = "", name = "", desc = "", schedules = [], highlights = [] } = JSON.parse(cardEl.dataset.venue || "{}");
@@ -31,7 +29,6 @@ function openVenueModal(cardEl) {
 
 const closeVenueModal = () => $("venueModalOverlay")?.classList.remove("open");
 
-/* ================= 3. THƯ VIỆN HÌNH ẢNH LIGHTBOX ================= */
 function updateGalleryView() {
     $("glMainImg").src = GALLERY_IMAGES[galleryIndex];
     $("glCounter").innerText = `${galleryIndex + 1} / ${GALLERY_IMAGES.length}`;

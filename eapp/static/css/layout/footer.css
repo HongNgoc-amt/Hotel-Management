@@ -1,4 +1,4 @@
-/* ================= FLOATING CONTACT ================= */
+
 .floating-contact {
     position: fixed;
     right: 26px;
@@ -36,7 +36,7 @@
     z-index: 1;
 }
 
-/* ================= MAP & FOOTER ================= */
+
 .map-section {
     width: 100%;
     line-height: 0;
@@ -116,7 +116,6 @@
     margin-top: 8px;
 }
 
-/* ================= RESPONSIVE FOOTER ================= */
 @media (max-width: 992px) {
     .footer-grid {
         grid-template-columns: 1fr 1fr;

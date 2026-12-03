@@ -1,4 +1,4 @@
-/* ================= HERO SECTION ================= */
+
 .hero-wrapper {
     position: relative;
     width: 100%;
@@ -69,7 +69,6 @@
     background-color: var(--white);
 }
 
-/* ================= DANH SÁCH LOẠI PHÒNG (TRANG CHỦ) ================= */
 .rooms-section {
     padding: 64px 7%;
     background-color: var(--white);
@@ -154,7 +153,6 @@
     font-weight: 500;
 }
 
-/* ================= HERO CHIA 2 CỘT (ẢNH + GIỚI THIỆU) ================= */
 .hero-split-section {
     background-color: #FFFFFF;
     padding: 24px 0 32px;
@@ -200,7 +198,6 @@
     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
 }
 
-/* Cột trái: Khung chạy ảnh */
 .hero-media-col {
     position: relative;
     height: 450px;
@@ -271,7 +268,6 @@
     background: #FFFFFF;
 }
 
-/* Cột phải: Nội dung giới thiệu */
 .hero-intro-col {
     padding: 32px 34px;
     display: flex;
@@ -394,7 +390,6 @@
     padding: 0 24px;
 }
 
-/* ================= PHẦN 1: GIỚI THIỆU & DỊCH VỤ NỔI BẬT ================= */
 .home-resort-overview {
     background-color: #EFEFEF;
     padding: 40px 0 32px;
@@ -545,7 +540,6 @@
     color: #FFFFFF;
 }
 
-/* ================= PHẦN 2: DẢI THẺ HẠNG PHÒNG ================= */
 .home-rooms-strip {
     background: #EFEFEF;
     padding: 16px 0 42px;
@@ -631,7 +625,6 @@
     background: #A50D26;
 }
 
-/* ================= PHẦN 3: KHỐI GIỚI THIỆU XEN KẼ ẢNH CHỒNG LỚP ================= */
 .home-editorial-section {
     background: #EFEFEF;
     padding: 20px 0 44px;
@@ -734,7 +727,6 @@
     background: #A50D26;
 }
 
-/* ================= PHẦN 4: NHỮNG HOẠT ĐỘNG NÊN LÀM ================= */
 .home-attractions-section {
     background: #EFEFEF;
     padding: 16px 0 68px;
@@ -799,7 +791,6 @@
     margin: 0;
 }
 
-/* ================= RESPONSIVE ================= */
 @media (max-width: 1080px) {
     .resort-overview-box,
     .editorial-row {

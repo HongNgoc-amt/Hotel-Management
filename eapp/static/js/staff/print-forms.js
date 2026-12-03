@@ -48,7 +48,6 @@ function printHtmlSheet(areaId, titleText) {
     setTimeout(() => { w.print(); w.close(); }, 200);
 }
 
-// Dựng bảng mẫu PHIẾU THUÊ PHÒNG chuẩn (dùng chung cho Nhận phòng mới, Cập nhật phiếu & Tab Hóa đơn)
 function buildRentalFormTableHtml(data) {
     const guests = (data.guests && data.guests.length) ? data.guests : [];
     const multiRoom = (data.rooms && data.rooms.length > 1);
@@ -107,7 +106,6 @@ function buildRentalFormTableHtml(data) {
     `;
 }
 
-// Dựng bảng mẫu PHIẾU ĐẶT PHÒNG chuẩn để xem & xuất in từ danh sách đặt phòng
 function buildBookingFormTableHtml(b) {
     const lines = (b.lines && b.lines.length) ? b.lines : [];
     const minRows = Math.max(3, lines.length);

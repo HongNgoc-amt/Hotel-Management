@@ -37,6 +37,14 @@ class BookingOpsMixin(StaffBaseService):
         by_room_type = bool(bk.get("byRoomType"))
 
         try:
+            hotel_rules = cls._get_hotel_rules()
+            max_advance_days = hotel_rules.get("soNgayDatTruoc")
+
+            ngay_dat_str = (bk.get("ngayDat") or "")[:10]
+            ngay_dat = date.fromisoformat(ngay_dat_str) if ngay_dat_str else date.today()
+            if not edit_dp_id and ngay_dat < date.today():
+                return False, "Ngày đặt phòng không được nhỏ hơn ngày hiện tại!", None
+
             khach_hang = cls._find_or_create_customer(
                 ho_ten=ho_ten,
                 sdt=sdt,
@@ -56,10 +64,28 @@ class BookingOpsMixin(StaffBaseService):
                 if not lp:
                     return False, f"Dòng {idx}: Chưa chọn loại phòng hợp lệ!", None
 
-                d_start = date.fromisoformat(ln.get("ngayDen") or date.today().isoformat())
+                d_start = date.fromisoformat(ln.get("ngayDen") or ngay_dat.isoformat())
                 d_end = date.fromisoformat(ln.get("ngayDi") or (d_start + timedelta(days=1)).isoformat())
+
+                if d_start < ngay_dat:
+                    return (
+                        False,
+                        f"Dòng {idx}: Ngày nhận phòng ({d_start.strftime('%d/%m/%Y')}) "
+                        f"không được nhỏ hơn ngày đặt phòng ({ngay_dat.strftime('%d/%m/%Y')})!",
+                        None
+                    )
+
+                if max_advance_days is not None and (d_start - ngay_dat).days > max_advance_days:
+                    max_allowed_date = ngay_dat + timedelta(days=max_advance_days)
+                    return (
+                        False,
+                        f"Dòng {idx}: Theo quy định, chỉ được đặt phòng trước tối đa {max_advance_days} ngày "
+                        f"(ngày nhận phòng muộn nhất là {max_allowed_date.strftime('%d/%m/%Y')})!",
+                        None
+                    )
+
                 if d_end <= d_start:
-                    d_end = d_start + timedelta(days=1)
+                    return False, f"Dòng {idx}: Ngày trả phòng phải sau ngày nhận phòng ít nhất 1 đêm!", None
 
                 all_starts.append(d_start)
                 all_ends.append(d_end)
@@ -130,8 +156,6 @@ class BookingOpsMixin(StaffBaseService):
                 else max(0.0, tong_tien_phong - ck_val)
             ) if ck_val > 0 else tong_tien_phong
 
-            ngay_dat_str = (bk.get("ngayDat") or "")[:10]
-            ngay_dat = date.fromisoformat(ngay_dat_str) if ngay_dat_str else date.today()
             min_start, max_end = min(all_starts), max(all_ends)
             tong_tien_round = round(tong_tien_sau_ck + tong_tien_dv)
             dat_truoc_round = round(float(bk.get("datTruoc") or 0))

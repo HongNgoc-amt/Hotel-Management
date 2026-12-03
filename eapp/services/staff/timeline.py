@@ -26,7 +26,7 @@ class TimelineMixin:
             "endISO": b_end.isoformat(),
             "ngayDen": b_start.strftime("%d/%m/%Y"),
             "ngayDi": b_end.strftime("%d/%m/%Y"),
-            "datTruoc": round(float(b.datTruoc if b.datTruoc is not None else (meta_b.get("datTruoc") or 0))),
+            "datTruoc": round(float(b.datTruoc if b.datTruoc is not None else (meta_b.get("datTruoc") or 0))), #Không sài
             "tienPhong": tien_phong_b,
             "tienDichVu": tien_dv_b,
             "tongTien": round(float(b.tongTien or (tien_phong_b + tien_dv_b))),

@@ -6,7 +6,6 @@
 
 {% block content %}
 <div class="dining-page" id="diningPage" data-gallery='{{ gallery_images | tojson }}'>
-    <!-- PHẦN 1: HERO GIỚI THIỆU ẨM THỰC -->
     <section class="dining-hero-section">
         <div class="dining-container">
             <nav class="dining-breadcrumb" aria-label="Breadcrumb">
@@ -54,7 +53,6 @@
         </div>
     </section>
 
-    <!-- PHẦN 2: BỘ LỌC NHÀ HÀNG, GIỚI THIỆU TỔNG QUAN & F&D FEATURES -->
     <section class="dining-overview-section">
         <div class="dining-container">
             <div class="dining-filter-pills" id="diningFilterPills">
@@ -98,7 +96,6 @@
         </div>
     </section>
 
-    <!-- PHẦN 3: DANH SÁCH THẺ NHÀ HÀNG VÀ QUÁN BAR -->
     <section class="dining-venues-section" id="venuesGridSection">
         <div class="dining-container">
             <h2 class="dining-section-heading">The Majestic Hotel – Nhà hàng và quán bar</h2>
@@ -152,7 +149,6 @@
         </div>
     </section>
 
-    <!-- MODAL CHI TIẾT NHÀ HÀNG / QUÁN BAR -->
     <div class="dining-modal-overlay" id="venueModalOverlay" onclick="closeVenueModal()">
         <div class="dining-modal-box" onclick="event.stopPropagation()">
             <button type="button" class="dining-modal-close" onclick="closeVenueModal()">&times;</button>
@@ -176,7 +172,6 @@
         </div>
     </div>
 
-    <!-- MODAL THƯ VIỆN HÌNH ẢNH -->
     <div class="dining-modal-overlay" id="galleryModalOverlay" onclick="closeDiningGallery()">
         <div class="gallery-lightbox-box" onclick="event.stopPropagation()">
             <button type="button" class="dining-modal-close" onclick="closeDiningGallery()">&times;</button>

@@ -4,6 +4,7 @@ import os
 from flask import jsonify, render_template, request, redirect, url_for, flash, abort
 from flask_login import login_user, logout_user, login_required, current_user
 from eapp import app, login, dao
+from eapp.models import QuyDinhKhachSan
 from eapp.room_services import RoomService
 from eapp.booking_services import BookingService
 from functools import wraps
@@ -24,7 +25,6 @@ def login_process():
     raw_next = (request.form.get("next") or "").strip()
     fallback_url = request.referrer or url_for("home")
 
-    # Chỉ chấp nhận đường dẫn nội bộ hợp lệ (chống Open Redirect)
     explicit_next = (
         raw_next
         if (raw_next.startswith("/") and not raw_next.startswith("//") and raw_next != "/login")
@@ -129,7 +129,7 @@ def register_process():
     user, err_msg = dao.register_user(first_name, last_name, phone, email, password)
     if user:
         login_user(user)
-        flash("Đăng ký hội viên Ladalat Rewards thành công!", "success")
+        flash("Đăng ký hội viên The Majestic thành công!", "success")
     else:
         flash(err_msg, "error")
 
@@ -151,6 +151,9 @@ def home():
     checkin = request.args.get("checkin") or today.strftime("%Y-%m-%d")
     checkout = request.args.get("checkout") or tomorrow.strftime("%Y-%m-%d")
 
+    rule = QuyDinhKhachSan.query.first()
+    max_advance_days = rule.soNgayDatTruocToiDa if (rule and rule.soNgayDatTruocToiDa is not None) else None
+
     loai_phongs = dao.load_loai_phong()
     home_data_path = os.path.join(app.root_path, "data", "home.json")
     with open(home_data_path, "r", encoding="utf-8") as f:
@@ -161,7 +164,8 @@ def home():
         loai_phongs=loai_phongs,
         checkin=checkin,
         checkout=checkout,
-        home_data=home_data
+        home_data=home_data,
+        max_advance_days=max_advance_days
     )
 
 
@@ -170,6 +174,9 @@ def rooms():
     checkin = request.args.get("checkin", date.today().strftime("%Y-%m-%d"))
     checkout = request.args.get("checkout", (date.today() + timedelta(days=1)).strftime("%Y-%m-%d"))
     selected_id = request.args.get("id", default="", type=str)
+
+    rule = QuyDinhKhachSan.query.first()
+    max_advance_days = rule.soNgayDatTruocToiDa if (rule and rule.soNgayDatTruocToiDa is not None) else None
 
     loai_phongs = dao.load_loai_phong()
     rooms_data_path = os.path.join(app.root_path, "data", "rooms.json")
@@ -181,7 +188,8 @@ def rooms():
         loai_phongs=loai_phongs,
         checkin=checkin,
         checkout=checkout,
-        room_page_data=room_page_data
+        room_page_data=room_page_data,
+        max_advance_days=max_advance_days
     )
 
 
@@ -579,9 +587,6 @@ def admin_required(f):
     return decorated
 
 
-# =========================================================================
-# PHÂN HỆ QUẢN TRỊ VIÊN (ADMIN)
-# =========================================================================
 @app.route("/admin")
 @app.route("/admin/")
 @app.route("/admin/loaiphong/")

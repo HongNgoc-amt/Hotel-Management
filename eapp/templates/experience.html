@@ -6,7 +6,6 @@
 
 {% block content %}
 <div class="exp-page" id="expPage" data-gallery='{{ gallery_images | tojson }}'>
-    <!-- PHẦN 1: HERO COLLAGE 3 KHUNG ẢNH + GIỚI THIỆU -->
     <section class="exp-hero-section">
         <div class="exp-container">
             <nav class="exp-breadcrumb" aria-label="Breadcrumb">
@@ -52,7 +51,6 @@
         </div>
     </section>
 
-    <!-- PHẦN 2: TỔNG QUAN 2 CỘT & THÔNG TIN LIÊN HỆ -->
     <section class="exp-overview-section">
         <div class="exp-overview-banner">
             <div class="exp-container exp-overview-grid">
@@ -77,7 +75,6 @@
         </div>
     </section>
 
-    <!-- PHẦN 3: DANH SÁCH CÁC HOẠT ĐỘNG (XEN KẼ TRÁI - PHẢI) -->
     <section class="exp-activities-section">
         <div class="exp-container">
             {% for act in activities %}
@@ -116,7 +113,6 @@
         </div>
     </section>
 
-    <!-- MODAL THƯ VIỆN HÌNH ẢNH -->
     <div class="exp-modal-overlay" id="expGalleryOverlay" onclick="closeExpGallery()">
         <div class="exp-lightbox-box" onclick="event.stopPropagation()">
             <button type="button" class="exp-modal-close" onclick="closeExpGallery()">&times;</button>

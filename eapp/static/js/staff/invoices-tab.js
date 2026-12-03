@@ -1,7 +1,6 @@
 const ALL_INVOICES = JSON.parse(document.body.dataset.invoices || '[]');
 const invRowMenu = $('invoiceRowMenu');
 
-// Đảm bảo ROOMS_MAP luôn chứa đầy đủ tất cả phòng (kể cả khi Sơ đồ phòng đang bật bộ lọc)
 (function ensureFullRoomsMap() {
     if (typeof ROOMS_MAP === 'undefined') return;
     const allRooms = JSON.parse(document.body.dataset.allRooms || '[]');
@@ -217,9 +216,6 @@ function invActionRoom(fnName, maPhong) {
     runRoomAction(fnName, maPhong);
 }
 
-// =====================================================================
-// MẪU 2: PHIẾU THUÊ PHÒNG (HIỂN THỊ TẤT CẢ NGƯỜI Ở TRONG PHÒNG)
-// =====================================================================
 function viewActiveRentalDetail(maPhieuThue, isReadOnly = false) {
     const inv = ALL_INVOICES.find(x => x.maPhieuThue === maPhieuThue);
     if (!inv) return;
@@ -237,9 +233,6 @@ function viewActiveRentalDetail(maPhieuThue, isReadOnly = false) {
     openRentalPrintPreview({ ...inv, guests: guestList }, false, Boolean(isReadOnly || inv.trangThai === 'DA_TRA'));
 }
 
-// =====================================================================
-// MẪU 1: HOÁ ĐƠN THANH TOÁN
-// =====================================================================
 function viewPaidInvoiceDetail(maHoaDon) {
     const inv = ALL_INVOICES.find(x => x.maHoaDon === maHoaDon);
     if (!inv) return;
